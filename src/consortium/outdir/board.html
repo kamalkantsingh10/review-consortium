@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Consortium: the board</title>
+<style>
+:root{--ink:#14171A;--mute:#5B6672;--line:#D9DEE4;--soft:#F6F7F9;--a:#1F6FD6;--b:#F2A33A;--proc:#DCE9FB;--procink:#174F9A;--retry:#FFE9BF;--retryink:#7A4B00;--bad:#A3261D;--good:#1B7A3D}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select{font:inherit;cursor:pointer;color:var(--ink)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1,h2{margin:0;font-weight:600}
+.page{display:flex;flex-wrap:wrap;gap:20px;padding:20px;align-items:flex-start}
+nav{flex:1 1 240px;max-width:340px;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:14px}
+section{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.cap{font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+.small{font-size:13px;color:var(--mute)}
+.test{text-align:left;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.test.done{background:var(--soft)}
+.test.sel{border:2px solid var(--a);background:#EEF4FD}
+.test strong{display:block;font-weight:600}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.btn{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #8A94A0;background:#fff}
+.pill{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #8A94A0;background:#fff}
+.pill[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.chip.run{background:var(--proc);color:var(--procink);border-color:var(--proc)}
+.clips{display:flex;flex-wrap:wrap;gap:12px}
+.clip{flex:1 1 280px;max-width:640px;background:var(--ink);border-radius:8px;overflow:hidden;position:relative}
+.clip video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.clip .tag{position:absolute;left:10px;top:10px;font-weight:700;font-size:20px;color:#fff;background:rgba(0,0,0,.55);border-radius:6px;padding:2px 10px}
+.clip.a{border-bottom:8px solid var(--a)}.clip.b{border-bottom:8px solid var(--b)}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;background:#EEF1F4}
+.bar div{height:100%}
+.counts{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.counts strong.big{font-size:22px}
+.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px 36px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.group{display:flex;flex-direction:column;gap:8px}
+.group .flat{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.seat{padding:0;overflow:hidden;border-radius:14px 14px 6px 6px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;text-align:center;line-height:1.2;min-width:0}
+.seat.sel{outline:3px solid var(--ink);outline-offset:2px}
+.seat.dim{opacity:.25}
+.seat .face{width:100%;aspect-ratio:1.25;display:flex;align-items:center;justify-content:center;background:#EEF1F4;color:#3D4651;font-weight:600;font-size:15px;overflow:hidden}
+.seat .face img{width:100%;height:100%;object-fit:cover;display:block}
+.seat.waiting .face,.seat.processing .face,.seat.retrying .face{filter:grayscale(1);opacity:.6}
+.seat .nm{font-size:12px;font-weight:600;padding:5px 4px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seat .st{font-size:12px;font-weight:600;padding:4px 2px;min-height:26px;display:flex;align-items:center;justify-content:center;gap:4px;background:#EEF1F4;color:#3D4651}
+.seat.processing .st{background:var(--proc);color:var(--procink)}
+.seat.retrying .st{background:var(--retry);color:var(--retryink)}
+.seat.voted .st{font-size:15px}
+.seat.o0 .st{background:var(--a);color:#fff}.seat.o1 .st{background:var(--b);color:var(--ink)}
+.seat.split .st{background:#D8D2EA;color:#35285E}
+.seat.no_answer .st{background:#fff;border-top:1px dashed var(--mute)}
+.seat .md{font-size:11px;color:var(--mute);padding:3px 2px 5px}
+.detail{border-radius:8px;background:var(--soft);padding:12px 14px;display:flex;flex-direction:column;gap:5px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#3D4651}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.log{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border-radius:8px;padding:10px 12px;height:290px;overflow:auto}
+.log div{display:flex;gap:14px;white-space:nowrap}
+.log .t{color:var(--mute)}.log .w{flex:0 0 150px;overflow:hidden;text-overflow:ellipsis}.log .m{flex:0 0 70px;color:var(--mute)}
+.log .retry{color:var(--retryink)}.log .fail{color:var(--bad)}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.empty{padding:40px 10px;text-align:center;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="page">
+<nav aria-label="Tests">
+<h2 style="font-size:18px">Tests</h2>
+<div class="small" id="navnote">The calling agent sends tests one at a time. This page only watches.</div>
+<div id="nav"></div>
+</nav>
+<main id="main"><section><div class="empty" id="empty">Waiting for a session. Nothing has been sent yet.</div></section></main>
+</div>
+<script>
+const EMBED = /*EMBED*/null;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const S = { key: null, payload: null, seats: {}, details: {}, lines: [], cost: 0, sel: null, model: "", group: "pairs", logOnly: false,
+  mode: "idle", idx: 0, speed: 8, playing: false, timer: null, es: null, overview: null, follow: true };
+
+function resetView() { S.seats = {}; S.details = {}; S.lines = []; S.cost = 0; S.idx = 0;
+  for (const r of S.payload.board) S.seats[r.id] = { reviewer: r.id, state: "waiting", label: "", try: 0, done: 0, total: 0, reason: "" }; }
+function applyEvent(a) { if (!a || !a.line) return; S.lines.push(a.line); S.seats[a.seat.reviewer] = a.seat; if (a.cost != null) S.cost = a.cost;
+  if (a.detail) (S.details[a.line.reviewer] = S.details[a.line.reviewer] || []).push(a.detail); }
+
+function stopStreams() { if (S.es) { S.es.close(); S.es = null; } clearTimeout(S.timer); S.playing = false; }
+
+async function openTest(session, test) {
+  stopStreams();
+  const p = EMBED || await (await fetch(`/api/view?session=${encodeURIComponent(session)}&test=${encodeURIComponent(test)}`)).json();
+  if (p.error) return;
+  S.payload = p; S.key = p.session.session_id + "/" + p.test.test_id; if (!p.board.some((r) => r.id === S.sel)) S.sel = null;
+  resetView(); p.events.forEach(applyEvent);
+  S.idx = p.events.length; S.mode = p.test.finished ? "finished" : "live";
+  buildMain(); render();
+  if (S.mode === "live" && !EMBED) {
+    S.es = new EventSource(`/api/events?session=${encodeURIComponent(session)}&test=${encodeURIComponent(test)}&from=${S.idx}`);
+    S.es.onmessage = (m) => { const a = JSON.parse(m.data);
+      if (a.finished) { S.es.close(); S.es = null; S.mode = "finished"; S.payload.test.finished = "now"; loadNav(); render(); return; }
+      S.payload.events.push(a); S.idx++; applyEvent(a); render(); };
+  }
+}
+
+function replayStart() { stopStreams(); resetView(); S.mode = "replay"; S.playing = true; render(); step(); }
+function step() {
+  const ev = S.payload.events;
+  if (!S.playing) return;
+  if (S.idx >= ev.length) { S.playing = false; S.mode = "finished"; render(); return; }
+  applyEvent(ev[S.idx]); S.idx++; render();
+  if (S.idx < ev.length) { const gap = (Date.parse(ev[S.idx].line.t) - Date.parse(ev[S.idx - 1].line.t)) / S.speed;
+    S.timer = setTimeout(step, Math.max(15, Math.min(gap, 2500))); } else { S.timer = setTimeout(step, 300); }
+}
+
+function buildMain() {
+  const t = S.payload.test, pair = t.kind === "pair";
+  const clips = t.clip_urls.map((u, i) => `<div class="clip ${pair ? (i ? "b" : "a") : ""}">${pair ? `<span class="tag">${i ? "B" : "A"}</span>` : ""}<video src="${esc(u)}" muted loop autoplay playsinline controls aria-label="Clip ${pair ? (i ? "B" : "A") : ""} ${esc(t.clips[i])}"></video></div>`).join("");
+  $("#main").innerHTML = `
+<section>
+  <div class="row"><span class="small">${esc(S.payload.session.project || S.payload.session.session_id)} · ${esc(S.payload.session.purpose)} · ${esc(t.test_id)}</span><span class="chip" id="chip"></span></div>
+  <div class="row"><h1 style="flex:1 1 320px;font-size:28px">${esc(t.question)}</h1>
+    <button class="btn" id="play"></button>
+    <label class="small">Speed <select id="speed" class="btn" style="min-height:40px"><option value="1">1x</option><option value="8" selected>8x</option><option value="40">40x</option></select></label></div>
+  <div class="small"><strong>${esc(t.name)}</strong>${t.description ? " · " + esc(t.description) : ""} <em>(the name and description are for people; reviewers never see them)</em></div>
+  ${t.correct_answer ? `<div><span class="chip">Check with a known answer: <strong>${esc(t.correct_answer)}</strong>. The reviewers do not know this is a check.</span></div>` : ""}
+  <div class="clips">${clips}</div>
+  <div class="small">${pair ? "Each reviewer sees the two clips in both orders. A vote counts for the clip, not for the side it was on." : "One clip, " + esc(t.options.join(" or ")) + "."} ${t.repeats > 1 ? t.repeats + " repeats." : ""} Clips ${esc(t.clips.join(", "))}.</div>
+</section>
+<section aria-label="Votes so far"><div class="counts" id="counts"></div><div class="bar" id="bar" aria-hidden="true"></div></section>
+<section>
+  <div class="row"><h2 style="font-size:18px;margin-right:10px">The board</h2><span class="small" id="boardnote"></span></div>
+  <div class="row" id="filters"></div>
+  <div class="detail" id="detail"></div>
+  <div id="seats"></div>
+  <div class="legend" id="legend"></div>
+</section>
+<section aria-label="Log">
+  <div class="row"><h2 style="font-size:18px;margin-right:10px">Log</h2><span class="small" style="flex:1 1 200px" id="lognote"></span><button class="pill" id="logonly"></button></div>
+  <div class="log" id="log" role="log"></div>
+</section>`;
+  $("#play").onclick = () => { if (S.mode === "replay") { S.playing = !S.playing; if (S.playing) step(); else clearTimeout(S.timer); render(); } else if (S.mode === "finished") replayStart(); };
+  $("#speed").onchange = (e) => { S.speed = +e.target.value; };
+  $("#speed").value = String(S.speed);
+  $("#logonly").onclick = () => { S.logOnly = !S.logOnly; render(); };
+  $("#log").onscroll = () => { const l = $("#log"); S.follow = l.scrollHeight - l.scrollTop - l.clientHeight < 30; };
+  const models = [...new Map(S.payload.board.map((r) => [r.model_id, r])).values()];
+  $("#filters").innerHTML = `<span class="small">Show</span><button class="pill" data-m="">Everyone</button>` +
+    models.map((r) => `<button class="pill" data-m="${esc(r.model_id)}">${esc(r.family)} (${S.payload.board.filter((x) => x.model_id === r.model_id).length})</button>`).join("") +
+    `<label class="small" style="margin-left:auto">Group by <select id="group" class="btn" style="min-height:40px"><option value="pairs">matched pairs</option><option value="model_id">model</option><option value="nars">attitude to robots</option><option value="age_band">age</option><option value="gender">gender</option><option value="cultural_region">region</option></select></label>`;
+  $("#filters").querySelectorAll("[data-m]").forEach((b) => b.onclick = () => { S.model = b.dataset.m; render(); });
+  $("#group").onchange = (e) => { S.group = e.target.value; render(); };
+  $("#seats").onclick = (e) => { const b = e.target.closest("[data-r]"); if (b) { S.sel = S.sel === b.dataset.r ? null : b.dataset.r; render(); } };
+}
+
+const who = (r) => r.name ? r.name.split(" ")[0] : r.id;
+function seatInfo(r) {
+  const s = S.seats[r.id], t = S.payload.test, d = S.details[r.id] || [];
+  let cls = s.state, text = s.state.replace("_", " ");
+  if (s.state === "retrying") text = `retry ${s.try}/3`;
+  if (s.state === "voted") { const i = t.options.indexOf(s.label); cls += s.label === "split" ? " split" : " o" + (i < 0 ? 0 : i); text = esc(s.label);
+    if (t.correct_answer && d.length) { const ok = d.filter((x) => x.status === "valid").every((x) => x.correct); text += ok ? ' <span aria-label="right">✓</span>' : ' <span aria-label="wrong">✗</span>'; } }
+  if (s.total > 1 && s.state !== "voted" && s.state !== "no_answer" && s.done) text += ` <span style="font-weight:400">${s.done}/${s.total}</span>`;
+  return { cls, text };
+}
+function seatHtml(r) {
+  const i = seatInfo(r), dim = S.model && r.model_id !== S.model;
+  const face = r.portrait ? `<img src="${esc(r.portrait)}" alt="">` : esc(r.id);
+  return `<button class="seat ${i.cls}${S.sel === r.id ? " sel" : ""}${dim ? " dim" : ""}" data-r="${esc(r.id)}" aria-label="${esc(who(r))}, ${esc(r.family)}: ${esc(S.seats[r.id].state)} ${esc(S.seats[r.id].label)}"><span class="face">${face}</span><span class="nm">${r.name ? esc(who(r)) : esc(r.age_band) + (r.nars === "high" ? " · uneasy" : " · at ease")}</span><span class="st">${i.text}</span><span class="md">${esc(r.family)}</span></button>`;
+}
+
+function render() {
+  if (!S.payload) return;
+  const p = S.payload, t = p.test, board = p.board, shown = board.filter((r) => !S.model || r.model_id === S.model);
+  $("#chip").className = "chip" + (S.mode === "live" ? " run" : "");
+  $("#chip").textContent = S.mode === "live" ? "Running live" : S.mode === "replay" ? (S.playing ? "Replaying" : "Replay paused") : "Finished";
+  const pb = $("#play"); pb.style.display = S.mode === "live" ? "none" : ""; pb.textContent = S.mode === "replay" ? (S.playing ? "Pause" : "Resume") : "Replay from start";
+  $("#speed").parentElement.style.display = S.mode === "live" ? "none" : "";
+  // counts and bar
+  const c = { waiting: 0, processing: 0, retrying: 0, no_answer: 0, split: 0 }; t.options.forEach((o) => c["v:" + o] = 0);
+  for (const r of shown) { const s = S.seats[r.id]; if (s.state === "voted") c[s.label === "split" ? "split" : "v:" + s.label]++; else c[s.state]++; }
+  const n = shown.length || 1, done = n - c.waiting - c.processing - c.retrying;
+  const parts = t.options.map((o, i) => `<span><strong>${c["v:" + o]}</strong> ${t.kind === "pair" ? "chose " : ""}${esc(o)}</span>`);
+  $("#counts").innerHTML = `<strong class="big">${shown.length ? done : 0} of ${shown.length} finished</strong>${parts.join("")}` +
+    (c.split ? `<span><strong>${c.split}</strong> split</span>` : "") + `<span><strong>${c.no_answer}</strong> no answer</span>` +
+    `<span style="color:var(--procink)"><strong>${c.processing}</strong> processing</span><span style="color:var(--retryink)"><strong>${c.retrying}</strong> retrying</span><span class="small">${c.waiting} waiting</span>` +
+    `<span class="small" style="margin-left:auto">Cost so far $${S.cost.toFixed(4)}</span>`;
+  const col = ["var(--a)", "var(--b)"];
+  $("#bar").innerHTML = t.options.map((o, i) => `<div style="background:${col[i]};width:${100 * c["v:" + o] / n}%"></div>`).join("") +
+    `<div style="background:#B7ACD9;width:${100 * c.split / n}%"></div><div style="background:#8A94A0;width:${100 * c.no_answer / n}%"></div>`;
+  $("#boardnote").textContent = `${board.length} reviewers, each played by one model. Pool ${p.session.pool_version}.`;
+  $("#filters").querySelectorAll("[data-m]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === S.model)));
+  // seats
+  let html = "";
+  if (S.group === "pairs") {
+    const seen = new Set(), ids = new Map(board.map((r) => [r.id, r])); html = '<div class="seats">';
+    for (const r of board) { if (seen.has(r.id)) continue; seen.add(r.id); const q = ids.get(r.partner);
+      html += `<div class="pair">${seatHtml(r)}${q && !seen.has(q.id) ? (seen.add(q.id), seatHtml(q)) : ""}</div>`; }
+    html += "</div>";
+  } else {
+    const groups = new Map(); for (const r of board) { const k = r[S.group]; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
+    html = [...groups.entries()].sort((a, b) => String(a[0]).localeCompare(String(b[0]))).map(([k, rs]) => `<div class="group"><div class="cap">${esc(S.group === "model_id" ? rs[0].family + " (" + rs[0].model + ")" : k)} · ${rs.length}</div><div class="flat">${rs.map(seatHtml).join("")}</div></div>`).join("");
+  }
+  $("#seats").innerHTML = html;
+  // detail
+  const r = board.find((x) => x.id === S.sel);
+  if (!r) $("#detail").innerHTML = '<span class="small">Select a seat to see who the reviewer is, what it saw and why it voted.</span>';
+  else { const s = S.seats[r.id], d = S.details[r.id] || [];
+    const state = s.state === "retrying" ? `Retrying, try ${s.try} of 3. The last try failed: ${esc(s.reason)}.` : s.state === "processing" ? "Processing: watching now (try 1 of 3)." : s.state === "waiting" ? (s.done ? `Waiting for its next request (${s.done} of ${s.total} done).` : "Waiting: not asked yet.") : s.state === "no_answer" ? `No answer after 3 tries (${esc(s.reason)}).` : "";
+    $("#detail").innerHTML = `<div class="row"><strong style="font-size:19px">${esc(r.name || r.id)}</strong><span class="small">${esc(r.id)}, played by ${esc(r.model)}</span></div>
+<div>${esc(r.gender)}, aged ${esc(r.age_band)}, ${esc(String(r.cultural_region).replace(/_/g, " "))}, ${esc(r.robot_experience)} experience of robots. ${r.nars === "high" ? "Uneasy around robots" : "Comfortable around robots"}. Big Five (O C E A N): ${esc(r.profile)}.</div>
+${state ? `<div>${state}</div>` : ""}` + d.map((v) => `<div>${v.status === "valid" ? `<strong>Chose ${esc(v.choice)}</strong>${"correct" in v ? (v.correct ? ' <span class="good">(right)</span>' : ' <span class="bad">(wrong)</span>') : ""}${v.order !== "a" ? ` <span class="small">[order ${esc(v.order.toUpperCase())}${t.repeats > 1 ? ", repeat " + v.repeat : ""}]</span>` : (t.repeats > 1 ? ` <span class="small">[repeat ${v.repeat}]</span>` : "")}<br><span class="small">Saw:</span> ${esc(v.description)}<br><span class="small">Why:</span> ${esc(v.comment)}` : `<strong>No answer</strong> <span class="small">(${esc(v.status)})</span>`}</div>`).join(""); }
+  $("#legend").innerHTML = `<span><span class="sw" style="background:#EEF1F4;border:1px solid var(--line)"></span>waiting</span><span><span class="sw" style="background:var(--proc)"></span>processing</span><span><span class="sw" style="background:var(--retry)"></span>retrying (try 2 or 3 of 3)</span>` +
+    t.options.map((o, i) => `<span><span class="sw" style="background:${col[i]}"></span>${t.kind === "pair" ? "chose " : ""}${esc(o)}</span>`).join("") +
+    (t.kind === "pair" || t.repeats > 1 ? `<span><span class="sw" style="background:#D8D2EA"></span>split (its votes differ)</span>` : "") +
+    `<span><span class="sw" style="border:1px dashed var(--mute)"></span>no answer after 3 tries</span><span>Each pair of seats is the same person, once at ease with robots and once uneasy.</span>`;
+  // log
+  const name = new Map(board.map((x) => [x.id, x])), lines = S.lines.filter((l) => !S.logOnly || !S.sel || l.reviewer === S.sel);
+  $("#log").innerHTML = lines.slice(-400).map((l) => { const b = name.get(l.reviewer) || {};
+    return `<div><span class="t">${esc(l.t.slice(11, 19))}</span><span class="w">${esc(l.reviewer)}${b.name ? " " + esc(who(b)) : ""}</span><span class="m">${esc(b.family || l.model)}</span><span class="${esc(l.level)}">${esc(l.text)}</span></div>`; }).join("") || '<span class="small">Nothing yet.</span>';
+  if (S.follow) $("#log").scrollTop = $("#log").scrollHeight;
+  $("#lognote").textContent = `${lines.length} line${lines.length === 1 ? "" : "s"}${lines.length > 400 ? ", showing the last 400" : ""}. Times are UTC. The full log is in the test's folder.`;
+  const lb = $("#logonly"); lb.style.display = S.sel ? "" : "none"; lb.setAttribute("aria-pressed", String(S.logOnly)); lb.textContent = S.sel ? (S.logOnly ? "Showing only " : "Show only ") + who(r || { id: S.sel }) : "";
+}
+
+async function loadNav() {
+  if (EMBED) { $("#navnote").textContent = "A saved replay. It plays from this folder with no server."; $("#nav").innerHTML = `<button class="test sel"><strong>${esc(EMBED.test.test_id)}</strong><span class="small">${esc(EMBED.test.name)}</span></button>`; return; }
+  let o; try { o = await (await fetch("/api/overview")).json(); } catch { return; }
+  S.overview = o; let html = "", first = null, running = null;
+  for (const s of o.sessions) {
+    html += `<div class="cap">${esc(s.project || s.session_id)} · ${esc(s.purpose)}</div>`;
+    if (!s.tests.length) html += `<div class="small">Board of ${s.board_size}. No test sent yet.</div>`;
+    for (const t of s.tests) { const k = s.session_id + "/" + t.test_id; first = first || [s.session_id, t.test_id]; if (t.state === "running") running = running || [s.session_id, t.test_id];
+      const tl = Object.entries(t.seats).filter(([a]) => !["waiting", "processing", "retrying"].includes(a)).map(([a, b]) => `${b} ${a.replace("_", " ")}`).join(", ");
+      html += `<button class="test ${t.state === "finished" ? "done" : ""} ${k === S.key ? "sel" : ""}" data-s="${esc(s.session_id)}" data-t="${esc(t.test_id)}"><strong>${esc(t.test_id.slice(0, 3))} ${t.calibration ? "Check: " : ""}${esc(t.name)}</strong><span class="small">${t.state === "running" ? "Running now" : esc(tl || "finished")} · $${(+t.cost_usd).toFixed(2)}</span></button>`; }
+  }
+  $("#nav").innerHTML = html || '<div class="small">No session is open.</div>';
+  $("#navnote").textContent = `The calling agent sends tests one at a time. This page only watches. Models: ${o.models_mode}.`;
+  $("#nav").querySelectorAll("[data-t]").forEach((b) => b.onclick = () => { S.auto = false; openTest(b.dataset.s, b.dataset.t).then(loadNav); });
+  const want = running || (S.key ? null : first);
+  if (want && S.auto !== false && want.join("/") !== S.key) openTest(want[0], want[1]).then(loadNav);
+  if (running && S.auto === false && S.mode !== "live" && S.lastRunning !== running.join("/")) { S.auto = true; }
+  S.lastRunning = running ? running.join("/") : null;
+}
+if (EMBED) { loadNav(); openTest(); } else { loadNav(); setInterval(loadNav, 3000); }
+</script>
+</body>
+</html>

@@ -29,52 +29,52 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-05-2026 17:45
-last_updated: 12-05-2026 18:10
+last_updated: 12-05-2026 19:30
 project: review-consortium
 project_key: NOKEY
 tracking_system: file-system
 story_location: _doc/implementation-artifacts
 development_status:
-  epic-1: backlog
-  1-1-launch-the-server: backlog
-  1-2-generate-the-personas: backlog
-  1-3-assign-models-and-publish-a-pool-version: backlog
-  1-4-describe-the-pool-and-get-the-reviewer-list: backlog
+  epic-1: in-progress
+  1-1-launch-the-server: review
+  1-2-generate-the-personas: review
+  1-3-assign-models-and-publish-a-pool-version: review
+  1-4-describe-the-pool-and-get-the-reviewer-list: review
   epic-1-retrospective: optional
 
-  epic-2: backlog
-  2-1-open-a-session-and-build-a-board: backlog
-  2-2-take-in-clips: backlog
-  2-3-plan-and-render-the-trials-of-a-test: backlog
-  2-4-dispatch-with-the-fake-model: backlog
-  2-5-follow-a-test-and-collect-the-result: backlog
-  2-6-write-the-record: backlog
-  2-7-resume-after-a-stop: backlog
+  epic-2: in-progress
+  2-1-open-a-session-and-build-a-board: review
+  2-2-take-in-clips: review
+  2-3-plan-and-render-the-trials-of-a-test: review
+  2-4-dispatch-with-the-fake-model: review
+  2-5-follow-a-test-and-collect-the-result: review
+  2-6-write-the-record: review
+  2-7-resume-after-a-stop: review
   epic-2-retrospective: optional
 
-  epic-3: backlog
-  3-1-cumulative-dataset: backlog
-  3-2-reporting-manifest: backlog
+  epic-3: in-progress
+  3-1-cumulative-dataset: review
+  3-2-reporting-manifest: review
   epic-3-retrospective: optional
 
-  epic-4: backlog
-  4-1-openrouter-adapter: backlog
-  4-2-report-what-it-cost: backlog
-  4-3-concurrency-and-rate-limits: backlog
-  4-4-publish-the-pool-with-real-models: backlog
+  epic-4: in-progress
+  4-1-openrouter-adapter: review
+  4-2-report-what-it-cost: review
+  4-3-concurrency-and-rate-limits: review
+  4-4-publish-the-pool-with-real-models: review
   epic-4-retrospective: optional
 
-  epic-5: backlog
-  5-1-live-view: backlog
-  5-2-seat-details-filter-and-grouping: backlog
-  5-3-replay: backlog
-  5-4-names-and-portraits: backlog
+  epic-5: in-progress
+  5-1-live-view: review
+  5-2-seat-details-filter-and-grouping: review
+  5-3-replay: review
+  5-4-names-and-portraits: review
   epic-5-retrospective: optional
 
-  epic-6: backlog
-  6-1-calibration-tests: backlog
-  6-2-calibration-status: backlog
-  6-3-known-answer-display: backlog
-  6-4-stability-check: backlog
-  6-5-model-benchmark: backlog
+  epic-6: in-progress
+  6-1-calibration-tests: review
+  6-2-calibration-status: review
+  6-3-known-answer-display: review
+  6-4-stability-check: review
+  6-5-model-benchmark: review
   epic-6-retrospective: optional

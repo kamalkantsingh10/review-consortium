@@ -1,9 +1,21 @@
 # Review Consortium
 
-A local MCP server that gives any AI agent a board of persona-conditioned AI reviewers for video clips.
+A board of AI reviewers for video clips, operated only by agents over MCP.
 
-The project was restarted from a clean slate on 2026-12-05. There is no code yet.
+```
+uv sync
+cp .env.example .env             # put the OpenRouter key in .env (never commit it)
+uv run consortium serve
+```
 
-- Requirements: `_doc/planning-artifacts/prds/prd-review-consortium-2026-12-05/prd.md`
-- Architecture: `_doc/planning-artifacts/architecture/architecture-review-consortium-2026-12-05/ARCHITECTURE-SPINE.md`
-- The earlier command-line version: branch `archive/cli-v1`, tag `cli-v1-final`; its planning documents are in `_doc/archive/cli-v1/`.
+- MCP for agents: `http://127.0.0.1:8765/mcp`
+- Board view to watch: `http://127.0.0.1:8765/`
+
+Without a key (or with `CONSORTIUM_FAKE=1`) the Models are played by a Fake model: free and synthetic.
+
+An agent's usual order: `get_reviewer_list`, `open_session`, `add_reviewers`, `start_test`, `test_status`,
+`test_result`. Everything a Session produces is written to the output folder the agent names.
+
+Tests: `uv run pytest` (no network). `uv run pytest -m live -s` calls OpenRouter and costs about 2 cents.
+
+Planning: `_doc/planning-artifacts/`. Build notes and open questions: `_doc/implementation-artifacts/build-log.md`.
