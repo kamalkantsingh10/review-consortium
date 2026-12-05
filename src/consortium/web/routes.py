@@ -19,6 +19,13 @@ def routes(app: App) -> list[Route]:
     async def page(_: Request) -> Response:
         return HTMLResponse(TEMPLATE.read_text(encoding="utf-8"), headers={"Cache-Control": "no-store"})
 
+    async def personas_page(_: Request) -> Response:
+        return HTMLResponse(TEMPLATE.with_name("personas.html").read_text(encoding="utf-8"),
+                            headers={"Cache-Control": "no-store"})
+
+    async def personas(_: Request) -> Response:
+        return JSONResponse(app.personas())
+
     async def overview(_: Request) -> Response:
         return JSONResponse(app.overview())
 
@@ -66,6 +73,6 @@ def routes(app: App) -> list[Route]:
         p: Path | None = app.home.portrait(rid) if rid.replace("-", "").isalnum() else None
         return FileResponse(p) if p else Response(status_code=404)
 
-    return [Route("/", page), Route("/api/overview", overview), Route("/api/view", view),
+    return [Route("/", page), Route("/personas", personas_page), Route("/api/personas", personas), Route("/api/overview", overview), Route("/api/view", view),
             Route("/api/events", events), Route("/clips/{session}/{name}", clip),
             Route("/portraits/{rid}", portrait)]

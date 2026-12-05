@@ -147,6 +147,9 @@ async def test_over_http_with_the_board_view(server, tmp_path, clips):
         assert len(view["board"]) == 64 and len(view["seats"]) == 64 and view["test"]["finished"]
         assert {s["state"] for s in view["seats"]} <= {"voted", "no_answer"}
         assert sum(1 for e in view["events"] if e["line"]["text"].startswith("asked")) >= 128
+        people = (await h.get("/api/personas")).json()
+        assert len(people["reviewers"]) == 512 and people["reviewers"][0]["card"] and people["reviewers"][0]["family"]
+        assert "The reviewers" in (await h.get("/personas")).text and 'href="/personas"' in page.text
         clip = await h.get(view["test"]["clip_urls"][0])
         assert clip.status_code == 200 and clip.headers["content-type"] == "video/mp4"
         async with h.stream("GET", "/api/events", params={"session": sid, "test": tid, "from": len(view["events"])}) as s:

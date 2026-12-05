@@ -12,7 +12,7 @@ button,select{font:inherit;cursor:pointer;color:var(--ink)}
 button:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 h1,h2{margin:0;font-weight:600}
 .page{display:flex;flex-wrap:wrap;gap:20px;padding:20px;align-items:flex-start}
-nav{flex:1 1 240px;max-width:340px;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+nav.side{flex:1 1 240px;max-width:340px;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
 main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:14px}
 section{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .cap{font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
@@ -64,11 +64,20 @@ section{border:1px solid var(--line);border-radius:12px;padding:16px;display:fle
 .log .retry{color:var(--retryink)}.log .fail{color:var(--bad)}
 .good{color:var(--good)}.bad{color:var(--bad)}
 .empty{padding:40px 10px;text-align:center;color:var(--mute)}
+.ribbon{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:10px 20px;background:#14171A;color:#fff}
+.ribbon .brand{font-weight:600;font-size:17px;margin-right:16px}
+.ribbon a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+.ribbon a:hover{background:#2A3037}.ribbon a[aria-current=page]{background:#fff;color:#14171A;font-weight:600}
+.ribbon a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ribbon .info{margin-left:auto;font-size:13px;color:#C5CCD4}
 </style>
 </head>
 <body>
+<header class="ribbon"><span class="brand">Review Consortium</span>
+<nav aria-label="Pages" id="ribbonnav" style="display:contents"><a href="/" aria-current="page">Board</a><a href="/personas">Reviewers</a></nav>
+<span class="info" id="ribboninfo"></span></header>
 <div class="page">
-<nav aria-label="Tests">
+<nav aria-label="Tests" class="side">
 <h2 style="font-size:18px">Tests</h2>
 <div class="small" id="navnote">The calling agent sends tests one at a time. This page only watches.</div>
 <div id="nav"></div>
@@ -228,6 +237,7 @@ ${state ? `<div>${state}</div>` : ""}` + d.map((v) => `<div>${v.status === "vali
 async function loadNav() {
   if (EMBED) { $("#navnote").textContent = "A saved replay. It plays from this folder with no server."; $("#nav").innerHTML = `<button class="test sel"><strong>${esc(EMBED.test.test_id)}</strong><span class="small">${esc(EMBED.test.name)}</span></button>`; return; }
   let o; try { o = await (await fetch("/api/overview")).json(); } catch { return; }
+  $("#ribboninfo").textContent = `Pool ${o.pool_version} · models: ${o.models_mode}`;
   S.overview = o; let html = "", first = null, running = null;
   for (const s of o.sessions) {
     html += `<div class="cap">${esc(s.project || s.session_id)} · ${esc(s.purpose)}</div>`;
@@ -244,7 +254,7 @@ async function loadNav() {
   if (running && S.auto === false && S.mode !== "live" && S.lastRunning !== running.join("/")) { S.auto = true; }
   S.lastRunning = running ? running.join("/") : null;
 }
-if (EMBED) { loadNav(); openTest(); } else { loadNav(); setInterval(loadNav, 3000); }
+if (EMBED) { $("#ribbonnav").remove(); $("#ribboninfo").textContent = "Saved replay · Pool " + EMBED.session.pool_version; loadNav(); openTest(); } else { loadNav(); setInterval(loadNav, 3000); }
 </script>
 </body>
 </html>

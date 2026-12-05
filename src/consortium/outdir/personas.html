@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Consortium: the reviewers</title>
+<style>
+:root{--ink:#14171A;--mute:#5B6672;--line:#D9DEE4;--soft:#F6F7F9;--a:#1F6FD6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{margin:0;font-size:26px;font-weight:600}
+a{color:var(--a)}
+select,input,button{font:inherit;color:var(--ink);min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #8A94A0;background:#fff}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0}
+.small{font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.head{display:flex;gap:12px;align-items:center}
+.face{flex:0 0 56px;height:56px;border-radius:50%;background:#EEF1F4;color:#3D4651;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;overflow:hidden}
+.face img{width:100%;height:100%;object-fit:cover}
+.name{font-weight:600;font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.tag.b{background:#EEF4FD;border-color:#C9DCF7;color:#174F9A}
+pre{margin:0;white-space:pre-wrap;font:13px/1.5 system-ui,sans-serif;background:var(--soft);border-radius:8px;padding:10px 12px}
+.ribbon{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:10px 20px;background:#14171A;color:#fff}
+.ribbon .brand{font-weight:600;font-size:17px;margin-right:16px}
+.ribbon a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+.ribbon a:hover{background:#2A3037}.ribbon a[aria-current=page]{background:#fff;color:#14171A;font-weight:600}
+.ribbon a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ribbon .info{margin-left:auto;font-size:13px;color:#C5CCD4}
+</style>
+</head>
+<body>
+<header class="ribbon"><span class="brand">Review Consortium</span>
+<nav aria-label="Pages" id="ribbonnav" style="display:contents"><a href="/">Board</a><a href="/personas" aria-current="page">Reviewers</a></nav>
+<span class="info" id="ribboninfo"></span></header>
+<div style="padding:20px">
+<h1>The reviewers</h1>
+<div class="small" id="note"></div>
+<div class="row">
+  <input id="q" type="search" placeholder="Search ID, name or card text" aria-label="Search" style="flex:1 1 220px">
+  <select id="f_model" aria-label="Model"></select><select id="f_nars" aria-label="Attitude to robots"></select>
+  <select id="f_age_band" aria-label="Age"></select><select id="f_gender" aria-label="Gender"></select>
+  <select id="f_cultural_region" aria-label="Region"></select>
+  <label><input type="checkbox" id="bal" style="min-height:0"> Balanced 64 only</label>
+</div>
+<div class="small" id="count"></div>
+<div class="grid" id="grid" style="margin-top:10px"></div>
+</div>
+<script>
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = (s) => document.querySelector(s);
+let D = null;
+const LABEL = { model: "All models", nars: "Any attitude", age_band: "Any age", gender: "Any gender", cultural_region: "Any region" };
+function draw() {
+  const q = $("#q").value.trim().toLowerCase(), f = {};
+  for (const k of Object.keys(LABEL)) f[k] = $("#f_" + k).value;
+  const rows = D.reviewers.filter((r) => Object.entries(f).every(([k, v]) => !v || r[k] === v) && (!$("#bal").checked || r.balanced_set) &&
+    (!q || (r.id + " " + r.name + " " + r.card).toLowerCase().includes(q)));
+  $("#count").textContent = `Showing ${rows.length} of ${D.reviewers.length}.`;
+  $("#grid").innerHTML = rows.map((r) => `<div class="card"><div class="head"><div class="face">${r.portrait ? `<img src="${esc(r.portrait)}" alt="">` : esc(r.id)}</div>
+<div><div class="name">${esc(r.name || r.id)}</div><div class="small">${r.name ? esc(r.id) + " · " : ""}matched partner ${esc(r.partner)}</div></div></div>
+<div class="tags"><span class="tag b">${esc(r.family)}</span><span class="tag">${r.nars === "high" ? "uneasy with robots" : "at ease with robots"}</span><span class="tag">${esc(r.age_band)}</span><span class="tag">${esc(r.gender)}</span><span class="tag">${esc(r.cultural_region.replace(/_/g, " "))}</span><span class="tag">${esc(r.robot_experience)} robot experience</span><span class="tag">OCEAN ${esc(r.profile)}</span>${r.balanced_set ? '<span class="tag b">balanced 64</span>' : ""}</div>
+<pre>${esc(r.card)}</pre><div class="small">Played by ${esc(r.model)}. The card above is exactly what the model is told about who it is.</div></div>`).join("");
+}
+fetch("/api/personas").then((r) => r.json()).then((d) => { D = d;
+  $("#ribboninfo").textContent = `Pool ${d.pool_version} · models: ${d.models_mode}`;
+  $("#note").textContent = `Pool ${d.pool_version}: ${d.reviewers.length} reviewers. Names and portraits are shown to people only; a model never receives them.` + (d.child_wording_approved ? "" : " The wording for ages 8-12 is a draft, not yet approved.");
+  for (const k of Object.keys(LABEL)) { const vals = [...new Set(d.reviewers.map((r) => r[k]))].sort();
+    $("#f_" + k).innerHTML = `<option value="">${LABEL[k]}</option>` + vals.map((v) => `<option>${esc(v)}</option>`).join(""); $("#f_" + k).onchange = draw; }
+  $("#q").oninput = draw; $("#bal").onchange = draw; draw(); });
+</script>
+</body>
+</html>

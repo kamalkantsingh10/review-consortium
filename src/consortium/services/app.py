@@ -610,6 +610,18 @@ class App:
         return records.view_payload(s.public(), run.meta, revs, mods, events, T.replay(events),
                                     [f"/clips/{s.id}/{c}.mp4" for c in run.meta.clips], display)
 
+    def personas(self) -> dict:
+        """Every Reviewer of the current Pool, for people to read. Names and portraits are display only."""
+        from consortium.core import wording
+        names = self.home.display_names()
+        mod = {m.id: m for m in self.pool.models}
+        return {"pool_version": self.pool.version, "child_wording_approved": wording.CHILD_WORDING_APPROVED,
+                "models_mode": "live" if self.live else "fake",
+                "reviewers": [{**r.model_dump(), "model": mod[r.model_id].model, "family": mod[r.model_id].family,
+                               "name": names.get(r.id, ""),
+                               "portrait": f"/portraits/{r.id}" if self.home.portrait(r.id) else ""}
+                              for r in self.pool.reviewers]}
+
     def subscribe(self, session_id: str, test_id: str) -> tuple[TestRun, asyncio.Queue]:
         _, run = self._test(session_id, test_id)
         q: asyncio.Queue = asyncio.Queue()
