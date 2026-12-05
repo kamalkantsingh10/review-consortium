@@ -186,3 +186,23 @@ def test_server_listens_on_loopback_only_and_never_prints_the_key(tmp_path):
     assert "127.0.0.1" in err and "NOT-A-REAL-KEY" not in out + err
     blob = b"".join(p.read_bytes() for p in (tmp_path / "home").rglob("*") if p.is_file())
     assert b"NOT-A-REAL-KEY" not in blob
+
+
+async def test_benchmark_takes_named_personas_and_a_two_clip_test(app, tmp_path, clips):
+    async with Client(tools.build(app)) as c:
+        ids = [r.id for r in app.pool.reviewers if r.balanced_set][10:14]
+        bad = await call(c, "benchmark_models", output_folder=str(tmp_path / "b0"), candidates=[{"model": "x/y", "provider": "fake"}],
+                         personas=["r001", "nobody"],
+                         tests=[{"name": "t", "clip": str(clips["a"]), "question": "Did it blink?", "correct_answer": "Yes", "cue": "blink"}])
+        assert bad["error"]["code"] == "personas_invalid"
+        out = await call(c, "benchmark_models", output_folder=str(tmp_path / "bench2"), personas=ids,
+                         candidates=[{"model": "paid/model-a", "provider": "fake"}],
+                         tests=[{"name": "which", "clips": [str(clips["a"]), str(clips["b"])], "question": "Which one blinks?",
+                                 "correct_answer": "A", "cue": "blink", "cue_present": True}])
+        assert out["personas"] == ids and out["trials"] == 4 * 2 * 2, out  # 4 personas, both orders, 2 repeats
+        for _ in range(600):
+            res = await call(c, "benchmark_result", benchmark_id=out["benchmark_id"])
+            if res["state"] != "running":
+                break
+            await asyncio.sleep(0.05)
+        assert res["state"] == "finished" and res["table"][0]["of_with_cue"] == 16, res

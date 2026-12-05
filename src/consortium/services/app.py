@@ -670,9 +670,11 @@ class App:
 
     # ================================================================= Benchmark
     async def benchmark_models(self, output_folder: str, candidates: list[dict], tests: list[dict],
-                               project: str = "", repeats: int = 2) -> dict:
+                               project: str = "", repeats: int = 2, personas: list[str] | None = None) -> dict:
         """Run calibration Clips against candidate Models (FR-27). Each `tests` item:
-        {name, clip, question, correct_answer, cue, answers?}. A background job."""
+        {name, clip or clips, question, correct_answer, cue, answers?}. `personas` names the Pool
+        Reviewers whose Personas every candidate plays; without it, the first 8 of the balanced 64.
+        A background job."""
         if not isinstance(candidates, list) or not candidates:
             raise ConsortiumError("candidates_missing", "no candidate Models were given",
                                   "give a list such as [{'model': 'qwen/qwen3.8-omni-flash'}]")
@@ -703,7 +705,16 @@ class App:
         if not mods:
             raise ConsortiumError("candidates_refused", "every candidate was refused: " + "; ".join(f"{r['candidate']} ({r['reason']})" for r in refused),
                                   "give exact IDs of Models that accept video")
-        base = [r for r in self.pool.reviewers if r.balanced_set][:BENCH_PERSONAS]
+        if personas:
+            by_id = {r.id: r for r in self.pool.reviewers}
+            unknown = [p for p in personas if p not in by_id]
+            if unknown or len(set(personas)) != len(personas) or len(personas) > 64:
+                raise ConsortiumError("personas_invalid", "personas must be up to 64 different Reviewer IDs of the Pool"
+                                      + (f"; unknown: {', '.join(map(str, unknown[:5]))}" if unknown else ""),
+                                      "use IDs from get_reviewer_list")
+            base = [by_id[p] for p in personas]
+        else:
+            base = [r for r in self.pool.reviewers if r.balanced_set][:BENCH_PERSONAS]
         revs = [r.model_copy(update={"id": f"{m.id}-{r.id}", "model_id": m.id})
                 for m in mods for r in base]
         info = {"session_id": "s_" + _b32(secrets.token_bytes(8)), "project": project or "", "purpose": "benchmark",
@@ -736,8 +747,9 @@ class App:
         s.benchmark["task"] = asyncio.create_task(self._run_benchmark(s, specs))
         return {"benchmark_id": s.id, "output_folder": str(folder), "state": "running",
                 "candidates": [{"id": m.id, "model": m.model} for m in mods], "refused": refused,
-                "tests": len(specs), "trials": len(specs) * len(revs) * repeats,
-                "note": "collect with benchmark_result; each candidate is asked through the ordinary request, with the same 8 Personas"}
+                "tests": len(specs), "trials": sum(len(revs) * repeats * (2 if chk["kind"] == "pair" else 1) for _, _, chk in specs),
+                "personas": [r.id for r in base],
+                "note": f"collect with benchmark_result; each candidate is asked through the ordinary request, with the same {len(base)} Personas"}
 
     async def _no_video(self, mods: list[ModelDef]) -> list[str]:
         adapter = self.engine.adapters.get("openrouter")

@@ -165,13 +165,15 @@ def build(app: App) -> MCPServer:
     @mcp.tool()
     @_safe
     async def benchmark_models(output_folder: str, candidates: list[dict], tests: list[dict], project: str = "",
-                               repeats: int = 2) -> dict:
+                               repeats: int = 2, personas: list[str] | None = None) -> dict:
         """Compare candidate models, paid or free-tier, on calibration clips. Returns at once.
         `candidates`: objects with model (exact ID) and optionally upstream, usd_per_mtok_in, usd_per_mtok_out.
-        `tests`: objects with name, clip (path), question, correct_answer, cue, and optionally answers and
-        cue_present. Each candidate is asked through the ordinary request with the same 8 personas.
+        `tests`: objects with name, clip (path) or clips (two paths; correct_answer is then A or B),
+        question, correct_answer, cue, and optionally answers and cue_present.
+        Each candidate is asked through the ordinary request with the same personas: the reviewer IDs
+        in `personas` (up to 64), or the first 8 of the balanced 64.
         Collect the comparison table with benchmark_result."""
-        return await app.benchmark_models(output_folder, candidates, tests, project, repeats)
+        return await app.benchmark_models(output_folder, candidates, tests, project, repeats, personas)
 
     @mcp.tool()
     @_safe
