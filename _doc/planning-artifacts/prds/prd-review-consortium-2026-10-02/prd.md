@@ -1,6 +1,6 @@
 ---
 title: "PRD: Review Consortium"
-status: final
+status: superseded
 created: 2026-10-02
 updated: 2026-10-02
 ---

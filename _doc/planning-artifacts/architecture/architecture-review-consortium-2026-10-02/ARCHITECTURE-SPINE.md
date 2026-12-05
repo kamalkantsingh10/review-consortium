@@ -5,7 +5,7 @@ purpose: build-substrate
 altitude: initiative
 paradigm: 'hexagonal-lite (pure domain core + one provider port), use cases as pipeline stages over one shared execution engine'
 scope: 'Whole system: the consortium Python package and the Study folder contract'
-status: final
+status: superseded
 created: '2026-10-02'
 updated: '2026-10-02'
 binds: [FR-1..FR-27, NFR-1..NFR-10]
