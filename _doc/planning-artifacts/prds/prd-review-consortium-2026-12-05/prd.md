@@ -270,6 +270,8 @@ Each Output folder has a manifest with what a methods section needs: Models, ver
 While a Test runs, the page plays its Clips and shows each Reviewer's seat change from waiting to its Vote, with the Model that plays it.
 
 **Consequences (testable):**
+- Every seat shows the Reviewer's current state at all times: waiting, processing, retrying (with the try number, 2 of 3 or 3 of 3), voted (with the Vote), or no answer (with the reason: invalid, refused or failed).
+- With two Clips or repeats, a Reviewer has several Trials; the seat shows how many are done and the state of the one in progress.
 - Selecting a seat shows the Reviewer's attributes and Comment.
 - The view can be filtered by Model and grouped by Persona attribute.
 

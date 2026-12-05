@@ -85,7 +85,7 @@ From the architecture spine:
 No UX document exists. The Board view follows Kamal's sketch and the mock-up at https://claude.ai/artifact/BBHqL4s95vPgfexZM8vgN8 :
 
 UX-1: Tests listed in a left column; the Clip or Clips playing; a bar showing how many voted and how; Reviewers as seats in pairs with aisles. White background.
-UX-2: A seat shows the Reviewer's portrait or ID, its Vote and the Model that plays it; waiting seats are grey.
+UX-2: A seat shows the Reviewer's portrait or ID, the Model that plays it, and its current state at all times: waiting, processing, retrying (2 of 3, 3 of 3), voted (with the Vote), or no answer (with the reason).
 UX-3: Two Clips are labelled A and B and play together; a Vote counts for the Clip, not the side.
 UX-4: Selecting a seat shows attributes, Description and Comment.
 
@@ -348,7 +348,8 @@ So that a Test produces Votes.
 
 **Given** planned Trials on a Board of Fake-model Reviewers
 **When** the engine dispatches
-**Then** each request is appended to `requests.jsonl` before its `sent` event, and each response to `responses.jsonl` before its terminal event, with all writes done by the Session's one writer
+**Then** every attempt's start and end are events in `timeline.jsonl` with the attempt number and, on failure, the reason
+**And** each request is appended to `requests.jsonl` before its `sent` event, and each response to `responses.jsonl` before its terminal event, with all writes done by the Session's one writer
 
 **Given** a response
 **When** it is validated
@@ -373,7 +374,7 @@ So that I can use the Board's judgement.
 
 **Given** a running Test
 **When** I call `test_status`
-**Then** I get counts by Trial state and the number retried, at once
+**Then** I get counts by Trial state and the number retried, at once, and each Reviewer's current state (waiting, processing, retrying n of 3, voted, no answer)
 
 **Given** a finished Test
 **When** I call `test_result`
@@ -604,7 +605,8 @@ So that I can see the Board at work.
 **When** I watch
 **Then** its Clip plays, or its two Clips play together labelled A and B, with the question above
 **And** a bar shows how many have voted and how many chose each answer
-**And** each Reviewer is a seat, in matched pairs with aisles, grey while waiting and showing its Vote and Model once it has voted
+**And** each Reviewer is a seat, in matched pairs with aisles, showing its Model and its current state: waiting (grey), processing, retrying with the try number (2 of 3, 3 of 3), voted with its Vote, or no answer with the reason (invalid, refused, failed)
+**And** when a Reviewer has several Trials (two orders, repeats), the seat shows how many are done and the state of the one in progress
 
 **Given** the timeline
 **When** an event is written

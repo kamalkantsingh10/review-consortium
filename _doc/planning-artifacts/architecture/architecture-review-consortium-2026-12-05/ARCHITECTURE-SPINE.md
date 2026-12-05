@@ -183,6 +183,7 @@ graph TD
 - **Prevents:** a viewer changing data; a replay that needs the server.
 - **Rule:**
   - Live view: the page receives the same events that are written to `timeline.jsonl`.
+  - A seat's state (waiting, processing, retrying n of 3, voted, no answer) is computed from those events by one function in `core`, used by the live page, the replay and `test_status`. The timeline therefore logs every attempt's start and end with its reason.
   - Replay: the page plays a finished `timeline.jsonl` with its original timing.
   - `replay.html` embeds its timeline and loads Clips by relative path, so it opens from disk.
   - Display names and portraits are joined in the page from `core.display` data; they are copied into an Output folder only under `display/`, which the Dataset builder never reads.
