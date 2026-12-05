@@ -620,7 +620,8 @@ class App:
                               "state": "finished" if run.state.finished else "running",
                               "cost_usd": costs.usd(run.state.cost()), "seats": labels})
             out.append({"session_id": s.id, "project": s.info["project"], "purpose": s.info["purpose"],
-                        "folder": str(s.folder), "board_size": len(s.info["board"]), "tests": tests})
+                        "folder": str(s.folder), "board_size": len(s.info["board"]), "board": list(s.info["board"]),
+                        "board_frozen": s.info["board_frozen"], "tests": tests})
         return {"sessions": out, "pool_version": self.pool.version, "models_mode": "live" if self.live else "fake"}
 
     def view(self, session_id: str, test_id: str) -> dict:

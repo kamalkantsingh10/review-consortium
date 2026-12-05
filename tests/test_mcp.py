@@ -142,6 +142,7 @@ async def test_over_http_with_the_board_view(server, tmp_path, clips):
         page = await h.get("/")
         assert page.status_code == 200 and "The board" in page.text and "/*EMBED*/null" in page.text
         ov = (await h.get("/api/overview")).json()
+        assert len(ov["sessions"][0]["board"]) == 64 and ov["sessions"][0]["board_frozen"] and "showSeated" in page.text
         assert ov["sessions"][0]["tests"][0]["test_id"] == tid and "fake" in ov["models_mode"]
         view = (await h.get("/api/view", params={"session": sid, "test": tid})).json()
         assert len(view["board"]) == 64 and len(view["seats"]) == 64 and view["test"]["finished"]

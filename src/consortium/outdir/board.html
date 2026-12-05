@@ -230,6 +230,25 @@ ${state ? `<div>${state}</div>` : ""}` + d.map((v) => `<div>${v.status === "vali
   const lb = $("#logonly"); lb.style.display = S.sel ? "" : "none"; lb.setAttribute("aria-pressed", String(S.logOnly)); lb.textContent = S.sel ? (S.logOnly ? "Showing only " : "Show only ") + who(r || { id: S.sel }) : "";
 }
 
+async function showSeated(s) {
+  const sig = s.session_id + ":" + s.board.join(",");
+  if (S.seatedSig === sig) return;
+  if (!S.people) { const d = await (await fetch("/api/personas")).json(); S.people = new Map(d.reviewers.map((r) => [r.id, r])); }
+  S.seatedSig = sig;
+  const rs = s.board.map((id) => S.people.get(id)).filter(Boolean);
+  const count = (k, f = (v) => v) => Object.entries(rs.reduce((m, r) => (m[r[k]] = (m[r[k]] || 0) + 1, m), {})).sort().map(([v, n]) => `${n} ${f(v)}`).join(", ");
+  const one = S.seatedSel && rs.find((r) => r.id === S.seatedSel);
+  $("#main").innerHTML = `<section>
+  <div class="row"><span class="small">${esc(s.project || s.session_id)} · ${esc(s.purpose)}</span><span class="chip">Waiting for the first test</span></div>
+  <h1 style="font-size:28px">${rs.length ? `A board of ${rs.length} is seated` : "The session is open. No reviewers are seated yet."}</h1>
+  <div class="small">The calling agent can still add or remove reviewers. The board is fixed when the first test starts. Results go to ${esc(s.folder)}.</div>
+  ${rs.length ? `<div class="small"><strong>Models:</strong> ${esc(count("family"))} · <strong>Age:</strong> ${esc(count("age_band"))} · <strong>Attitude to robots:</strong> ${esc(count("nars", (v) => v === "high" ? "uneasy" : "at ease"))} · <strong>Gender:</strong> ${esc(count("gender"))}</div>` : ""}
+  <div class="detail">${one ? `<div class="row"><strong style="font-size:19px">${esc(one.name || one.id)}</strong><span class="small">${esc(one.id)}, played by ${esc(one.model)}</span></div><div style="white-space:pre-wrap">${esc(one.card)}</div>` : '<span class="small">Select a seat to see who the reviewer is.</span>'}</div>
+  <div class="seats" id="seated">${rs.map((r) => `<button class="seat waiting${S.seatedSel === r.id ? " sel" : ""}" data-r="${esc(r.id)}" aria-label="${esc(r.name || r.id)}, ${esc(r.family)}, waiting"><span class="face" style="filter:none;opacity:1">${r.portrait ? `<img src="${esc(r.portrait)}" alt="">` : esc(r.id)}</span><span class="nm">${r.name ? esc(r.name.split(" ")[0]) : esc(r.age_band)}</span><span class="st">waiting</span><span class="md">${esc(r.family)}</span></button>`).join("")}</div>
+</section>`;
+  const grid = $("#seated"); if (grid) grid.onclick = (e) => { const b = e.target.closest("[data-r]"); if (b) { S.seatedSel = S.seatedSel === b.dataset.r ? null : b.dataset.r; S.seatedSig = ""; showSeated(s); } };
+}
+
 async function loadNav() {
   if (EMBED) { $("#navnote").textContent = "A saved replay. It plays from this folder with no server."; $("#nav").innerHTML = `<button class="test sel"><strong>${esc(EMBED.test.test_id)}</strong><span class="small">${esc(EMBED.test.name)}</span></button>`; return; }
   let o; try { o = await (await fetch("/api/overview")).json(); } catch { return; }
@@ -237,7 +256,7 @@ async function loadNav() {
   S.overview = o; let html = "", first = null, running = null;
   for (const s of o.sessions) {
     html += `<div class="cap">${esc(s.project || s.session_id)} · ${esc(s.purpose)}</div>`;
-    if (!s.tests.length) html += `<div class="small">Board of ${s.board_size}. No test sent yet.</div>`;
+    if (!s.tests.length) html += `<button class="test ${S.seated === s.session_id ? "sel" : ""}" data-b="${esc(s.session_id)}"><strong>Board of ${s.board_size}</strong><span class="small">Seated. No test sent yet.</span></button>`;
     for (const t of s.tests) { const k = s.session_id + "/" + t.test_id; first = first || [s.session_id, t.test_id]; if (t.state === "running") running = running || [s.session_id, t.test_id];
       const tl = Object.entries(t.seats).filter(([a]) => !["waiting", "processing", "retrying"].includes(a)).map(([a, b]) => `${b} ${a.replace("_", " ")}`).join(", ");
       html += `<button class="test ${t.state === "finished" ? "done" : ""} ${k === S.key ? "sel" : ""}" data-s="${esc(s.session_id)}" data-t="${esc(t.test_id)}"><strong>${esc(t.test_id.slice(0, 3))} ${t.calibration ? "Check: " : ""}${esc(t.name)}</strong><span class="small">${t.state === "running" ? "Running now" : esc(tl || "finished")} · $${(+t.cost_usd).toFixed(2)}</span></button>`; }
@@ -245,6 +264,10 @@ async function loadNav() {
   $("#nav").innerHTML = html || '<div class="small">No session is open.</div>';
   $("#navnote").textContent = `The calling agent sends tests one at a time. This page only watches. Models: ${o.models_mode}.`;
   $("#nav").querySelectorAll("[data-t]").forEach((b) => b.onclick = () => { S.auto = false; openTest(b.dataset.s, b.dataset.t).then(loadNav); });
+  $("#nav").querySelectorAll("[data-b]").forEach((b) => b.onclick = () => { S.seated = b.dataset.b; S.seatedSig = ""; loadNav(); });
+  // a Session with a Board but no Test yet: show who is seated
+  const idle = o.sessions.find((s) => !s.tests.length && (S.seated ? s.session_id === S.seated : true));
+  if (idle && !S.key && !running) { S.seated = idle.session_id; showSeated(idle); }
   const want = running || (S.key ? null : first);
   if (want && S.auto !== false && want.join("/") !== S.key) openTest(want[0], want[1]).then(loadNav);
   if (running && S.auto === false && S.mode !== "live" && S.lastRunning !== running.join("/")) { S.auto = true; }
