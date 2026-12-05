@@ -198,7 +198,7 @@ graph TD
 | Errors | One `ConsortiumError(code, message, fix)`. Tools return `{code, message, fix}`; codes are snake_case and stable. |
 | Tool names | `describe_pool`, `build_pool`, `get_reviewer_list`, `open_session`, `add_reviewers`, `remove_reviewers`, `close_session`, `estimate_test`, `start_test`, `test_status`, `test_result`, `list_tests`. |
 | Config | Built-in defaults in one module, overridable only by environment variables at launch. No file a person edits. |
-| Secrets | `OPENROUTER_API_KEY` from the environment only; never logged or written. |
+| Secrets | `OPENROUTER_API_KEY` from the environment; at launch `serve` also loads a git-ignored `.env` file in the working directory, without overriding a variable already set. The application never logs the key or writes it anywhere. |
 | Money | USD as a decimal string. |
 | Logging | stdlib `logging` to stderr and a file in the application home. No telemetry. |
 | Purpose | A Session is `study` or `poll`; every result, Record and Dataset row carries it. |

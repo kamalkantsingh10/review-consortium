@@ -12,3 +12,8 @@ htmlcov/
 # Claude Code agents and skills (local tooling)
 .claude/agents/
 .claude/skills/
+
+# Local secrets
+.env
+.env.*
+!.env.example

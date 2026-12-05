@@ -180,6 +180,10 @@ So that I have somewhere to send work.
 **When** the server starts
 **Then** it starts normally and says only the Fake model is available
 
+**Given** a `.env` file in the working directory
+**When** the server starts
+**Then** it loads `OPENROUTER_API_KEY` from it unless the variable is already set, and never prints or stores the key
+
 ### Story 1.2: Generate the Personas
 
 As a calling agent,
