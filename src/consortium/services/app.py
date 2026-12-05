@@ -110,7 +110,15 @@ class App:
         """On first launch the default Pool is built (FR-2a). Later launches load the current one."""
         current = self.home.get("current_pool")
         if current and self.home.has_pool(current):
-            return self.home.load_pool(current)
+            stored = self.home.load_pool(current)
+            # The same seed and Models must give the same Pool. If they no longer do, the Persona
+            # generator or the wording changed since it was built: publish the new version.
+            fresh = pools.build(stored.seed, list(stored.models))
+            if fresh.version == stored.version:
+                return stored
+            self.home.save_pool(fresh, files.now(), f"rebuilt: Personas or wording changed since {stored.version}")
+            log.warning("Pool %s was built by older Persona rules; now using %s", stored.version, fresh.version)
+            return fresh
         pool = pools.build(DEFAULT_SEED, self.default_models)
         self.home.save_pool(pool, files.now(), "default Pool built at first launch")
         return pool

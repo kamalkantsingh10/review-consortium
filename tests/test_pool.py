@@ -127,3 +127,20 @@ def test_describe_pool(app):
     assert d["models"][0]["spread"]["nars"] == {"high": 64, "low": 64}
     assert d["wording"]["child_wording_approved"] is False
     assert "fake" in d["models_mode"]
+
+
+def test_a_pool_built_by_older_persona_rules_is_replaced_at_launch(home):
+    import json
+    app = new_app(home)
+    v = app.pool.version
+    path = home.pool_dir(v) / "pool.json"
+    data = json.loads(path.read_text())
+    data["reviewers"][0]["card"] = "an older card"  # as if the generator had changed since
+    data["version"] = "0ld0ld0ld0ld"
+    home.pool_dir("0ld0ld0ld0ld").mkdir(parents=True)
+    (home.pool_dir("0ld0ld0ld0ld") / "pool.json").write_text(json.dumps(data))
+    home.set("current_pool", "0ld0ld0ld0ld")
+    again = new_app(home)
+    assert again.pool.version == v and again.pool.reviewers[0].card != "an older card"
+    assert home.get("current_pool") == v and home.has_pool("0ld0ld0ld0ld"), "the old version is kept on disk"
+    assert "rebuilt" in home.pool_builds()[-1]["note"]
