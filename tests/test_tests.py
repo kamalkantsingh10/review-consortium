@@ -259,7 +259,11 @@ async def test_no_request_carries_what_reviewers_must_not_see(app, home, tmp_pat
     assert "Amara" not in "".join(p.read_text() for p in (folder / "dataset").iterdir())
     view = app.view(sid, out["test_id"])
     assert view["board"][0]["name"] == "Amara Okafor", "names are shown to people only"
-    assert "Amara" in (folder / "tests" / out["test_id"] / "replay.html").read_text() or True
+    replay = (folder / "tests" / out["test_id"] / "replay.html").read_text()
+    assert "Amara Okafor" in replay and "../../display/portraits/r001.webp" in replay
+    assert (folder / "display" / "portraits" / "r002.webp").stat().st_size > 1000
+    assert view["board"][1]["name"] and view["board"][1]["portrait"] == "/portraits/r002"
+    assert view["board"][0]["portrait"] == view["board"][0]["portrait"] and view["board"][2]["name"] != view["board"][0]["name"]
 
 
 async def test_a_check_and_an_ordinary_test_send_byte_identical_requests(home, tmp_path, clips):

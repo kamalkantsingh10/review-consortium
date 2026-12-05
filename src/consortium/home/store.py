@@ -21,6 +21,9 @@ CREATE TABLE IF NOT EXISTS calibration_results (
 """
 
 
+SHIPPED = Path(__file__).resolve().parent.parent / "display"  # names and portraits; for people only
+
+
 def default_home() -> Path:
     env = os.environ.get("CONSORTIUM_HOME")
     if env:
@@ -32,6 +35,7 @@ def default_home() -> Path:
 class Home:
     def __init__(self, root: Path | None = None) -> None:
         self.root = root or default_home()
+        self._shipped: dict | None = None
         self.root.mkdir(parents=True, exist_ok=True)
         (self.root / "pools").mkdir(exist_ok=True)
         (self.root / "display" / "portraits").mkdir(parents=True, exist_ok=True)
@@ -99,16 +103,28 @@ class Home:
 
     # ---- display (never read by render or the Dataset builder) ---------------
     def display_names(self) -> dict[str, str]:
-        p = self.root / "display" / "names.json"
-        try:
-            data = json.loads(p.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            return {}
-        return {k: str(v) for k, v in data.items()} if isinstance(data, dict) else {}
+        """The names shipped with the application, overridden by display/names.json in the home."""
+        out: dict[str, str] = {}
+        for p in (SHIPPED / "names.json", self.root / "display" / "names.json"):
+            try:
+                data = json.loads(p.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if isinstance(data, dict):
+                out.update({k: str(v) for k, v in data.items()})
+        return out
 
     def portrait(self, rid: str) -> Path | None:
+        """A portrait in the home wins; else the shipped one (a matched pair shares a portrait)."""
         for ext in ("webp", "jpg", "png"):
             p = self.root / "display" / "portraits" / f"{rid}.{ext}"
             if p.exists():
                 return p
-        return None
+        if self._shipped is None:
+            try:
+                self._shipped = json.loads((SHIPPED / "portraits.json").read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                self._shipped = {}
+        name = self._shipped.get(rid)
+        p = SHIPPED / "portraits" / name if isinstance(name, str) and "/" not in name else None
+        return p if p and p.exists() else None

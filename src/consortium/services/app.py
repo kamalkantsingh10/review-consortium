@@ -14,6 +14,7 @@ import logging
 import os
 import re
 import secrets
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -437,6 +438,7 @@ class App:
                              "".join(r.model_dump_json() + "\n" for r in revs))
             files.write_json(s.folder / "board" / "models.json", [m.model_dump() for m in mods])
             files.write_text(s.folder / "board" / "reviewer-list.txt", boards.reviewer_list(self.pool, self.calibration_status()))
+            self._copy_display(s, [r.id for r in revs])
             s.info["board_frozen"] = True
             s.save()
         if is_cal:
@@ -469,6 +471,18 @@ class App:
                 "clips": clip_ids, "clips_sent_to": providers, "calibration_for_cues": cal,
                 "notes": chk["notes"] + (["no Reviewer is refused for calibration; each row carries its status"]
                                          if meta.cues else [])}
+
+    def _copy_display(self, s: Session, ids: list[str]) -> None:
+        """Names and portraits of the Board, copied so a replay shows them with no server.
+        Shown to people only: no request and no Dataset file reads them."""
+        names = self.home.display_names()
+        files.write_json(s.folder / "display" / "names.json", {i: names[i] for i in ids if i in names})
+        for i in ids:
+            src = self.home.portrait(i)
+            if src:
+                target = s.folder / "display" / "portraits" / f"{i}{src.suffix}"
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(src, target)
 
     async def _not_served(self, mods: list[ModelDef]) -> list[str]:
         adapter = self.engine.adapters.get("openrouter")
