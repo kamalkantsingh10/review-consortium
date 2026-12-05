@@ -13,6 +13,7 @@ from datetime import datetime
 
 from consortium.core.cost import usd
 from consortium.core.display import TestMeta
+from consortium.core.render import COULD_NOT_TELL
 from consortium.core.trials import TestState, choice_of
 
 ATTRS = ("profile", "nars", "age_band", "gender", "cultural_region", "robot_experience")
@@ -75,6 +76,11 @@ def to_csv(rows: list[dict], columns: list[str]) -> str:
     return buf.getvalue()
 
 
+def options_of(meta: TestMeta) -> list[str]:
+    """The answers a Vote can be: A and B for two Clips, else the caller's two; plus "Could not tell" if offered."""
+    return (["A", "B"] if meta.kind == "pair" else list(meta.answers)) + ([COULD_NOT_TELL] if meta.could_not_tell else [])
+
+
 def _tally(rows: list[dict], options: list[str]) -> dict:
     c = Counter(r["choice"] for r in rows if r["status"] == "valid")
     out = {o: c.get(o, 0) for o in options}
@@ -100,7 +106,7 @@ def stability(rows: list[dict]) -> dict:
         for x in rs:
             if x["order"] in ("ab", "ba"):
                 reps[x["repeat"]][x["order"]] = x
-        both = [v for v in reps.values() if len(v) == 2]
+        both = [v for v in reps.values() if len(v) == 2 and v["ab"]["position"] and v["ba"]["position"]]
         if both:
             followed = sum(1 for v in both if v["ab"]["position"] == v["ba"]["position"])
             entry["pairs"], entry["followed_position"] = len(both), followed
@@ -119,7 +125,7 @@ def stability(rows: list[dict]) -> dict:
 def result(session: dict, meta: TestMeta, reviewers: list[dict], models: list[dict], st: TestState,
            record_path: str) -> dict:
     rows = trial_rows(session, meta, reviewers, models, st)
-    options = ["A", "B"] if meta.kind == "pair" else list(meta.answers)
+    options = options_of(meta)
     finished = st.finished is not None
     res: dict = {
         "test_id": meta.test_id, "name": meta.name, "state": "finished" if finished else "running",

@@ -47,7 +47,7 @@ def view_payload(session: dict, meta: TestMeta, reviewers: list[dict], models: l
         "session": {"session_id": session["session_id"], "project": session["project"], "purpose": session["purpose"],
                     "pool_version": session["pool_version"]},
         "test": {"test_id": meta.test_id, "name": meta.name, "description": meta.description, "kind": meta.kind,
-                 "question": meta.question, "options": ["A", "B"] if meta.kind == "pair" else meta.answers,
+                 "question": meta.question, "options": tally.options_of(meta),
                  "clips": meta.clips, "clip_urls": clip_urls, "clip_seconds": meta.clip_seconds,
                  "repeats": meta.repeats, "correct_answer": meta.correct_answer, "cues": meta.cues,
                  "started": st.started, "finished": st.finished},

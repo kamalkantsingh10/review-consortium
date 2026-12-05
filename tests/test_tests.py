@@ -107,7 +107,7 @@ async def test_pair_counts_votes_by_clip_not_position(home, tmp_path, clips):
     sid = opened(app, tmp_path)
     out = await run_test(app, sid, name="t", question=Q, clips=[str(clips["a"]), str(clips["b"])])
     r = app.test_result(sid, out["test_id"])
-    assert r["trials"] == 16 and r["tally"] == {"A": 8, "B": 8, "no_answer": 0}
+    assert r["trials"] == 16 and r["tally"] == {"A": 8, "B": 8, "Could not tell": 0, "no_answer": 0}
     assert r["position"] == {"chose_first_shown": 16, "chose_second_shown": 0}
     assert r["stability"]["position_followed_share"] == 1.0
     assert {x["label"] for x in r["reviewers"]} == {"split"}
@@ -178,7 +178,7 @@ async def test_tolerated_reply_shapes_are_valid(home, tmp_path, clips):
         app = new_app(home, script=lambda *a, reply=reply: reply)
         sid = opened(app, tmp_path, ids=["r001"], name=f"o{i}", purpose="poll")
         out = await run_test(app, sid, name="t", question="Did it blink?", clips=[str(clips["a"])])
-        assert app.test_result(sid, out["test_id"])["tally"] == {"Yes": 1, "No": 0, "no_answer": 0}, reply
+        assert app.test_result(sid, out["test_id"])["tally"] == {"Yes": 1, "No": 0, "Could not tell": 0, "no_answer": 0}, reply
 
 
 # ------------------------------------------------------------------ the record
@@ -393,3 +393,16 @@ def test_the_shorter_side_is_scaled_to_480_so_portrait_video_keeps_its_detail(tm
         got = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
                               "-of", "csv=p=0", str(tmp_path / f"out-{size}.mp4")], capture_output=True, text=True).stdout.strip()
         assert got == f"{want[0]},{want[1]}", size
+
+
+def test_could_not_tell_is_offered_as_a_third_answer_and_counted_apart():
+    from consortium.core import tally
+    from consortium.core.render import COULD_NOT_TELL, render
+    from consortium.core.trials import choice_of
+    req = render("card", "Does it blink?", ["Yes", "No"], ["c_1"], True)
+    assert req.answers == ["Yes", "No", COULD_NOT_TELL] and COULD_NOT_TELL in req.parts[-1].text
+    assert render("card", "Does it blink?", ["Yes", "No"], ["c_1"]).answers == ["Yes", "No"]
+    assert render("card", "Which?", ["x", "y"], ["c_1", "c_2"], True).answers == ["Clip 1", "Clip 2", COULD_NOT_TELL]
+    assert choice_of("ba", COULD_NOT_TELL) == (COULD_NOT_TELL, None) and choice_of("ba", "Clip 1") == ("B", 1)
+    rows = [{"choice": "Yes", "status": "valid"}, {"choice": COULD_NOT_TELL, "status": "valid"}, {"choice": None, "status": "failed"}]
+    assert tally._tally(rows, ["Yes", "No", COULD_NOT_TELL]) == {"Yes": 1, "No": 0, COULD_NOT_TELL: 1, "no_answer": 1}

@@ -36,7 +36,9 @@ class Run:
 
     def __init__(self, *, test_id: str, session_seed: int, question: str, answers: list[str],
                  cards: dict[str, str], models: dict[str, ModelDef], clip_paths: dict[str, Path],
-                 clip_sha: dict[str, str], clip_seconds: dict[str, float], state: TestState, writer: Writer) -> None:
+                 clip_sha: dict[str, str], clip_seconds: dict[str, float], state: TestState, writer: Writer,
+                 could_not_tell: bool = False) -> None:
+        self.could_not_tell = could_not_tell
         self.test_id, self.session_seed, self.question, self.answers = test_id, session_seed, question, answers
         self.cards, self.models, self.clip_paths = cards, models, clip_paths
         self.clip_sha, self.clip_seconds, self.state, self.writer = clip_sha, clip_seconds, state, writer
@@ -59,7 +61,7 @@ class Engine:
         st, tr = run.state, run.state.trials[key]
         model = run.models[tr["model_id"]]
         adapter = self.adapters[model.provider]
-        request = render(run.cards[tr["reviewer"]], run.question, run.answers, tr["clips"])
+        request = render(run.cards[tr["reviewer"]], run.question, run.answers, tr["clips"], run.could_not_tell)
         last_transient = False
         outcome = tr.get("last_outcome", "failed")
         if outcome == "valid":  # answered before a server stop, but never closed

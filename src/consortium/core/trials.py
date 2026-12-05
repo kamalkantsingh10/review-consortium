@@ -35,7 +35,7 @@ def choice_of(order: str, answer: str | None) -> tuple[str | None, int | None]:
     """(choice, position). For a pair the choice is the Clip, 'A' or 'B', whatever side it was on."""
     if answer is None:
         return None, None
-    if order == "a":
+    if order == "a" or answer not in ("Clip 1", "Clip 2"):  # one Clip, or "Could not tell"
         return answer, None
     pos = 1 if answer == "Clip 1" else 2
     return order[pos - 1].upper(), pos

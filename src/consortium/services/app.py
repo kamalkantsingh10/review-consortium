@@ -26,7 +26,7 @@ from consortium.core.display import TestMeta
 from consortium.core.errors import ConsortiumError
 from consortium.core.personas import DEFAULT_SEED
 from consortium.core.pool import ModelDef, Pool, Reviewer
-from consortium.core.render import PAIR_ANSWERS, render
+from consortium.core.render import COULD_NOT_TELL, PAIR_ANSWERS, render
 from consortium.core.util import sha256
 from consortium.engine.dispatch import Engine, Run
 from consortium.home.store import Home
@@ -307,7 +307,8 @@ class App:
 
     # ===================================================================== Tests
     def _check_test(self, s: Session, name: str, question: str, clips: list[str], answers: list[str] | None,
-                    repeats: int | None, cues: list[str] | None, correct_answer: str | None) -> dict:
+                    repeats: int | None, cues: list[str] | None, correct_answer: str | None,
+                    could_not_tell: bool = True) -> dict:
         """Everything that can be refused before a file is touched."""
         notes = []
         if not isinstance(name, str) or not name.strip():
@@ -332,6 +333,9 @@ class App:
                 raise ConsortiumError("answers_not_two", "a question needs exactly two different answers",
                                       "give two answer labels, such as ['Yes', 'No']")
             answers = [a.strip() for a in answers]
+            if could_not_tell and any(a.lower() == COULD_NOT_TELL.lower() for a in answers):
+                raise ConsortiumError("answers_not_two", f'"{COULD_NOT_TELL}" is already offered as a third answer',
+                                      "give two other answers, or set could_not_tell to false")
         if repeats is None:
             repeats = DEFAULT_REPEATS[s.info["purpose"]]
         if not isinstance(repeats, int) or isinstance(repeats, bool) or not 1 <= repeats <= MAX_REPEATS:
@@ -347,7 +351,7 @@ class App:
             if not cues:
                 raise ConsortiumError("cue_missing", "a Test with a correct answer must name the cue it checks",
                                       "give cues, such as ['blink']")
-        return {"kind": kind, "answers": answers, "repeats": repeats, "cues": cues,
+        return {"kind": kind, "answers": answers, "repeats": repeats, "cues": cues, "could_not_tell": bool(could_not_tell),
                 "correct_answer": correct_answer, "notes": notes}
 
     def _sources(self, clips: list[str]) -> list[Path]:
@@ -373,10 +377,11 @@ class App:
 
     def estimate_test(self, session_id: str, name: str, question: str, clips: list[str],
                       answers: list[str] | None = None, repeats: int | None = None,
-                      cues: list[str] | None = None, correct_answer: str | None = None) -> dict:
+                      cues: list[str] | None = None, correct_answer: str | None = None,
+                      could_not_tell: bool = True) -> dict:
         """Counts and cost. Sends nothing and stores nothing."""
         s = self._session(session_id)
-        chk = self._check_test(s, name, question, clips, answers, repeats, cues, correct_answer)
+        chk = self._check_test(s, name, question, clips, answers, repeats, cues, correct_answer, could_not_tell)
         ffmpeg.check()
         seconds = [ffmpeg.probe(p)["seconds"] for p in self._sources(clips)]
         revs, mods = self._board(s)
@@ -386,7 +391,7 @@ class App:
         plan = T.plan([(r.id, r.model_id) for r in revs], ids, chk["repeats"])
         card = {r.id: r.card for r in revs}
         mod = {m.id: m for m in mods}
-        once = sum(costs.estimate(render(card[t["reviewer"]], question, chk["answers"], t["clips"]),
+        once = sum(costs.estimate(render(card[t["reviewer"]], question, chk["answers"], t["clips"], chk["could_not_tell"]),
                                   mod[t["model_id"]], secs) for t in plan)
         waves = -(-len(plan) // max(1, self.engine.concurrency * max(1, len({r.model_id for r in revs}))))
         return {"trials": len(plan), "reviewers": len(revs), "repeats": chk["repeats"], "kind": chk["kind"],
@@ -399,13 +404,13 @@ class App:
     async def start_test(self, session_id: str, name: str, question: str, clips: list[str],
                          description: str = "", answers: list[str] | None = None, repeats: int | None = None,
                          cues: list[str] | None = None, correct_answer: str | None = None,
-                         cue_present: bool | None = None) -> dict:
+                         cue_present: bool | None = None, could_not_tell: bool = True) -> dict:
         s = self._session(session_id)
         running = s.running()
         if running:
             raise ConsortiumError("test_running", f"Test {running.meta.test_id} is still running in this Session",
                                   "wait for it to finish (test_status); a Session runs one Test at a time")
-        chk = self._check_test(s, name, question, clips, answers, repeats, cues, correct_answer)
+        chk = self._check_test(s, name, question, clips, answers, repeats, cues, correct_answer, could_not_tell)
         sources = self._sources(clips)
         ffmpeg.check()
         loop = asyncio.get_running_loop()
@@ -460,7 +465,7 @@ class App:
         meta = TestMeta(test_id=test_id, name=name.strip(), description=(description or "").strip(),
                         purpose=s.info["purpose"], kind=chk["kind"], question=question.strip(),
                         answers=chk["answers"], clips=clip_ids, clip_sha256=[index[c]["sha256"] for c in clip_ids],
-                        clip_seconds=seconds, repeats=chk["repeats"], cues=chk["cues"],
+                        clip_seconds=seconds, repeats=chk["repeats"], could_not_tell=chk["could_not_tell"], cues=chk["cues"],
                         correct_answer=chk["correct_answer"], cue_present=cue_present, created=files.now())
         folder = s.folder / "tests" / test_id
         files.write_json(folder / "test.json", meta.model_dump())
@@ -515,7 +520,8 @@ class App:
                 models={m.id: m.model_copy(update={"provider": self._adapter_provider(m)}) for m in mods},
                 clip_paths={c: s.folder / "clips" / f"{c}.mp4" for c in meta.clips},
                 clip_sha={c: index[c]["sha256"] for c in meta.clips},
-                clip_seconds={c: index[c]["seconds"] for c in meta.clips}, state=run.state, writer=run))
+                clip_seconds={c: index[c]["seconds"] for c in meta.clips}, state=run.state, writer=run,
+                could_not_tell=meta.could_not_tell))
             run.event({"e": "test_finished"})
             self._finish(s, run)
         except Exception:
@@ -716,7 +722,7 @@ class App:
             clips = t.get("clips") or [t.get("clip")]
             chk_s = Session(folder, {**info, "board": ["x"]})
             chk = self._check_test(chk_s, t.get("name", ""), t.get("question", ""), clips, t.get("answers"),
-                                   repeats, [t["cue"]], t["correct_answer"])
+                                   repeats, [t["cue"]], t["correct_answer"], bool(t.get("could_not_tell", True)))
             self._sources(clips)
             specs.append((t, clips, chk))
         if not s.lock.take():
@@ -748,7 +754,7 @@ class App:
             for t, clips, chk in specs:
                 out = await self.start_test(s.id, t["name"], t["question"], clips, t.get("description", ""),
                                             t.get("answers"), chk["repeats"], chk["cues"], chk["correct_answer"],
-                                            t.get("cue_present"))
+                                            t.get("cue_present"), chk["could_not_tell"])
                 await self.wait(s.id, out["test_id"])
                 s.benchmark["done"] += 1
             self._write_benchmark(s)

@@ -116,28 +116,31 @@ def build(app: App) -> MCPServer:
     @_safe
     def estimate_test(session_id: str, name: str, question: str, clips: list[str],
                       answers: list[str] | None = None, repeats: int | None = None,
-                      cues: list[str] | None = None, correct_answer: str | None = None) -> dict:
+                      cues: list[str] | None = None, correct_answer: str | None = None,
+                      could_not_tell: bool = True) -> dict:
         """Optional. Estimate a test without running it: number of trials, expected and worst-case cost,
         expected time. Sends nothing and stores nothing."""
-        return app.estimate_test(session_id, name, question, clips, answers, repeats, cues, correct_answer)
+        return app.estimate_test(session_id, name, question, clips, answers, repeats, cues, correct_answer, could_not_tell)
 
     @mcp.tool()
     @_safe
     async def start_test(session_id: str, name: str, question: str, clips: list[str], description: str = "",
                          answers: list[str] | None = None, repeats: int | None = None,
                          cues: list[str] | None = None, correct_answer: str | None = None,
-                         cue_present: bool | None = None) -> dict:
+                         cue_present: bool | None = None, could_not_tell: bool = True) -> dict:
         """Start a test and return at once. `clips` is one or two paths of video files on this machine.
         One clip: `answers` are the two allowed answers (default Yes and No). Two clips: reviewers choose
         between them, each sees both orders, and votes are reported as A (your first clip) or B.
         `name` and `description` are for the record only; reviewers never see them.
         `repeats` defaults to 1 for a poll and 2 for a study.
+        Reviewers may also answer "Could not tell" (counted separately, and as not right on a check);
+        set `could_not_tell` to false to force a choice between the two answers.
         `cues` names what the question depends on (for example 'blink'), so results can carry each
         reviewer's calibration status. To check perception, also give `correct_answer` (one of the answers,
         or A or B): reviewers cannot tell such a test from any other. For a one-clip check, `cue_present`
         says whether the clip has the cue (default: yes when the correct answer is the first answer)."""
         return await app.start_test(session_id, name, question, clips, description, answers, repeats, cues,
-                                    correct_answer, cue_present)
+                                    correct_answer, cue_present, could_not_tell)
 
     @mcp.tool()
     @_safe

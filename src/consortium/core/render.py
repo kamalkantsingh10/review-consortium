@@ -1,7 +1,7 @@
 """Build the provider-neutral request of a Trial from an allow-list (AD-8). Pure.
 
 Inputs, and nothing else: the Persona card, the one briefing, the question, the
-two answer labels and one or two Clip IDs in order. This module must not import
+the answer labels and one or two Clip IDs in order. This module must not import
 `core.display`.
 """
 
@@ -10,6 +10,7 @@ from __future__ import annotations
 from pydantic import BaseModel
 
 PAIR_ANSWERS = ["Clip 1", "Clip 2"]
+COULD_NOT_TELL = "Could not tell"
 
 BRIEFING = (
     "You are taking part in a viewing study. You will be shown {what}. Watch and listen carefully, "
@@ -34,7 +35,7 @@ class TrialRequest(BaseModel):
     answers: list[str]
 
 
-def render(card: str, question: str, answers: list[str], clip_ids: list[str]) -> TrialRequest:
+def render(card: str, question: str, answers: list[str], clip_ids: list[str], could_not_tell: bool = False) -> TrialRequest:
     if len(clip_ids) == 1:
         what = "one video clip"
         parts = [Part(type="clip", clip_id=clip_ids[0])]
@@ -45,6 +46,9 @@ def render(card: str, question: str, answers: list[str], clip_ids: list[str]) ->
                  Part(type="text", text="Clip 2:"), Part(type="clip", clip_id=clip_ids[1])]
     else:
         raise ValueError("a Trial shows one or two Clips")
+    answers = list(answers) + ([COULD_NOT_TELL] if could_not_tell else [])
     allowed = " or ".join(f'"{a}"' for a in answers)
+    if could_not_tell:
+        allowed += f'\nAnswer "{COULD_NOT_TELL}" only if you honestly cannot decide from what you saw and heard.'
     parts.append(Part(type="text", text=f"Question: {question}\nAllowed answers: {allowed}"))
     return TrialRequest(system=card + "\n\n" + BRIEFING.format(what=what), parts=parts, answers=list(answers))

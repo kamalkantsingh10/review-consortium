@@ -50,7 +50,7 @@ section{border:1px solid var(--line);border-radius:12px;padding:16px;display:fle
 .seat.processing .st{background:var(--proc);color:var(--procink)}
 .seat.retrying .st{background:var(--retry);color:var(--retryink)}
 .seat.voted .st{font-size:15px}
-.seat.o0 .st{background:var(--a);color:#fff}.seat.o1 .st{background:var(--b);color:var(--ink)}
+.seat.o2 .st{background:#E9E2D0;color:var(--ink)}.seat.o0 .st{background:var(--a);color:#fff}.seat.o1 .st{background:var(--b);color:var(--ink)}
 .seat.split .st{background:#D8D2EA;color:#35285E}
 .seat.no_answer .st{background:#fff;border-top:1px dashed var(--mute)}
 .seat .md{font-size:11px;color:var(--mute);padding:3px 2px 5px}
@@ -195,7 +195,7 @@ function render() {
     (c.split ? `<span><strong>${c.split}</strong> split</span>` : "") + `<span><strong>${c.no_answer}</strong> no answer</span>` +
     `<span style="color:var(--procink)"><strong>${c.processing}</strong> processing</span><span style="color:var(--retryink)"><strong>${c.retrying}</strong> retrying</span><span class="small">${c.waiting} waiting</span>` +
     `<span class="small" style="margin-left:auto">Cost so far $${S.cost.toFixed(4)}</span>`;
-  const col = ["var(--a)", "var(--b)"];
+  const col = ["var(--a)", "var(--b)", "#CDBF9A"];
   $("#bar").innerHTML = t.options.map((o, i) => `<div style="background:${col[i]};width:${100 * c["v:" + o] / n}%"></div>`).join("") +
     `<div style="background:#B7ACD9;width:${100 * c.split / n}%"></div><div style="background:#8A94A0;width:${100 * c.no_answer / n}%"></div>`;
   $("#boardnote").textContent = `${board.length} reviewers, each played by one model. Pool ${p.session.pool_version}.`;

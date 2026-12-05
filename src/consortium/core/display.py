@@ -26,6 +26,7 @@ class TestMeta(BaseModel):
     clip_sha256: list[str] = Field(default_factory=list)  # of the stored Clips
     clip_seconds: list[float] = Field(default_factory=list)
     repeats: int = 1
+    could_not_tell: bool = False  # whether "Could not tell" was offered as a third answer
     cues: list[str] = Field(default_factory=list)
     correct_answer: str | None = None  # an answer label; for a pair "A" or "B"
     cue_present: bool | None = None
