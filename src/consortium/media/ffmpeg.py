@@ -53,7 +53,7 @@ def canonicalize(source: Path, target: Path) -> dict:
     args += ["-map", "0:v:0", "-map", "0:a:0" if info["has_audio"] else "1:a:0",
              "-map_metadata", "-1", "-map_chapters", "-1", "-fflags", "+bitexact",
              "-flags:v", "+bitexact", "-flags:a", "+bitexact",
-             "-vf", f"scale=-2:{HEIGHT},fps={FPS},format=yuv420p,setsar=1",
+             "-vf", f"scale='if(gt(iw,ih),-2,min({HEIGHT},iw))':'if(gt(iw,ih),min({HEIGHT},ih),-2)',fps={FPS},format=yuv420p,setsar=1",
              "-c:v", "libx264", "-preset", "medium", "-b:v", f"{VIDEO_KBPS}k", "-maxrate", f"{VIDEO_KBPS}k",
              "-bufsize", f"{VIDEO_KBPS * 2}k", "-threads", "1",
              "-c:a", "aac", "-b:a", f"{AUDIO_KBPS}k", "-ar", str(AUDIO_RATE), "-ac", "2",

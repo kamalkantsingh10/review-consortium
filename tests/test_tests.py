@@ -381,3 +381,15 @@ async def test_a_torn_last_log_line_is_ignored(app, tmp_path, clips):
     with tl.open("a") as f:
         f.write('{"e": "attempt_started", "tri')
     assert len(files.read_jsonl(tl)) == n
+
+
+def test_the_shorter_side_is_scaled_to_480_so_portrait_video_keeps_its_detail(tmp_path):
+    from consortium.media import ffmpeg
+    for size, want in (("480x848", (480, 848)), ("1920x1080", (854, 480)), ("320x240", (320, 240)), ("1080x1920", (480, 854))):
+        src = tmp_path / f"{size}.mp4"
+        subprocess.run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-f", "lavfi", "-i", f"testsrc=duration=1:size={size}:rate=15",
+                        "-pix_fmt", "yuv420p", str(src)], check=True)
+        ffmpeg.canonicalize(src, tmp_path / f"out-{size}.mp4")
+        got = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                              "-of", "csv=p=0", str(tmp_path / f"out-{size}.mp4")], capture_output=True, text=True).stdout.strip()
+        assert got == f"{want[0]},{want[1]}", size
