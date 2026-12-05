@@ -66,9 +66,9 @@ The same measure, split by what the clip shows (not pre-set; source
 | Model | Gap on the OLAF clip (32 answers) | Gap on the landscape clips (128 answers) |
 |---|---|---|
 | google/gemini-4-hydrogen | 87.5 | 25.0 |
-| meta/muse-wonder | 81.2 | 51.7 |
+| meta/muse-wonder | 81.2 | 51.6 |
 | qwen/qwen4-35b-a3b | 75.0 | 4.7 |
-| qwen/qwen3.8-omni-flash | 62.5 | 37.4 |
+| qwen/qwen3.8-omni-flash | 62.5 | 37.5 |
 | elorian/glimpse | 62.5 | 28.1 |
 | meta/muse-ember | 50.0 | 17.2 |
 | google/gemini-3.8-flash | 6.2 | 4.7 |
