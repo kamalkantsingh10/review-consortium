@@ -1,0 +1,5 @@
+session_id,test_id,name,description,kind,question,options,clips,repeats,cues,correct_answer,state,trials,valid,no_answer,retried_trials,cost_usd,duration_seconds,started,finished
+s_py26jaz7,001-drone-clip,Drone clip,,single,Is this a drone shot?,Yes|No|Could not tell,c_mlspw5mo,2,drone shot,Yes,finished,256,256,0,0,1.462535,141.601,2026-12-05T21:56:14.318447Z,2026-12-05T21:58:35.919542Z
+s_py26jaz7,002-fixed-clip,Fixed clip,,single,Is this a drone shot?,Yes|No|Could not tell,c_qxwsvwby,2,drone shot,No,finished,256,256,0,0,1.568852,131.043,2026-12-05T21:58:43.302103Z,2026-12-05T22:00:54.345488Z
+s_py26jaz7,003-which-is-the-drone-shot,Which is the drone shot,,pair,Which clip is the drone shot?,A|B|Could not tell,c_mlspw5mo|c_qxwsvwby,2,drone shot pair,A,finished,512,448,64,65,3.538057,631.227,2026-12-05T22:00:54.745404Z,2026-12-05T22:11:25.972808Z
+s_py26jaz7,004-olaf-eyes-close,OLAF eyes close,,single,Do the robot's eyes close and reopen at any point?,Yes|No|Could not tell,c_ygrugnlk,2,eyes close,Yes,finished,256,256,0,1,2.512726,297.081,2026-12-05T22:11:37.412366Z,2026-12-05T22:16:34.493213Z

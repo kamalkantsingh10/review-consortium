@@ -1,0 +1,25 @@
+candidate,model,upstream,cue,right_with_cue,of_with_cue,right_without_cue,of_without_cue,passes,consistency,failed_tries_share,cost_per_trial_usd,seconds_per_trial,trials,cost_usd
+c1,google/gemini-4-hydrogen,,drone shot,32,32,32,32,pass,0.969,0.0,0.007678,27.29,160,1.228521
+c1,google/gemini-4-hydrogen,,drone shot pair,64,64,0,0,incomplete,0.969,0.0,0.007678,27.29,160,1.228521
+c1,google/gemini-4-hydrogen,,eyes close,30,32,0,0,incomplete,0.969,0.0,0.007678,27.29,160,1.228521
+c2,google/gemini-3.8-flash,,drone shot,32,32,32,32,pass,1.0,0.0,0.002811,25.56,160,0.449742
+c2,google/gemini-3.8-flash,,drone shot pair,64,64,0,0,incomplete,1.0,0.0,0.002811,25.56,160,0.449742
+c2,google/gemini-3.8-flash,,eyes close,32,32,0,0,incomplete,1.0,0.0,0.002811,25.56,160,0.449742
+c3,meta/muse-ember,,drone shot,32,32,32,32,pass,1.0,0.0,0.000674,25.01,160,0.107836
+c3,meta/muse-ember,,drone shot pair,64,64,0,0,incomplete,1.0,0.0,0.000674,25.01,160,0.107836
+c3,meta/muse-ember,,eyes close,32,32,0,0,incomplete,1.0,0.0,0.000674,25.01,160,0.107836
+c4,meta/muse-wonder,,drone shot,32,32,32,32,pass,1.0,0.0,0.023223,30.23,160,3.715756
+c4,meta/muse-wonder,,drone shot pair,64,64,0,0,incomplete,1.0,0.0,0.023223,30.23,160,3.715756
+c4,meta/muse-wonder,,eyes close,32,32,0,0,incomplete,1.0,0.0,0.023223,30.23,160,3.715756
+c5,qwen/qwen3.8-omni-flash,,drone shot,32,32,28,32,pass,0.953,0.006,0.001616,32.12,160,0.258500
+c5,qwen/qwen3.8-omni-flash,,drone shot pair,64,64,0,0,incomplete,0.953,0.006,0.001616,32.12,160,0.258500
+c5,qwen/qwen3.8-omni-flash,,eyes close,32,32,0,0,incomplete,0.953,0.006,0.001616,32.12,160,0.258500
+c6,qwen/qwen4-35b-a3b,,drone shot,32,32,32,32,pass,1.0,0.006,0.000827,24.69,160,0.132322
+c6,qwen/qwen4-35b-a3b,,drone shot pair,64,64,0,0,incomplete,1.0,0.006,0.000827,24.69,160,0.132322
+c6,qwen/qwen4-35b-a3b,,eyes close,32,32,0,0,incomplete,1.0,0.006,0.000827,24.69,160,0.132322
+c7,elorian/glimpse,,drone shot,32,32,32,32,pass,1.0,0.667,0.002993,47.66,160,0.478834
+c7,elorian/glimpse,,drone shot pair,0,0,0,0,incomplete,1.0,0.667,0.002993,47.66,160,0.478834
+c7,elorian/glimpse,,eyes close,32,32,0,0,incomplete,1.0,0.667,0.002993,47.66,160,0.478834
+c8,moonshotai/kimi-k3.1-pro,,drone shot,32,32,32,32,pass,1.0,0.0,0.016942,33.22,160,2.710651
+c8,moonshotai/kimi-k3.1-pro,,drone shot pair,64,64,0,0,incomplete,1.0,0.0,0.016942,33.22,160,2.710651
+c8,moonshotai/kimi-k3.1-pro,,eyes close,32,32,0,0,incomplete,1.0,0.0,0.016942,33.22,160,2.710651
