@@ -1,4 +1,4 @@
-"""Plan the portrait sheets: 256 people (a matched pair is one person), 16 to a sheet, 4 by 4.
+"""Plan the portrait sheets: 512 people, 16 to a sheet, 4 by 4.
 
     uv run python tools/portrait_sheets.py plan            # print one prompt per sheet as JSON
     uv run python tools/portrait_sheets.py cut SHEETS_DIR  # cut sheets into portraits (needs ffmpeg)
@@ -24,7 +24,7 @@ PLACE = ["row 1, column 1", "row 1, column 2", "row 1, column 3", "row 1, column
 
 def people() -> list:
     p = pool.build()
-    return [r for r in p.reviewers if r.nars == "low"]  # one of each matched pair
+    return list(p.reviewers)
 
 
 def sheets() -> list[list]:
@@ -48,7 +48,7 @@ if __name__ == "__main__":
     elif sys.argv[1] == "cut":
         src = Path(sys.argv[2])
         (OUT / "portraits").mkdir(parents=True, exist_ok=True)
-        mapping = {}
+        done = 0
         for i, g in enumerate(sheets()):
             sheet = src / f"sheet-{i + 1:02d}.png"
             if not sheet.exists():
@@ -58,6 +58,5 @@ if __name__ == "__main__":
                 crop = f"crop=iw/4:ih/4:{j % 4}*iw/4:{j // 4}*ih/4,crop=iw*0.94:ih*0.94,scale=256:256"
                 subprocess.run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", str(sheet), "-vf", crop, "-quality", "82",
                                 str(OUT / "portraits" / name)], check=True)
-                mapping[r.id] = mapping[r.partner] = name
-        (OUT / "portraits.json").write_text(json.dumps(mapping, indent=0, sort_keys=True) + "\n")
-        print(len(mapping), "reviewers mapped")
+                done += 1
+        print(done, "portraits written")

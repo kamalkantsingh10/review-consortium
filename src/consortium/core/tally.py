@@ -225,7 +225,7 @@ def summary_md(meta: TestMeta, res: dict) -> str:
 TEST_COLUMNS = ["session_id", "test_id", "name", "description", "kind", "question", "options", "clips",
                 "repeats", "cues", "correct_answer", "state", "trials", "valid", "no_answer", "retried_trials",
                 "cost_usd", "duration_seconds", "started", "finished"]
-REVIEWER_COLUMNS = ["reviewer", "partner", "model_id", "model", "family", *ATTRS, "card"]
+REVIEWER_COLUMNS = ["reviewer", "model_id", "model", "family", *ATTRS, "card"]
 
 CODEBOOK = """# Codebook
 
@@ -284,7 +284,7 @@ def test_row(session: dict, meta: TestMeta, res: dict, st: TestState) -> dict:
 
 def reviewer_rows(reviewers: list[dict], models: list[dict]) -> list[dict]:
     mod = {m["id"]: m for m in models}
-    return [{"reviewer": r["id"], "partner": r["partner"], "model_id": r["model_id"],
+    return [{"reviewer": r["id"], "model_id": r["model_id"],
              "model": mod[r["model_id"]]["model"], "family": mod[r["model_id"]]["family"],
              **{a: r[a] for a in ATTRS}, "card": r["card"]} for r in reviewers]
 

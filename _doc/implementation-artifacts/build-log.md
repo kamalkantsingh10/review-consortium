@@ -89,8 +89,8 @@ Engineering:
 
 ## Edge cases tested
 
-- Pool: 512 exactly; every profile and attitude 8 times; age bands 128 each; matched partners differ only in
-  attitude; same seed gives identical cards; aliases, 3 Models, duplicate IDs and an empty list are refused.
+- Pool: 512 exactly; every profile and attitude 8 times; age bands 128 each; every reviewer is a separate
+  person (no matched pairs, changed 2026-12-05); same seed gives identical cards; aliases, 3 Models, duplicate IDs and an empty list are refused.
 - Board: unknown ID, duplicate in the call, already on the Board, remove one not there, empty list, change after
   the first Test, unknown Session.
 - Session: empty path, a file as folder, folder with other files, same folder twice, folder held by a live
@@ -119,6 +119,20 @@ Engineering:
 - The Board view was checked in Chrome only, on one window size. No automated browser test.
 - Names and portraits: the mechanism works (tested with one name); no names or portraits are shipped.
 - The benchmark has not been run live.
+
+## Changes after the first build (2026-12-05)
+
+- **No matched pairs.** Kamal asked for separate personas. All 512 are now separate people: per Big Five
+  profile 16 people, 8 at ease and 8 uneasy with robots, regions twice each, age bands four times, genders
+  eight times. The `partner` field, the list column and the pair layout on the Board are gone. Cost: the
+  comparison "same person, other attitude" is no longer possible; attitude is compared between groups.
+  Three reviewers happen to share all attributes with another (509 distinct attribute sets of 512).
+- **Balanced 64:** now two people per profile (one at ease, one uneasy), 16 per Model with 8 of each attitude,
+  gender 32/32, age bands 15 to 17. Region 5 to 10.
+- **Names and portraits for all 512**, generated (portraits through the local imagen MCP server, illustrated,
+  16 to a sheet). Shipped in `src/consortium/display/`. Never sent to a model, never in the dataset.
+- **Reviewers page** at `/personas`, and a top ribbon with Board and Reviewers.
+- **Output tokens:** 3000 and reasoning effort low, after the live check (finding 1).
 
 ## Open questions for you
 

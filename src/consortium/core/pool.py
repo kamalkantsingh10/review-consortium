@@ -37,7 +37,6 @@ class ModelDef(BaseModel):
 
 class Reviewer(BaseModel):
     id: str  # r001..r512
-    partner: str
     profile: str
     replicate: int
     nars: str
@@ -85,8 +84,8 @@ DEFAULT_MODELS = [
 def check_models(models: list[ModelDef]) -> None:
     if not models:
         raise ConsortiumError("models_missing", "a Pool needs at least one Model", "give 1, 2, 4 or 8 Models")
-    if P.REPLICATES % len(models):
-        raise ConsortiumError("models_unbalanced", f"{len(models)} Models cannot share 8 replicates evenly",
+    if (P.PER_PROFILE // 2) % len(models):
+        raise ConsortiumError("models_unbalanced", f"{len(models)} Models cannot share the Pool evenly",
                               "give 1, 2, 4 or 8 Models")
     if len({m.id for m in models}) != len(models):
         raise ConsortiumError("model_id_duplicate", "two Models share an id", "give each Model its own id")
@@ -101,31 +100,36 @@ def build(seed: int = P.DEFAULT_SEED, models: list[ModelDef] | None = None) -> P
     models = list(DEFAULT_MODELS if models is None else models)
     check_models(models)
     people = P.generate(seed)
-    per = P.REPLICATES // len(models)
+    half = P.PER_PROFILE // 2
+    per = half // len(models)
+    n = len(models)
     reviewers: list[Reviewer] = []
-    chosen_reps: dict[str, int] = {}
-    used: dict[str, int] = dict.fromkeys((*wording.AGE_BANDS, *wording.GENDERS), 0)
+    used: dict[str, int] = dict.fromkeys((*wording.AGE_BANDS, *wording.GENDERS, *wording.REGIONS), 0)
     for pi, profile in enumerate(P.PROFILES):
-        slots = [m.id for m in models for _ in range(per)]  # each Model `per` times per profile
-        rng(seed, "assignment", profile).shuffle(slots)
-        # Balanced 64: one matched pair per profile; Models rotate so each gets 8 pairs.
-        want = models[pi % len(models)].id
-        candidates = [k for k, mid in enumerate(slots) if mid == want]
-        rng(seed, "balanced", profile).shuffle(candidates)
-        # Greedy: take the candidate pair whose age band, then gender, is least used so far.
-        base = [people[(pi * P.REPLICATES + k) * 2] for k in candidates]
-        best = min(range(len(candidates)), key=lambda j: (used[base[j].age_band], used[base[j].gender]))
-        chosen_reps[profile] = candidates[best]
-        used[base[best].age_band] += 1
-        used[base[best].gender] += 1
-        for k in range(P.REPLICATES):
-            for ni in range(2):
-                p = people[(pi * P.REPLICATES + k) * 2 + ni]
-                reviewers.append(Reviewer(
-                    id=f"r{p.index + 1:03d}", partner=f"r{p.partner_index + 1:03d}", profile=p.profile,
-                    replicate=p.replicate, nars=p.nars, age_band=p.age_band, gender=p.gender,
-                    cultural_region=p.cultural_region, robot_experience=p.robot_experience,
-                    model_id=slots[k], card=p.card, balanced_set=(k == chosen_reps[profile])))
+        mine = people[pi * P.PER_PROFILE:(pi + 1) * P.PER_PROFILE]
+        model_of: dict[int, str] = {}
+        balanced: set[int] = set()
+        for ni, nars in enumerate(P.NARS):
+            group = [p for p in mine if p.nars == nars]  # 8 people: each Model plays `per` of them
+            slots = [m.id for m in models for _ in range(per)]
+            rng(seed, "assignment", f"{profile}:{nars}").shuffle(slots)
+            for p, mid in zip(group, slots, strict=True):
+                model_of[p.index] = mid
+            # Balanced 64: per profile one person at ease and one uneasy; Models rotate so each plays
+            # 8 of each. Greedy: take the candidate whose age band, gender and region are least used.
+            want = models[(pi + ni * (n // 2)) % n].id
+            cands = [p for p in group if model_of[p.index] == want]
+            rng(seed, "balanced", f"{profile}:{nars}").shuffle(cands)
+            best = min(cands, key=lambda p: (used[p.age_band], used[p.gender], used[p.cultural_region]))
+            balanced.add(best.index)
+            for key in (best.age_band, best.gender, best.cultural_region):
+                used[key] += 1
+        for p in mine:
+            reviewers.append(Reviewer(
+                id=f"r{p.index + 1:03d}", profile=p.profile, replicate=p.replicate, nars=p.nars,
+                age_band=p.age_band, gender=p.gender, cultural_region=p.cultural_region,
+                robot_experience=p.robot_experience, model_id=model_of[p.index], card=p.card,
+                balanced_set=p.index in balanced))
     pool = Pool(seed=seed, wording_version=wording.WORDING_VERSION, models=models, reviewers=reviewers)
     pool.version = version_of(pool)
     return pool

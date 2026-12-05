@@ -39,7 +39,7 @@ async def whole_flow(c: Client, folder, clips) -> tuple[str, str]:
     s = await call(c, "open_session", output_folder=str(folder), project="olaf", purpose="poll")
     sid = s["session_id"]
     board = await call(c, "add_reviewers", session_id=sid, reviewer_ids=listed["balanced_set"])
-    assert board["balance"]["size"] == 64 and board["balance"]["matched_pairs"] == 32
+    assert board["balance"]["size"] == 64 and board["balance"]["nars"] == {"high": 32, "low": 32}
     est = await call(c, "estimate_test", session_id=sid, name="t", question="Which seems more alive?",
                      clips=[str(clips["a"]), str(clips["b"])])
     assert est["trials"] == 128

@@ -35,7 +35,6 @@ def default_home() -> Path:
 class Home:
     def __init__(self, root: Path | None = None) -> None:
         self.root = root or default_home()
-        self._shipped: dict | None = None
         self.root.mkdir(parents=True, exist_ok=True)
         (self.root / "pools").mkdir(exist_ok=True)
         (self.root / "display" / "portraits").mkdir(parents=True, exist_ok=True)
@@ -115,16 +114,10 @@ class Home:
         return out
 
     def portrait(self, rid: str) -> Path | None:
-        """A portrait in the home wins; else the shipped one (a matched pair shares a portrait)."""
+        """A portrait in the home wins; else the shipped one."""
         for ext in ("webp", "jpg", "png"):
             p = self.root / "display" / "portraits" / f"{rid}.{ext}"
             if p.exists():
                 return p
-        if self._shipped is None:
-            try:
-                self._shipped = json.loads((SHIPPED / "portraits.json").read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                self._shipped = {}
-        name = self._shipped.get(rid)
-        p = SHIPPED / "portraits" / name if isinstance(name, str) and "/" not in name else None
-        return p if p and p.exists() else None
+        p = SHIPPED / "portraits" / f"{rid}.webp"
+        return p if p.exists() else None

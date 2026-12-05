@@ -61,7 +61,7 @@ function draw() {
     (!q || (r.id + " " + r.name + " " + r.card).toLowerCase().includes(q)));
   $("#count").textContent = `Showing ${rows.length} of ${D.reviewers.length}.`;
   $("#grid").innerHTML = rows.map((r) => `<div class="card"><div class="head"><div class="face">${r.portrait ? `<img src="${esc(r.portrait)}" alt="">` : esc(r.id)}</div>
-<div><div class="name">${esc(r.name || r.id)}</div><div class="small">${r.name ? esc(r.id) + " · " : ""}matched partner ${esc(r.partner)}</div></div></div>
+<div><div class="name">${esc(r.name || r.id)}</div><div class="small">${r.name ? esc(r.id) : ""}</div></div></div>
 <div class="tags"><span class="tag b">${esc(r.family)}</span><span class="tag">${r.nars === "high" ? "uneasy with robots" : "at ease with robots"}</span><span class="tag">${esc(r.age_band)}</span><span class="tag">${esc(r.gender)}</span><span class="tag">${esc(r.cultural_region.replace(/_/g, " "))}</span><span class="tag">${esc(r.robot_experience)} robot experience</span><span class="tag">OCEAN ${esc(r.profile)}</span>${r.balanced_set ? '<span class="tag b">balanced 64</span>' : ""}</div>
 <pre>${esc(r.card)}</pre><div class="small">Played by ${esc(r.model)}. The card above is exactly what the model is told about who it is.</div></div>`).join("");
 }

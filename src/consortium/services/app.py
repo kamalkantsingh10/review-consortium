@@ -689,7 +689,7 @@ class App:
             raise ConsortiumError("candidates_refused", "every candidate was refused: " + "; ".join(f"{r['candidate']} ({r['reason']})" for r in refused),
                                   "give exact IDs of Models that accept video")
         base = [r for r in self.pool.reviewers if r.balanced_set][:BENCH_PERSONAS]
-        revs = [r.model_copy(update={"id": f"{m.id}-{r.id}", "partner": f"{m.id}-{r.partner}", "model_id": m.id})
+        revs = [r.model_copy(update={"id": f"{m.id}-{r.id}", "model_id": m.id})
                 for m in mods for r in base]
         info = {"session_id": "s_" + _b32(secrets.token_bytes(8)), "project": project or "", "purpose": "benchmark",
                 "pool_version": self.pool.version, "created": files.now(), "seed": secrets.randbelow(2**31),

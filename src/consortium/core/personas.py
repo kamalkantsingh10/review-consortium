@@ -1,8 +1,8 @@
 """Seeded Persona generation (FR-4) and card rendering. Pure.
 
-512 Personas = 32 Big Five profiles x 8 replicates x 2 NARS bands. The two NARS
-bands of one (profile, replicate) are a matched pair: identical in every other
-attribute, so a pair differs only in attitude to robots.
+512 Personas = 32 Big Five profiles x 16 people. Every Persona is a separate
+person with its own age, gender, region and experience; within a profile half
+are at ease with robots (NARS low) and half uneasy (NARS high).
 """
 
 from __future__ import annotations
@@ -14,27 +14,23 @@ from pydantic import BaseModel
 from consortium.core import wording as w
 from consortium.core.util import rng
 
-REPLICATES = 8
+PER_PROFILE = 16
 PROFILES = ["".join(p) for p in product("HL", repeat=5)]  # O, C, E, A, N
 NARS = ("low", "high")
-POOL_SIZE = len(PROFILES) * REPLICATES * len(NARS)  # 512
+POOL_SIZE = len(PROFILES) * PER_PROFILE  # 512
 DEFAULT_SEED = 1
 
 
 class Persona(BaseModel):
     index: int  # 0..511
     profile: str  # e.g. "HLHLL" for O, C, E, A, N
-    replicate: int  # 1..8
+    replicate: int  # 1..16 within the profile
     nars: str  # "low" | "high"
     age_band: str
     gender: str
     cultural_region: str
     robot_experience: str
     card: str
-
-    @property
-    def partner_index(self) -> int:
-        return self.index + 1 if self.index % 2 == 0 else self.index - 1
 
 
 def render_card(profile: str, nars: str, age_band: str, gender: str, region: str, experience: str) -> str:
@@ -55,26 +51,26 @@ def render_card(profile: str, nars: str, age_band: str, gender: str, region: str
 
 
 def generate(seed: int = DEFAULT_SEED) -> list[Persona]:
-    """The 512 Personas, byte-identical for the same seed.
+    """The 512 Personas, byte-identical for the same seed. Every Persona is a separate person.
 
-    Balance: per profile, the 8 replicates take each region once, each age band
-    twice and each gender four times; robot experience is balanced over the pool.
+    Balance: per profile, the 16 Personas are 8 at ease and 8 uneasy with robots, take each
+    region twice, each age band four times and each gender eight times, each drawn in its own
+    random order; robot experience is balanced over the pool.
     """
-    bases = len(PROFILES) * REPLICATES  # 256
-    exp = [w.EXPERIENCE[i % 3] for i in range(bases)]
+    exp = [w.EXPERIENCE[i % 3] for i in range(POOL_SIZE)]
     rng(seed, "personas", "experience").shuffle(exp)
     out: list[Persona] = []
     for pi, profile in enumerate(PROFILES):
         r = rng(seed, "personas", profile)
-        regions = list(w.REGIONS)
-        ages = list(w.AGE_BANDS) * 2
-        genders = list(w.GENDERS) * 4
-        r.shuffle(regions), r.shuffle(ages), r.shuffle(genders)
-        for k in range(REPLICATES):
-            for ni, nars in enumerate(NARS):
-                e = exp[pi * REPLICATES + k]
-                out.append(Persona(
-                    index=(pi * REPLICATES + k) * 2 + ni, profile=profile, replicate=k + 1, nars=nars,
-                    age_band=ages[k], gender=genders[k], cultural_region=regions[k], robot_experience=e,
-                    card=render_card(profile, nars, ages[k], genders[k], regions[k], e)))
+        nars = list(NARS) * (PER_PROFILE // 2)
+        regions = list(w.REGIONS) * (PER_PROFILE // len(w.REGIONS))
+        ages = list(w.AGE_BANDS) * (PER_PROFILE // len(w.AGE_BANDS))
+        genders = list(w.GENDERS) * (PER_PROFILE // len(w.GENDERS))
+        r.shuffle(nars), r.shuffle(regions), r.shuffle(ages), r.shuffle(genders)
+        for k in range(PER_PROFILE):
+            i = pi * PER_PROFILE + k
+            out.append(Persona(
+                index=i, profile=profile, replicate=k + 1, nars=nars[k], age_band=ages[k], gender=genders[k],
+                cultural_region=regions[k], robot_experience=exp[i],
+                card=render_card(profile, nars[k], ages[k], genders[k], regions[k], exp[i])))
     return out

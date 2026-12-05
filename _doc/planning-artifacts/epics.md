@@ -208,9 +208,9 @@ So that everyone works from the same Reviewers.
 **Then** it uses the child wording, and every other band uses the adult wording
 **And** the wording file is part of the package and marked as needing Kamal's approval before the first real Pool is published
 
-**Given** each Persona
-**When** I look for its matched partner
-**Then** there is exactly one other Persona with the same Big Five profile and replicate and the other NARS band
+**Given** the 16 Personas of one Big Five profile
+**When** I compare them
+**Then** each is a separate person with its own age, gender, region and experience; 8 are at ease with robots and 8 uneasy; there are no matched pairs (changed 2026-12-05)
 
 ### Story 1.3: Assign Models and publish a Pool version
 
@@ -252,7 +252,7 @@ So that I can choose Reviewers for my context.
 
 **Given** a published Pool
 **When** I call `get_reviewer_list`
-**Then** I get the path of a text file and its content: one line per Reviewer with ID, age band, gender, region, robot experience, Big Five profile, NARS band, Model, matched partner, and a mark for the ready-made 64
+**Then** I get the path of a text file and its content: one line per Reviewer with ID, age band, gender, region, robot experience, Big Five profile, NARS band, Model, and a mark for the ready-made 64
 **And** the file is identical for the same Pool version
 
 **Given** a published Pool
@@ -612,7 +612,7 @@ So that I can see the Board at work.
 **When** I watch
 **Then** its Clip plays, or its two Clips play together labelled A and B, with the question above
 **And** a bar shows how many have voted and how many chose each answer
-**And** each Reviewer is a seat, in matched pairs with aisles, showing its Model and its current state: waiting (grey), processing, retrying with the try number (2 of 3, 3 of 3), voted with its Vote, or no answer with the reason (invalid, refused, failed)
+**And** each Reviewer is a seat showing its Model and its current state: waiting (grey), processing, retrying with the try number (2 of 3, 3 of 3), voted with its Vote, or no answer with the reason (invalid, refused, failed)
 **And** when a Reviewer has several Trials (two orders, repeats), the seat shows how many are done and the state of the one in progress
 
 **Given** the timeline

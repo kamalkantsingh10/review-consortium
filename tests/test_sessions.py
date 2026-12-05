@@ -52,7 +52,7 @@ def test_board_add_remove_and_refusals(app, tmp_path):
     sid = app.open_session(str(tmp_path / "out"))["session_id"]
     out = app.add_reviewers(sid, ["r001", "r002", "r003"])
     assert out["board"] == ["r001", "r002", "r003"] and out["balance"]["size"] == 3
-    assert out["balance"]["matched_pairs"] == 1 and out["balance"]["without_partner"] == ["r003"]
+    assert out["balance"]["nars"] == {"high": 2, "low": 1}
     assert err(app.add_reviewers, sid, ["r001"]) == "reviewer_duplicate"
     assert err(app.add_reviewers, sid, ["r010", "r010"]) == "reviewer_duplicate"
     assert err(app.add_reviewers, sid, ["r999", "bob"]) == "reviewer_unknown"

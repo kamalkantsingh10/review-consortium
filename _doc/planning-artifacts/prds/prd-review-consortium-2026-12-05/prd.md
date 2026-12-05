@@ -157,7 +157,7 @@ An agent can get the Reviewer list: one text file with every Reviewer's ID, Pers
 
 **Consequences (testable):**
 - The list is plain text an agent can read in one pass, and is the same for the same Pool version.
-- The list shows each Reviewer's matched partner: the same personality with the other attitude band.
+- Every Reviewer is a separate person. There are no matched pairs (decided 2026-12-05): attitude to robots is balanced across the Pool and within each Big Five profile, not by pairing.
 - Adding an unknown ID or the same Reviewer twice is refused.
 - After each change the server reports the Board's size and its balance across Models and Persona attributes. An unbalanced Board is allowed.
 - The Reviewer list marks a ready-made balanced set of 64, so an agent with no preference can add that set and stay comparable with others.

@@ -22,14 +22,20 @@ def test_512_personas_balanced_and_identical_for_a_seed():
     assert generate(2)[0].card != a[0].card or generate(2)[5].card != a[5].card
 
 
-def test_matched_partner_differs_only_in_attitude():
-    for p in generate(1):
-        q = generate(1)[p.partner_index]
-        assert (p.profile, p.replicate, p.age_band, p.gender, p.cultural_region, p.robot_experience) == \
-               (q.profile, q.replicate, q.age_band, q.gender, q.cultural_region, q.robot_experience)
-        assert {p.nars, q.nars} == {"low", "high"}
-        if p.index > 20:
-            break
+def test_every_persona_is_a_separate_person():
+    people = generate(1)
+    assert [p.index for p in people] == list(range(512))
+    for profile in {p.profile for p in people}:
+        mine = [p for p in people if p.profile == profile]
+        assert len(mine) == 16 and Counter(p.nars for p in mine) == {"low": 8, "high": 8}
+        assert set(Counter(p.cultural_region for p in mine).values()) == {2}
+        assert set(Counter(p.age_band for p in mine).values()) == {4}
+        assert set(Counter(p.gender for p in mine).values()) == {8}
+    # attitude is not tied to the other attributes: no reviewer is "the same person" as its neighbour
+    same = sum(1 for a, b in zip(people[::2], people[1::2], strict=True)
+               if (a.age_band, a.gender, a.cultural_region, a.robot_experience) == (b.age_band, b.gender, b.cultural_region, b.robot_experience))
+    assert same < 16
+    assert not hasattr(people[0], "partner_index")
 
 
 def test_child_cards_use_child_wording_only_for_8_to_12():
@@ -45,15 +51,18 @@ def test_models_assigned_evenly_and_version_is_stable():
     assert set(Counter(r.model_id for r in p.reviewers).values()) == {128}
     assert set(Counter((r.profile, r.nars, r.model_id) for r in p.reviewers).values()) == {2}
     assert [r.id for r in p.reviewers][:2] == ["r001", "r002"] and p.reviewers[-1].id == "r512"
-    assert all(p.reviewer(r.partner).model_id == r.model_id for r in p.reviewers)
+    assert "partner" not in p.reviewers[0].model_dump()
     assert p.reviewer("r000") is None and p.reviewer("r513") is None and p.reviewer("x") is None and p.reviewer("r1") is None
 
 
-def test_balanced_set_is_64_whole_pairs_16_per_model():
+def test_balanced_set_is_64_two_per_profile_16_per_model():
     p = pool.build()
     b = [r for r in p.reviewers if r.balanced_set]
     bal = boards.balance(b)
-    assert bal["size"] == 64 and bal["matched_pairs"] == 32 and not bal["without_partner"]
+    assert bal["size"] == 64 and "matched_pairs" not in bal
+    assert set(bal["gender"].values()) == {32} and max(bal["age_band"].values()) - min(bal["age_band"].values()) <= 2
+    assert set(Counter((r.model_id, r.nars) for r in b).values()) == {8}
+    assert set(Counter(r.profile for r in b).values()) == {2}
     assert set(bal["model_id"].values()) == {16} and set(bal["nars"].values()) == {32}
     assert len({r.profile for r in b}) == 32
 
@@ -105,10 +114,10 @@ def test_reviewer_list_is_text_one_line_each_and_stable(app):
     out = app.get_reviewer_list()
     lines = [x for x in out["text"].splitlines() if not x.startswith("#")]
     assert lines[0] == boards.LIST_HEADER and len(lines) == 513
-    assert lines[1].split("\t")[0] == "r001" and lines[1].split("\t")[1] == "r002"
+    assert lines[1].split("\t")[0] == "r001" and lines[2].split("\t")[0] == "r002" and "partner" not in lines[0]
     assert out["text"] == app.get_reviewer_list()["text"]
     assert open(out["path"]).read() == out["text"]
-    assert len(out["balanced_set"]) == 64 and sum(x.split("\t")[10] == "yes" for x in lines[1:]) == 64
+    assert len(out["balanced_set"]) == 64 and sum(x.split("\t")[9] == "yes" for x in lines[1:]) == 64
     assert "You are" not in out["text"], "the list holds attributes, not cards"
 
 

@@ -287,7 +287,7 @@ async def test_checks_score_right_and_wrong_and_feed_calibration(home, tmp_path,
     a = await run_test(app, sid, name="with", question="Did it blink?", clips=[str(clips["a"])], correct_answer="Yes", cues=["Blink"])
     def cal():
         return {m["id"]: m["calibration"] for m in app.describe_pool()["models"]}
-    assert cal() == {"m1": {}, "m2": {}, "m3": {"blink": "incomplete"}, "m4": {"blink": "incomplete"}}
+    assert cal() == {"m1": {"blink": "incomplete"}, "m2": {"blink": "incomplete"}, "m3": {}, "m4": {"blink": "incomplete"}}
     b = await run_test(app, sid, name="without", question="Did it blink?", clips=[str(clips["b"])], correct_answer="No", cues=["blink"])
     ra, rb = app.test_result(sid, a["test_id"]), app.test_result(sid, b["test_id"])
     assert (ra["right"], ra["wrong"], rb["right"], rb["wrong"]) == (4, 0, 0, 4)

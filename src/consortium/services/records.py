@@ -51,7 +51,7 @@ def view_payload(session: dict, meta: TestMeta, reviewers: list[dict], models: l
                  "clips": meta.clips, "clip_urls": clip_urls, "clip_seconds": meta.clip_seconds,
                  "repeats": meta.repeats, "correct_answer": meta.correct_answer, "cues": meta.cues,
                  "started": st.started, "finished": st.finished},
-        "board": [{"id": r["id"], "partner": r["partner"], "model_id": r["model_id"],
+        "board": [{"id": r["id"], "model_id": r["model_id"],
                    "family": fam[r["model_id"]]["family"], "model": fam[r["model_id"]]["model"],
                    **{a: r[a] for a in tally.ATTRS},
                    "name": (display or {}).get("names", {}).get(r["id"], ""),

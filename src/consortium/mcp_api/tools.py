@@ -70,8 +70,8 @@ def build(app: App) -> MCPServer:
     @mcp.tool()
     @_safe
     def get_reviewer_list() -> dict:
-        """Get every reviewer in the pool as text, one line each: ID, persona attributes, model, matched
-        partner, whether it is in the ready-made balanced set of 64, and calibration status. Also returns the
+        """Get every reviewer in the pool as text, one line each: ID, persona attributes, model,
+        whether it is in the ready-made balanced set of 64, and calibration status. Also returns the
         path of the same text as a file, and the IDs of the balanced set."""
         return app.get_reviewer_list()
 

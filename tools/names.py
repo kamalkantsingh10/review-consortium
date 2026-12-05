@@ -1,4 +1,4 @@
-"""Write display names for the 512 reviewers: one name per person (a matched pair shares it).
+"""Write display names for the 512 reviewers: one name each.
 
     uv run python tools/names.py
 
@@ -43,7 +43,7 @@ LAST = {
 
 def build() -> dict[str, str]:
     p = pool.build()
-    people = [r for r in p.reviewers if r.nars == "low"]
+    people = list(p.reviewers)
     rnd = random.Random(1)
     names, used = {}, set()
     groups: dict[tuple, list] = {}
@@ -61,7 +61,7 @@ def build() -> dict[str, str]:
             while f"{first} {last}" in used:
                 last = rnd.choice(lasts)
             used.add(f"{first} {last}")
-            names[r.id] = names[r.partner] = f"{first} {last}"
+            names[r.id] = f"{first} {last}"
     return dict(sorted(names.items()))
 
 
@@ -69,4 +69,4 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     names = build()
     (OUT / "names.json").write_text(json.dumps(names, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
-    print(len(names), "names;", len(set(names.values())), "people; first:", names["r001"], names["r002"], names["r003"])
+    print(len(names), "names;", len(set(names.values())), "different; first:", names["r001"], names["r002"], names["r003"])
