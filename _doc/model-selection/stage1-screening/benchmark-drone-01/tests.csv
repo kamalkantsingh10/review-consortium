@@ -1,0 +1,3 @@
+session_id,test_id,name,description,kind,question,options,clips,repeats,cues,correct_answer,state,trials,valid,no_answer,retried_trials,cost_usd,duration_seconds,started,finished
+s_kuxhxjuv,001-drone-clip,Drone clip,,single,Is this a drone shot?,Yes|No,c_3khpxrx2,2,drone shot,Yes,finished,144,96,48,49,0.581314,105.431,2026-12-05T20:19:23.019771Z,2026-12-05T20:21:08.450855Z
+s_kuxhxjuv,002-fixed-clip,Fixed clip,,single,Is this a drone shot?,Yes|No,c_ruvbxk32,2,drone shot,No,finished,144,94,50,55,0.574502,113.796,2026-12-05T20:21:15.517382Z,2026-12-05T20:23:09.313024Z

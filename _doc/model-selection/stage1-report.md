@@ -139,7 +139,7 @@ useful as a zero-cost smoke test.
   blink, was tested with one clip only, and with no matching clip without a blink.
 - **The blink clip was sent too small.** A scaling bug shrank this portrait video to 272×480. It is
   fixed (the shorter side is now 480), but the blink numbers above come from the small version.
-  A rerun at full size (see `findings-what-reviewers-saw.md`) did not change the picture: Muse ember,
+  A rerun at full size (see `stage1-findings.md`) did not change the picture: Muse ember,
   Elorian glimpse and Qwen 3.8 omni flash were 32 of 32, Gemini 4 hydrogen 29 of 32, and MiMo,
   MiniMax and Perceptron still missed the blink.
 - **Persona and sound measures are keyword counts** over the written reasons and descriptions.

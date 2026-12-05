@@ -1,0 +1,6 @@
+session_id,test_id,name,description,kind,question,options,clips,repeats,cues,correct_answer,state,trials,valid,no_answer,retried_trials,cost_usd,duration_seconds,started,finished
+s_wktgokzo,001-drone-shot-check,Drone shot check,,single,Is this a drone shot?,Yes|No|Could not tell,c_y6nrsrsa,1,drone shot,Yes,finished,32,32,0,0,0.114850,24.86,2026-12-05T21:36:52.851508Z,2026-12-05T21:37:17.711781Z
+s_wktgokzo,002-drone-shot-check-2,Drone shot check 2,,single,Is this a drone shot?,Yes|No|Could not tell,c_pgwca2cm,1,drone shot,No,finished,32,32,0,0,0.107172,24.459,2026-12-05T21:37:27.557019Z,2026-12-05T21:37:52.016370Z
+s_wktgokzo,003-which-is-the-drone-shot,Which is the drone shot,,pair,Which clip is the drone shot?,A|B|Could not tell,c_y6nrsrsa|c_pgwca2cm,1,,,finished,64,48,16,16,0.197095,86.39,2026-12-05T21:37:55.547570Z,2026-12-05T21:39:21.937380Z
+s_wktgokzo,004-olaf-blink,OLAF blink,,single,Does this bot blink?,Yes|No|Could not tell,c_ujmrl3w7,1,,,finished,32,32,0,0,0.207231,45.825,2026-12-05T21:39:33.978348Z,2026-12-05T21:40:19.803293Z
+s_wktgokzo,005-olaf-eyes-close,OLAF eyes close,,single,Do the robot's eyes close and reopen at any point?,Yes|No|Could not tell,c_ujmrl3w7,1,,,finished,32,32,0,0,0.186703,46.14,2026-12-05T21:40:27.775619Z,2026-12-05T21:41:13.915747Z

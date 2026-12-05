@@ -1,0 +1,45 @@
+candidate,model,upstream,cue,right_with_cue,of_with_cue,right_without_cue,of_without_cue,passes,consistency,failed_tries_share,cost_per_trial_usd,seconds_per_trial,trials,cost_usd
+c1,google/gemini-4-hydrogen,,blink,16,16,0,0,incomplete,1.0,0.02,0.007345,52.53,48,0.352569
+c1,google/gemini-4-hydrogen,,drone shot,16,16,16,16,pass,1.0,0.02,0.007345,52.53,48,0.352569
+c2,qwen/qwen3.8-omni-flash,,blink,16,16,0,0,incomplete,0.958,0.0,0.000880,66.55,48,0.042257
+c2,qwen/qwen3.8-omni-flash,,drone shot,16,16,15,16,pass,0.958,0.0,0.000880,66.55,48,0.042257
+c3,xiaomi/mimo-v2.6-pro,,blink,8,16,0,0,fail,0.75,0.02,0.003706,82.23,48,0.177878
+c3,xiaomi/mimo-v2.6-pro,,drone shot,16,16,16,16,pass,0.75,0.02,0.003706,82.23,48,0.177878
+c4,meta/muse-wonder,,blink,16,16,0,0,incomplete,1.0,0.02,0.013662,49.42,48,0.655753
+c4,meta/muse-wonder,,drone shot,16,16,16,16,pass,1.0,0.02,0.013662,49.42,48,0.655753
+c5,google/gemini-3.8-flash,,blink,16,16,0,0,incomplete,1.0,0.0,0.002426,46.69,48,0.116432
+c5,google/gemini-3.8-flash,,drone shot,16,16,16,16,pass,1.0,0.0,0.002426,46.69,48,0.116432
+c6,google/gemini-3.5-flash-lite,,blink,15,16,0,0,incomplete,0.917,0.02,0.001002,55.0,48,0.048092
+c6,google/gemini-3.5-flash-lite,,drone shot,16,16,13,16,pass,0.917,0.02,0.001002,55.0,48,0.048092
+c7,meta/muse-spark-1.3,,blink,16,16,0,0,incomplete,1.0,0.02,0.006656,53.91,48,0.319497
+c7,meta/muse-spark-1.3,,drone shot,16,16,16,16,pass,1.0,0.02,0.006656,53.91,48,0.319497
+c8,meta/muse-ember,,blink,16,16,0,0,incomplete,1.0,0.04,0.000507,57.6,48,0.024344
+c8,meta/muse-ember,,drone shot,16,16,16,16,pass,1.0,0.04,0.000507,57.6,48,0.024344
+c9,qwen/qwen4-35b-a3b,,blink,16,16,0,0,incomplete,1.0,0.02,0.000555,59.87,48,0.026656
+c9,qwen/qwen4-35b-a3b,,drone shot,16,16,16,16,pass,1.0,0.02,0.000555,59.87,48,0.026656
+c10,amazon/nova-2-lite-v1,,blink,0,0,0,0,incomplete,1.0,0.94,0.008665,155.17,48,0.415903
+c10,amazon/nova-2-lite-v1,,drone shot,0,0,8,8,incomplete,1.0,0.94,0.008665,155.17,48,0.415903
+c11,bytedance-seed/seed-2.0-lite,,blink,16,16,0,0,incomplete,0.958,0.0,0.001607,83.25,48,0.077136
+c11,bytedance-seed/seed-2.0-lite,,drone shot,16,16,15,16,pass,0.958,0.0,0.001607,83.25,48,0.077136
+c12,minimax/minimax-m3,,blink,1,16,0,0,fail,0.875,0.077,0.002220,100.27,48,0.106565
+c12,minimax/minimax-m3,,drone shot,14,16,16,16,pass,0.875,0.077,0.002220,100.27,48,0.106565
+c13,moonshotai/kimi-k3.1-pro,,blink,16,16,0,0,incomplete,1.0,0.0,0.013765,84.32,48,0.660725
+c13,moonshotai/kimi-k3.1-pro,,drone shot,16,16,16,16,pass,1.0,0.0,0.013765,84.32,48,0.660725
+c14,perceptron/perceptron-mk1.5,,blink,8,16,0,0,fail,0.708,0.127,0.001391,115.21,48,0.066776
+c14,perceptron/perceptron-mk1.5,,drone shot,16,16,13,16,pass,0.708,0.127,0.001391,115.21,48,0.066776
+c15,z-ai/glm-5.3-flash,,blink,16,16,0,0,incomplete,0.958,0.0,0.000700,90.7,48,0.033591
+c15,z-ai/glm-5.3-flash,,drone shot,16,16,15,16,pass,0.958,0.0,0.000700,90.7,48,0.033591
+c16,stepfun/step-3.7-flash,,blink,15,15,0,0,incomplete,1.0,0.288,0.001949,157.8,48,0.093537
+c16,stepfun/step-3.7-flash,,drone shot,16,16,16,16,pass,1.0,0.288,0.001949,157.8,48,0.093537
+c17,rekaai/reka-edge,,blink,0,0,0,0,incomplete,,1.0,0.000000,146.05,48,0.000000
+c17,rekaai/reka-edge,,drone shot,0,0,0,0,incomplete,,1.0,0.000000,146.05,48,0.000000
+c18,inclusionai/ling-3.0-flash-vl,,blink,12,16,0,0,fail,0.917,0.094,0.000426,91.85,48,0.020459
+c18,inclusionai/ling-3.0-flash-vl,,drone shot,16,16,16,16,pass,0.917,0.094,0.000426,91.85,48,0.020459
+c19,elorian/glimpse,,blink,16,16,0,0,incomplete,1.0,0.02,0.003725,83.72,48,0.178817
+c19,elorian/glimpse,,drone shot,16,16,16,16,pass,1.0,0.02,0.003725,83.72,48,0.178817
+c20,nvidia/nemotron-3.5-super-vl,,blink,11,16,0,0,fail,0.833,0.0,0.001041,46.28,48,0.049952
+c20,nvidia/nemotron-3.5-super-vl,,drone shot,16,16,15,16,pass,0.833,0.0,0.001041,46.28,48,0.049952
+c21,nvidia/nemotron-3.5-super-vl:free,,blink,16,16,0,0,incomplete,1.0,0.094,0.000000,63.49,48,0.000000
+c21,nvidia/nemotron-3.5-super-vl:free,,drone shot,16,16,16,16,pass,1.0,0.094,0.000000,63.49,48,0.000000
+c22,nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free,,blink,14,16,0,0,incomplete,0.917,0.02,0.000000,56.65,48,0.000000
+c22,nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free,,drone shot,16,16,16,16,pass,0.917,0.02,0.000000,56.65,48,0.000000

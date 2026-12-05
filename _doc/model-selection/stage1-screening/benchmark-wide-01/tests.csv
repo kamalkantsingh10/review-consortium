@@ -1,0 +1,4 @@
+session_id,test_id,name,description,kind,question,options,clips,repeats,cues,correct_answer,state,trials,valid,no_answer,retried_trials,cost_usd,duration_seconds,started,finished
+s_dzd44ic3,001-olaf-blink,OLAF blink,,single,Does this bot blink?,Yes|No,c_qpxharw2,2,blink,Yes,finished,352,319,33,63,1.198603,770.001,2026-12-05T20:30:59.573596Z,2026-12-05T20:43:49.574808Z
+s_dzd44ic3,002-drone-clip,Drone clip,,single,Is this a drone shot?,Yes|No,c_wfmd3kd6,2,drone shot,Yes,finished,352,320,32,38,1.219526,407.078,2026-12-05T20:44:01.671121Z,2026-12-05T20:50:48.749029Z
+s_dzd44ic3,003-fixed-clip,Fixed clip,,single,Is this a drone shot?,Yes|No,c_nh7kzrpl,2,drone shot,No,finished,352,328,24,30,1.048797,294.778,2026-12-05T20:50:56.002920Z,2026-12-05T20:55:50.780724Z

@@ -1,6 +1,6 @@
 # Findings: what the reviewers said they saw, and why they voted
 
-Date: 2026-12-05. Companion to `model-selection.md`.
+Date: 2026-12-05. Companion to `stage1-report.md`.
 
 ## Summary
 
@@ -227,7 +227,7 @@ changing expressions". But it is not a substitute for known-answer checks.
 
 ## What this means
 
-**For choosing models.** The four selected in `model-selection.md` held up at full size: Muse ember,
+**For choosing models.** The four selected in `stage1-report.md` held up at full size: Muse ember,
 Elorian glimpse and Qwen 3.8 omni flash were 32 of 32, and Gemini 4 hydrogen 29 of 32. MiMo, MiniMax
 and Perceptron should not review OLAF clips at all.
 

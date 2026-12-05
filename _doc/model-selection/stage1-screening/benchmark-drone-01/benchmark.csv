@@ -1,0 +1,10 @@
+candidate,model,upstream,cue,right_with_cue,of_with_cue,right_without_cue,of_without_cue,passes,consistency,failed_tries_share,cost_per_trial_usd,seconds_per_trial,trials,cost_usd
+c1,google/gemini-4-hydrogen,google-ai-studio,drone shot,16,16,16,16,pass,1.0,0.0,0.006425,19.72,32,0.205607
+c2,qwen/qwen3.8-omni-flash,alibaba,drone shot,16,16,14,16,pass,0.875,0.0,0.001017,27.02,32,0.032528
+c3,xiaomi/mimo-v2.6-pro,,drone shot,16,16,15,16,pass,0.938,0.03,0.010749,30.9,32,0.343966
+c4,meta/muse-wonder,,drone shot,16,16,16,16,pass,1.0,0.0,0.017929,24.67,32,0.573719
+c5,google/gemma-4-31b-it:free,,drone shot,0,0,0,0,incomplete,,1.0,0.000000,23.44,32,0.000000
+c6,google/gemma-4-26b-a4b-it:free,,drone shot,0,0,0,0,incomplete,,1.0,0.000000,25.31,32,0.000000
+c7,nvidia/nemotron-3.5-super-vl:free,,drone shot,16,16,13,15,pass,0.867,0.205,0.000000,24.03,32,0.000000
+c8,nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free,,drone shot,16,16,14,15,pass,0.933,0.114,0.000000,22.7,32,0.000000
+c9,stealth/tinsel-alpha,,drone shot,0,0,0,0,incomplete,,1.0,0.000000,37.3,32,0.000000
