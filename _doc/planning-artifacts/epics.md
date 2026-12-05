@@ -86,6 +86,7 @@ No UX document exists. The Board view follows Kamal's sketch and the mock-up at 
 
 UX-1: Tests listed in a left column; the Clip or Clips playing; a bar showing how many voted and how; Reviewers as seats in pairs with aisles. White background.
 UX-2: A seat shows the Reviewer's portrait or ID, the Model that plays it, and its current state at all times: waiting, processing, retrying (2 of 3, 3 of 3), voted (with the Vote), or no answer (with the reason).
+UX-5: A log panel at the bottom of the page lists the Test's events as lines, live and in replay.
 UX-3: Two Clips are labelled A and B and play together; a Vote counts for the Clip, not the side.
 UX-4: Selecting a seat shows attributes, Description and Comment.
 
@@ -612,6 +613,11 @@ So that I can see the Board at work.
 **When** an event is written
 **Then** the page receives the same event by server-sent events within a second
 
+**Given** the log panel at the bottom of the page
+**When** events arrive
+**Then** each appears as one line, newest last: time, Reviewer, Model, what happened (asked, voted, retry with the reason, no answer with the reason) and time taken
+**And** the panel scrolls with new lines unless I have scrolled up, and never shows the API key
+
 **Given** the page
 **When** I inspect it
 **Then** it has no control that changes data or starts work
@@ -627,6 +633,10 @@ So that I can understand a result.
 **Given** a seat
 **When** I select it
 **Then** I see the Reviewer's attributes, Model, Description and Comment
+
+**Given** a selected seat
+**When** I look at the log panel
+**Then** it shows only that Reviewer's lines until I clear the selection
 
 **Given** the seats
 **When** I filter by Model or group by a Persona attribute
@@ -646,7 +656,7 @@ So that I can show it later.
 
 **Given** a Record folder and no running server
 **When** I open its `replay.html` from disk
-**Then** the same replay plays, with the timeline embedded and Clips loaded by relative path
+**Then** the same replay plays, with the timeline embedded and Clips loaded by relative path, including the log panel
 
 ### Story 5.4: Names and portraits
 

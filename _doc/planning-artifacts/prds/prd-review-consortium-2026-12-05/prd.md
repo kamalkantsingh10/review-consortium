@@ -264,7 +264,7 @@ Each Output folder has a manifest with what a methods section needs: Models, ver
 
 ### 4.6 The Board view
 
-**Description:** A local web page for watching. It never changes data. Layout follows Kamal's sketch: Tests listed on the left, the Clip or Clips playing, a bar showing how many have voted and how, and the Reviewers as seats in pairs. White background. Realizes UJ-1, UJ-2.
+**Description:** A local web page for watching. It never changes data. Layout follows Kamal's sketch: Tests listed on the left, the Clip or Clips playing, a bar showing how many have voted and how, the Reviewers as seats in pairs, and a log at the bottom. White background. Realizes UJ-1, UJ-2.
 
 #### FR-21: Live view
 While a Test runs, the page plays its Clips and shows each Reviewer's seat change from waiting to its Vote, with the Model that plays it.
@@ -272,6 +272,9 @@ While a Test runs, the page plays its Clips and shows each Reviewer's seat chang
 **Consequences (testable):**
 - Every seat shows the Reviewer's current state at all times: waiting, processing, retrying (with the try number, 2 of 3 or 3 of 3), voted (with the Vote), or no answer (with the reason: invalid, refused or failed).
 - With two Clips or repeats, a Reviewer has several Trials; the seat shows how many are done and the state of the one in progress.
+- A log panel at the bottom of the page lists the Test's events as they happen, newest last: time, Reviewer, Model, what happened (asked, voted, retry and why, no answer and why), and time taken.
+- The log can be filtered to one Reviewer by selecting its seat, and shows the same lines in a replay.
+- The log never shows the API key; it shows the Test's name and description, which are for people only.
 - Selecting a seat shows the Reviewer's attributes and Comment.
 - The view can be filtered by Model and grouped by Persona attribute.
 
