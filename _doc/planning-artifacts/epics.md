@@ -46,6 +46,7 @@ FR-23: For a Calibration test the Board view shows the correct answer and who wa
 FR-24: A Test may declare its correct answer and cue to the server; only known-answer Votes decide pass or fail; calibration Clips are refused in `study` Tests.
 FR-25: Calibration status per Model and cue is kept per Pool version and reported.
 FR-26: A Test can be repeated; the result reports each Reviewer's consistency and position bias.
+FR-27: An agent can benchmark any list of candidate Models, paid or free-tier, on the calibration Clips and get one comparison table of accuracy, consistency, failures, cost and time.
 
 ### NonFunctional Requirements
 
@@ -119,6 +120,7 @@ FR-23: Epic 6 - known-answer display
 FR-24: Epic 6 - Calibration tests
 FR-25: Epic 6 - calibration status
 FR-26: Epic 6 - stability check
+FR-27: Epic 6 - Model benchmark
 
 ## Epic List
 
@@ -144,7 +146,7 @@ Kamal can watch a Test live and replay any finished Test, without operating anyt
 
 ### Epic 6: Calibration
 An agent can check what each Model perceives, without the Reviewers knowing, and every result carries that evidence.
-**FRs covered:** FR-15a, FR-23, FR-24, FR-25, FR-26
+**FRs covered:** FR-15a, FR-23, FR-24, FR-25, FR-26, FR-27
 
 Running the OLAF study itself is not an epic here: it is a calling agent's work and the tool holds no OLAF code.
 
@@ -765,3 +767,35 @@ So that I can judge how much one Vote is worth.
 **Given** a two-Clip Test
 **When** the result is returned
 **Then** it reports how often a Reviewer's Vote followed the position instead of the Clip
+
+### Story 6.5: Model benchmark
+
+As a calling agent,
+I want to compare candidate Models, paid and free-tier, on the same calibration Clips,
+So that the Pool's Models are chosen on evidence and cost.
+
+**Acceptance Criteria:**
+
+**Given** a list of candidate Model IDs with optional pinned upstream providers, and a set of calibration Clips with their correct answers and cues
+**When** I call `benchmark_models`
+**Then** each candidate is asked through the ordinary request, with the same small fixed set of Personas for every candidate, as a background job that returns at once
+
+**Given** a finished benchmark
+**When** I collect it
+**Then** I get one table with a row per candidate: share right per cue on Clips with the cue and on matched Clips without it, consistency across repeats, share of failed tries, cost per Trial and time per Trial
+**And** the table and each Test's Record are written to the Output folder
+
+**Given** a candidate that is not in the Pool, is free-tier, or is rate limited
+**When** the benchmark runs
+**Then** it is still asked; rate limits follow the 3-tries rule and show up in its failed share, and its cost is reported as charged, zero included
+
+**Given** a candidate ID that is an alias or does not accept video
+**When** the benchmark is requested
+**Then** that candidate is refused by name and the others run
+
+**Given** the benchmark result
+**When** I read it
+**Then** it recommends nothing: choosing Models and publishing a new Pool version is a separate call
+
+**Note:** run this before Story 4.4 pins the Pool's four Models. It needs Stories 4.1, 4.2 and 6.1.
+

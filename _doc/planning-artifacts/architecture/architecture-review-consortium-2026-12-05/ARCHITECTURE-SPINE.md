@@ -8,7 +8,7 @@ scope: 'Whole system: the consortium server package, the application home and th
 status: final
 created: '2026-12-05'
 updated: '2026-12-05'
-binds: [FR-1..FR-26, FR-2a, FR-15a, NFR-1..NFR-9]
+binds: [FR-1..FR-27, FR-2a, FR-15a, NFR-1..NFR-9]
 sources:
   - _doc/planning-artifacts/prds/prd-review-consortium-2026-12-05/prd.md
   - _doc/planning-artifacts/prds/prd-review-consortium-2026-12-05/addendum.md
@@ -110,12 +110,13 @@ graph TD
   - Log lines are keyed by `(trial, attempt)` and reference media by Clip ID and SHA-256, never by inline bytes.
 
 ### AD-7 — One engine, one Model port
-- **Binds:** FR-13–FR-16, FR-24, FR-26
+- **Binds:** FR-13–FR-16, FR-24, FR-26, FR-27
 - **Prevents:** a second runner for calibration that skips the logs or the cost record.
 - **Rule:**
   - Every Model call goes through `engine.dispatch(trials)`. Every Trial has one or two Clips. A Calibration test's Trials are ordinary Trials.
   - The `Model` port has one operation, `ask(request) -> result`, returning raw text, usage, cost, the provider and model that served it, and an error category (`transient`, `refused`, `fatal`).
   - Concurrency is capped per upstream provider by a semaphore shared across Sessions.
+  - A Model benchmark is ordinary Calibration tests run on a temporary Board: the same fixed Personas bound to each candidate Model. It adds no second request path; only the comparison table is new, a pure function in `core` over the Records.
 
 ### AD-8 — Core renders from an allow-list; adapters transmit
 - **Binds:** FR-8, FR-11, FR-12, FR-14, FR-15, FR-15a, FR-24, NFR-1, NFR-2
@@ -196,7 +197,7 @@ graph TD
 | Time | UTC ISO 8601 with `Z`. |
 | Hashes | SHA-256, lowercase hex, over raw bytes or canonical JSON (sorted keys, UTF-8, no whitespace). |
 | Errors | One `ConsortiumError(code, message, fix)`. Tools return `{code, message, fix}`; codes are snake_case and stable. |
-| Tool names | `describe_pool`, `build_pool`, `get_reviewer_list`, `open_session`, `add_reviewers`, `remove_reviewers`, `close_session`, `estimate_test`, `start_test`, `test_status`, `test_result`, `list_tests`. |
+| Tool names | `describe_pool`, `build_pool`, `get_reviewer_list`, `open_session`, `add_reviewers`, `remove_reviewers`, `close_session`, `estimate_test`, `start_test`, `test_status`, `test_result`, `list_tests`, `benchmark_models`. |
 | Config | Built-in defaults in one module, overridable only by environment variables at launch. No file a person edits. |
 | Secrets | `OPENROUTER_API_KEY` from the environment; at launch `serve` also loads a git-ignored `.env` file in the working directory, without overriding a variable already set. The application never logs the key or writes it anywhere. |
 | Money | USD as a decimal string. |
@@ -293,7 +294,7 @@ erDiagram
 | Trials, Votes, failures (FR-14–16) | `core/render`, `core/validate`, `engine`, `models` | AD-5–AD-8 |
 | Result, Record, Dataset, manifest (FR-17–20) | `core/tally`, `services/records`, `outdir` | AD-4, AD-6 |
 | Board view (FR-21–23) | `web` | AD-15 |
-| Calibration and stability (FR-24–26) | `core/calibration`, `services/calibration` | AD-7, AD-9, AD-12 |
+| Calibration, stability, Model benchmark (FR-24–27) | `core/calibration`, `services/calibration` | AD-7, AD-9, AD-12 |
 
 ## Deferred
 

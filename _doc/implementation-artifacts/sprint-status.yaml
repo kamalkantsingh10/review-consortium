@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-05-2026 17:45
-last_updated: 12-05-2026 17:45
+last_updated: 12-05-2026 18:10
 project: review-consortium
 project_key: NOKEY
 tracking_system: file-system
@@ -76,4 +76,5 @@ development_status:
   6-2-calibration-status: backlog
   6-3-known-answer-display: backlog
   6-4-stability-check: backlog
+  6-5-model-benchmark: backlog
   epic-6-retrospective: optional

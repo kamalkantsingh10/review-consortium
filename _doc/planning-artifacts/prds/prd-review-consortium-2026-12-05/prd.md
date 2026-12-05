@@ -305,6 +305,17 @@ The server keeps, per Pool version, which Model passed which cue, and reports it
 #### FR-26: Stability check
 The same Test can be repeated; the result reports how often each Reviewer gave the same Vote, and how often Votes followed position instead of Clip.
 
+#### FR-27: Model benchmark
+An agent can run the calibration Clips against any list of candidate Models, paid or free-tier, whether or not they are in the Pool, and get one comparison table.
+
+**Consequences (testable):**
+- For each candidate the table gives: the share of known-answer Votes it got right per cue, on Clips with the cue and matched Clips without it; how consistent it was across repeats; the share of tries that failed; cost per Trial; and time per Trial.
+- Each candidate is asked through the same request as any Reviewer, using the same small fixed set of Personas for every candidate, so the comparison is like for like.
+- The benchmark's Record and table are written to the Output folder like any Test.
+- The benchmark recommends nothing; choosing the Pool's Models from it is the caller's decision, and the chosen Models go into a new Pool version.
+
+**Notes:** this answers the co-author suggestion (2026-12-05) to benchmark commercial against free-tier Models and see whether the quality gain justifies the cost.
+
 ## 5. Cross-Cutting NFRs
 
 - **NFR-1 Independence:** no shared context between Trials or Reviewers.
@@ -373,7 +384,7 @@ Out of scope for MVP: portraits beyond the 64 that exist; graded (more than two)
 
 None open. Settled on 2026-12-05:
 
-- **Model families:** four candidates (Gemini, Qwen, Xiaomi MiMo, Meta Muse); calibration decides which stay. Exact Model IDs are pinned when the Pool is built.
+- **Model families:** four candidates (Gemini, Qwen, Xiaomi MiMo, Meta Muse); the Model benchmark (FR-27), which also includes free-tier Models, decides which stay. Exact Model IDs are pinned when the Pool is built.
 - **Age bands:** 4 to 7 dropped; 8 to 12 kept with child-worded cards.
 - **Failed calibration:** reported per Reviewer in every result and Dataset row, never refused. A ready-made balanced set of 64 is offered.
 - **Repeats:** 1 for `poll`, 2 for `study`, unless the Test says otherwise.
