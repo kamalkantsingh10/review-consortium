@@ -74,6 +74,13 @@ in the report where the rule, not the model, was wrong; the rule itself is not c
    points of the 4th.
 3. The final pool is chosen from the shortlist by Kamal, looking at cost and family.
 
+## Pass mark for accuracy
+
+Added 2026-12-06 while the first run was in progress and before any result had been read. A board
+decides by majority, so a model does not need to be right every time: **90% right answers is good
+enough.** Models at or above 90% are treated as equally acceptable on accuracy; the difference
+between 90% and 100% is not used to prefer one over another.
+
 ## Known limits, accepted in advance
 
 - 16 answers per model per test: one answer is 6 points on a test and about 1 point on the average.
