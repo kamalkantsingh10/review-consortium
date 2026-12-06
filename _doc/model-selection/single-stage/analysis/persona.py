@@ -1,4 +1,5 @@
-"""Does the persona change the vote? Over every valid vote of every run in the model-selection folder.
+"""Does the persona change the vote? Over every valid vote of the selection run and of the six earlier runs
+in earlier-runs/ (the confirmation run sent no persona and is left out).
 
     python3 analysis/persona.py > persona-effect.csv        (run from _doc/model-selection/single-stage)
 
@@ -10,7 +11,8 @@ import glob
 import sys
 
 rows = []
-for f in sorted(glob.glob("../stage1-screening/*/votes.csv") + glob.glob("../stage2-confirmation/*/votes.csv") + glob.glob("runs/*/votes.csv")):
+for f in sorted(glob.glob("earlier-runs/*/votes.csv") + glob.glob("runs/single-stage-singles-01/votes.csv")
+                + glob.glob("runs/single-stage-pairs-01/votes.csv") + glob.glob("runs/single-stage-cars-01/votes.csv")):
     rows += [r for r in csv.DictReader(open(f)) if r["status"] == "valid"]
 w = csv.writer(sys.stdout)
 w.writerow(["measure", "group", "value_pct", "n"])

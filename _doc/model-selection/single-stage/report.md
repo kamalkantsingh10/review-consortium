@@ -269,9 +269,9 @@ the same board decisions from 16 seats up.
 
 ## Finding 5: the persona does not change the vote
 
-In every run so far each reviewer's persona card (age, gender, region, personality, attitude to
-robots) was sent to its model. Over all 4,784 valid votes of all runs in this folder and the two
-earlier stages ([`persona-effect.csv`](persona-effect.csv), from [`analysis/persona.py`](analysis/persona.py)):
+In the selection run and in six earlier runs each reviewer's persona card (age, gender, region,
+personality, attitude to robots) was sent to its model. Over all 4,784 valid votes of those runs
+([`persona-effect.csv`](persona-effect.csv), from [`analysis/persona.py`](analysis/persona.py)):
 
 | Question | Uneasy with robots | At ease with robots |
 |---|---|---|
@@ -292,8 +292,9 @@ earlier stages ([`persona-effect.csv`](persona-effect.csv), from [`analysis/pers
   the test. Age band and gender shift a vote by a few points at most, in no consistent direction.
 - **In 77.7% of cases all personas played by one model on one test gave the identical vote** (209 of
   269 model-test cells with 8 or more votes).
-- **The persona does change the words.** Stage 2 found that uneasy reviewers express unease in their
-  reasons, for some models strongly. It changed what was written, not what was voted.
+- **The persona does change the words.** In an earlier run (`earlier-runs/stage2-confirmation-01`)
+  uneasy reviewers expressed unease in their reasons, for some models strongly. It changed what was
+  written, not what was voted.
 
 Consequences:
 
@@ -405,7 +406,7 @@ Every number in this report can be traced to these files. Paths are relative to 
 | Cost of a review by a board of 64 | [`board-cost.csv`](board-cost.csv), from [`analysis/board_cost.py`](analysis/board_cost.py) |
 | Persona effect on the vote | [`persona-effect.csv`](persona-effect.csv), from [`analysis/persona.py`](analysis/persona.py) |
 | Figures | [`battery-grid`](charts/battery-grid.png), [`members-to-board`](charts/members-to-board.png), [`accuracy-cost`](charts/accuracy-cost.png) (SVG versions beside them), from [`analysis/charts.py`](analysis/charts.py) |
-| Earlier stages | [`../stage1-report.md`](../stage1-report.md), [`../stage1-findings.md`](../stage1-findings.md), [`../stage2-report.md`](../stage2-report.md) |
+| Vote tables of six earlier runs, used only for finding 5 | [`earlier-runs/`](earlier-runs/) |
 
 The full raw records (every request and reply, clips, logs) are outside the repository, in
 `Olaf/consortium-runs/single-stage-singles-01`, `single-stage-pairs-01` and `single-stage-cars-01`.

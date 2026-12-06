@@ -1,7 +1,6 @@
 # Single-stage selection: tests and measures, fixed before the run
 
-Written 2026-12-06, committed before the run was started. This replaces the two-stage reading as
-the basis for choosing the pool. Stage 1 and stage 2 stay in this folder as earlier evidence.
+Written 2026-12-06, committed before the run was started. This is the basis for choosing the pool.
 
 ## Why a new run
 
@@ -12,7 +11,7 @@ the basis for choosing the pool. Stage 1 and stage 2 stay in this folder as earl
 
 ## Models
 
-All 22 models of the stage 1 wide round, including the two that hardly answered then
+All 22 video models that an earlier wide trial had tried, including the two that hardly answered then
 (`amazon/nova-2-lite-v1`, `rekaai/reka-edge`); they are removed afterwards on the numbers.
 
 ## Tests
@@ -59,7 +58,7 @@ Computed by `analysis/single_stage.py` in this folder, committed before the run.
 | Answered | Trials that end with a valid answer, over all trials |
 | Average | Mean of the four above |
 | Cents per trial | Cost over all trials; shown separately, not in the average |
-| Persona gap | As in stage 2; reported only |
+| Persona gap | Uneasy reviewers whose reason expresses unease, minus the same share for at-ease reviewers; reported only |
 
 Keyword rules for "scene understood":
 

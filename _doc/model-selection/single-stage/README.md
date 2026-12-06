@@ -16,6 +16,7 @@ board-level reading of the result. Read `report.md`; `plan.md` is what was fixed
 | `dataset/clips-as-sent/` | The 8 clips exactly as the models received them (854×480) |
 | `runs/*/votes.csv` | Every trial: model, persona, vote, description, reason, cost |
 | `runs/*/tests.csv`, `benchmark.csv`, `reviewers.csv`, `codebook.md` | Test definitions, the server's own table, the personas, column meanings |
+| `earlier-runs/` | Vote tables of six earlier runs (2026-12-05), kept only because finding 5 counts their votes |
 | `analysis/` | `single_stage.py` (measures), `board.py` (board analysis), `board_cost.py` (cost of a review), `persona.py` (persona effect), `charts.py` (figures) |
 
 Runs (full records, with every request and reply, are in `Olaf/consortium-runs/<name>`):

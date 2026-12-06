@@ -1,9 +1,0 @@
-model,trials,answered_pct,right_pct,right_pct: Drone clip,n: Drone clip,right_pct: Fixed clip,n: Fixed clip,right_pct: OLAF eyes close,n: OLAF eyes close,right_pct: Which is the drone shot,n: Which is the drone shot,invented_sound_pct,silent_answers,stable_pct,unease_uneasy_pct,unease_at_ease_pct,persona_gap_points,could_not_tell,cents_per_trial
-elorian/glimpse,160,60.0,60.0,100.0,32,100.0,32,100.0,32,0.0,64,0.0,64,100.0,39.6,0.0,39.6,0,0.299
-google/gemini-3.8-flash,160,100.0,100.0,100.0,32,100.0,32,100.0,32,100.0,64,9.4,64,100.0,6.2,1.2,5.0,0,0.281
-google/gemini-4-hydrogen,160,100.0,98.8,100.0,32,100.0,32,93.8,32,100.0,64,0.0,64,96.9,40.0,2.5,37.5,0,0.768
-meta/muse-ember,160,100.0,100.0,100.0,32,100.0,32,100.0,32,100.0,64,0.0,64,100.0,23.8,0.0,23.8,0,0.067
-meta/muse-wonder,160,100.0,100.0,100.0,32,100.0,32,100.0,32,100.0,64,3.1,64,100.0,58.8,1.2,57.6,0,2.322
-moonshotai/kimi-k3.1-pro,160,100.0,100.0,100.0,32,100.0,32,100.0,32,100.0,64,1.6,64,100.0,3.8,0.0,3.8,0,1.694
-qwen/qwen3.8-omni-flash,160,100.0,97.5,100.0,32,87.5,32,100.0,32,100.0,64,10.9,64,95.3,56.2,13.8,42.4,1,0.162
-qwen/qwen4-35b-a3b,160,100.0,100.0,100.0,32,100.0,32,100.0,32,100.0,64,1.6,64,100.0,18.8,0.0,18.8,0,0.083
