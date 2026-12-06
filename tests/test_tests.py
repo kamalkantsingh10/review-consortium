@@ -406,3 +406,23 @@ def test_could_not_tell_is_offered_as_a_third_answer_and_counted_apart():
     assert choice_of("ba", COULD_NOT_TELL) == (COULD_NOT_TELL, None) and choice_of("ba", "Clip 1") == ("B", 1)
     rows = [{"choice": "Yes", "status": "valid"}, {"choice": COULD_NOT_TELL, "status": "valid"}, {"choice": None, "status": "failed"}]
     assert tally._tally(rows, ["Yes", "No", COULD_NOT_TELL]) == {"Yes": 1, "No": 0, COULD_NOT_TELL: 1, "no_answer": 1}
+
+
+def test_a_request_carries_the_persona_only_when_asked():
+    from consortium.core.render import BRIEFING_PLAIN, render
+    plain = render(None, "Does it blink?", ["Yes", "No"], ["c_1"])
+    assert plain.system == BRIEFING_PLAIN.format(what="one video clip") and "described above" not in plain.system
+    assert render("You are a person.", "Does it blink?", ["Yes", "No"], ["c_1"]).system.startswith("You are a person.\n\n")
+
+
+def test_a_session_sends_no_persona_unless_opened_with_send_persona(home, tmp_path):
+    app = new_app(home)
+    a = app.open_session(str(tmp_path / "a"))
+    b = app.open_session(str(tmp_path / "b"), send_persona=True)
+    assert a["persona_sent"] is False and b["persona_sent"] is True
+    revs = app.pool.reviewers[:2]
+    assert set(app._cards(app.sessions[a["session_id"]], revs).values()) == {None}
+    assert list(app._cards(app.sessions[b["session_id"]], revs).values()) == [r.card for r in revs]
+    old = app.sessions[a["session_id"]]
+    old.info.pop("persona_sent")  # a Session opened before the option existed did send its cards
+    assert list(app._cards(old, revs).values()) == [r.card for r in revs]

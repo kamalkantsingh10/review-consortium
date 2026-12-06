@@ -10,7 +10,7 @@ from pathlib import Path
 
 from consortium.core import tally
 from consortium.core.display import TestMeta
-from consortium.core.render import BRIEFING
+from consortium.core.render import BRIEFING, BRIEFING_PLAIN
 from consortium.core.trials import TestState, annotate, replay
 from consortium.outdir import files
 
@@ -113,8 +113,13 @@ def write_dataset(folder: Path, session: dict) -> None:
     files.write_text(ds / "tests.csv", tally.to_csv(test_rows, tally.TEST_COLUMNS))
     files.write_text(ds / "reviewers.csv", tally.to_csv(tally.reviewer_rows(reviewers, models), tally.REVIEWER_COLUMNS))
     files.write_text(ds / "codebook.md", tally.CODEBOOK.format(
-        pool_version=session["pool_version"], session_id=session["session_id"], purpose=session["purpose"]))
-    files.write_json(folder / "manifest.json", tally.manifest(session, models, reviewers, tests_manifest, served, BRIEFING))
+        pool_version=session["pool_version"], session_id=session["session_id"], purpose=session["purpose"],
+        persona=("The Persona card was sent to the Model with every request." if session.get("persona_sent", True) else
+                 "The Persona card was NOT sent to the Model. A Reviewer's name, portrait and Persona attributes (profile, "
+                 "nars, age_band, gender, cultural_region, robot_experience, card) are for display only and did not "
+                 "reach the Model: every Reviewer of a Model received the same request.")))
+    files.write_json(folder / "manifest.json", tally.manifest(session, models, reviewers, tests_manifest, served,
+                                                              BRIEFING if session.get("persona_sent", True) else BRIEFING_PLAIN))
 
 
 def rebuild(folder: Path) -> None:

@@ -191,7 +191,7 @@ class App:
                                   "call open_session with the Output folder to open or continue it")
         return s
 
-    def open_session(self, output_folder: str, project: str = "", purpose: str = "poll") -> dict:
+    def open_session(self, output_folder: str, project: str = "", purpose: str = "poll", send_persona: bool = False) -> dict:
         if not output_folder or not str(output_folder).strip():
             raise ConsortiumError("folder_missing", "no Output folder was given", "give the path of a folder")
         if purpose not in PURPOSES:
@@ -219,7 +219,7 @@ class App:
                                       "give an empty or new folder")
             info = {"session_id": "s_" + _b32(secrets.token_bytes(8)), "project": project or "", "purpose": purpose,
                     "pool_version": self.pool.version, "created": files.now(), "seed": secrets.randbelow(2**31),
-                    "clip_salt": secrets.token_hex(16), "board": [], "board_frozen": False,
+                    "clip_salt": secrets.token_hex(16), "board": [], "board_frozen": False, "persona_sent": bool(send_persona),
                     "models_mode": "live" if self.live else "fake"}
             note = "new Session"
         s = Session(folder, info)
@@ -236,6 +236,7 @@ class App:
         return {"session_id": s.id, "output_folder": str(s.folder), "project": s.info["project"],
                 "purpose": s.info["purpose"], "pool_version": s.info["pool_version"],
                 "board_size": len(s.info["board"]), "board_frozen": s.info["board_frozen"],
+                "persona_sent": s.info.get("persona_sent", True),
                 "tests": len(s.tests), "note": note}
 
     def _load_tests(self, s: Session) -> None:
@@ -251,6 +252,13 @@ class App:
             revs, mods = records.load_board(s.folder)
             return [Reviewer.model_validate(r) for r in revs], [ModelDef.model_validate(m) for m in mods]
         return [self.pool.reviewer(i) for i in s.info["board"]], list(self.pool.models)  # type: ignore[misc]
+
+    @staticmethod
+    def _cards(s: Session, revs: list[Reviewer]) -> dict[str, str | None]:
+        """The Persona card each Reviewer's request carries: none, unless the Session was opened when cards
+        were still sent (before 2026-12-06, no `persona_sent` in session.json). A Session never mixes the two."""
+        sent = s.info.get("persona_sent", True)
+        return {r.id: r.card if sent else None for r in revs}
 
     def _change_board(self, session_id: str, ids: list[str], add: bool) -> dict:
         s = self._session(session_id)
@@ -389,7 +397,7 @@ class App:
         ids = ["c1", "c2"][:len(clips)]
         secs = dict(zip(ids, seconds, strict=True))
         plan = T.plan([(r.id, r.model_id) for r in revs], ids, chk["repeats"])
-        card = {r.id: r.card for r in revs}
+        card = self._cards(s, revs)
         mod = {m.id: m for m in mods}
         once = sum(costs.estimate(render(card[t["reviewer"]], question, chk["answers"], t["clips"], chk["could_not_tell"]),
                                   mod[t["model_id"]], secs) for t in plan)
@@ -516,7 +524,7 @@ class App:
             await self.engine.run(Run(
                 test_id=meta.test_id, session_seed=s.info["seed"], question=meta.question,
                 answers=PAIR_ANSWERS if meta.kind == "pair" else meta.answers,
-                cards={r.id: r.card for r in revs},
+                cards=self._cards(s, revs),
                 models={m.id: m.model_copy(update={"provider": self._adapter_provider(m)}) for m in mods},
                 clip_paths={c: s.folder / "clips" / f"{c}.mp4" for c in meta.clips},
                 clip_sha={c: index[c]["sha256"] for c in meta.clips},
@@ -670,7 +678,8 @@ class App:
 
     # ================================================================= Benchmark
     async def benchmark_models(self, output_folder: str, candidates: list[dict], tests: list[dict],
-                               project: str = "", repeats: int = 2, personas: list[str] | None = None) -> dict:
+                               project: str = "", repeats: int = 2, personas: list[str] | None = None,
+                               send_persona: bool = False) -> dict:
         """Run calibration Clips against candidate Models (FR-27). Each `tests` item:
         {name, clip or clips, question, correct_answer, cue, answers?}. `personas` names the Pool
         Reviewers whose Personas every candidate plays; without it, the first 8 of the balanced 64.
@@ -719,7 +728,7 @@ class App:
                 for m in mods for r in base]
         info = {"session_id": "s_" + _b32(secrets.token_bytes(8)), "project": project or "", "purpose": "benchmark",
                 "pool_version": self.pool.version, "created": files.now(), "seed": secrets.randbelow(2**31),
-                "clip_salt": secrets.token_hex(16), "board": [r.id for r in revs], "board_frozen": True,
+                "clip_salt": secrets.token_hex(16), "board": [r.id for r in revs], "board_frozen": True, "persona_sent": bool(send_persona),
                 "models_mode": "live" if self.live else "fake"}
         s = Session(folder, info)
         # validate every test before anything runs

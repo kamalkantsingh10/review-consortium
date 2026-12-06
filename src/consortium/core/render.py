@@ -1,7 +1,7 @@
 """Build the provider-neutral request of a Trial from an allow-list (AD-8). Pure.
 
-Inputs, and nothing else: the Persona card, the one briefing, the question, the
-the answer labels and one or two Clip IDs in order. This module must not import
+Inputs, and nothing else: the Persona card when the Session sends one, the one briefing,
+the question, the answer labels and one or two Clip IDs in order. This module must not import
 `core.display`.
 """
 
@@ -23,6 +23,12 @@ BRIEFING = (
 )
 
 
+# The same briefing for a Session that sends no Persona: the Reviewer's name, portrait and attributes
+# are then for display only.
+BRIEFING_PLAIN = BRIEFING.replace(", the person described above", "").replace("then answer as yourself.", "then answer.")
+assert "person described" not in BRIEFING_PLAIN and "as yourself" not in BRIEFING_PLAIN
+
+
 class Part(BaseModel):
     type: str  # "text" | "clip"
     text: str = ""
@@ -35,7 +41,7 @@ class TrialRequest(BaseModel):
     answers: list[str]
 
 
-def render(card: str, question: str, answers: list[str], clip_ids: list[str], could_not_tell: bool = False) -> TrialRequest:
+def render(card: str | None, question: str, answers: list[str], clip_ids: list[str], could_not_tell: bool = False) -> TrialRequest:
     if len(clip_ids) == 1:
         what = "one video clip"
         parts = [Part(type="clip", clip_id=clip_ids[0])]
@@ -51,4 +57,5 @@ def render(card: str, question: str, answers: list[str], clip_ids: list[str], co
     if could_not_tell:
         allowed += f'\nAnswer "{COULD_NOT_TELL}" only if you honestly cannot decide from what you saw and heard.'
     parts.append(Part(type="text", text=f"Question: {question}\nAllowed answers: {allowed}"))
-    return TrialRequest(system=card + "\n\n" + BRIEFING.format(what=what), parts=parts, answers=list(answers))
+    system = card + "\n\n" + BRIEFING.format(what=what) if card else BRIEFING_PLAIN.format(what=what)
+    return TrialRequest(system=system, parts=parts, answers=list(answers))

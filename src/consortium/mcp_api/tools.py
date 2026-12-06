@@ -87,11 +87,13 @@ def build(app: App) -> MCPServer:
 
     @mcp.tool()
     @_safe
-    def open_session(output_folder: str, project: str = "", purpose: str = "poll") -> dict:
+    def open_session(output_folder: str, project: str = "", purpose: str = "poll", send_persona: bool = False) -> dict:
         """Open a session on an output folder (new or empty), or continue the session already in it.
         purpose is 'study' (research data) or 'poll' (quick design feedback, not research evidence).
-        Everything the session produces is written to that folder."""
-        return app.open_session(output_folder, project, purpose)
+        send_persona: by default a reviewer's persona is NOT sent to its model (name, portrait and attributes
+        are for display only); true sends each reviewer's persona card with every request. Fixed when the
+        session is first opened. Everything the session produces is written to that folder."""
+        return app.open_session(output_folder, project, purpose, send_persona)
 
     @mcp.tool()
     @_safe
@@ -166,15 +168,16 @@ def build(app: App) -> MCPServer:
     @mcp.tool()
     @_safe
     async def benchmark_models(output_folder: str, candidates: list[dict], tests: list[dict], project: str = "",
-                               repeats: int = 2, personas: list[str] | None = None) -> dict:
+                               repeats: int = 2, personas: list[str] | None = None, send_persona: bool = False) -> dict:
         """Compare candidate models, paid or free-tier, on calibration clips. Returns at once.
         `candidates`: objects with model (exact ID) and optionally upstream, usd_per_mtok_in, usd_per_mtok_out.
         `tests`: objects with name, clip (path) or clips (two paths; correct_answer is then A or B),
         question, correct_answer, cue, and optionally answers and cue_present.
         Each candidate is asked through the ordinary request with the same personas: the reviewer IDs
-        in `personas` (up to 64), or the first 8 of the balanced 64.
+        in `personas` (up to 64), or the first 8 of the balanced 64. The persona cards are sent only with
+        send_persona true; otherwise the IDs just set how many times each candidate is asked.
         Collect the comparison table with benchmark_result."""
-        return await app.benchmark_models(output_folder, candidates, tests, project, repeats, personas)
+        return await app.benchmark_models(output_folder, candidates, tests, project, repeats, personas, send_persona)
 
     @mcp.tool()
     @_safe

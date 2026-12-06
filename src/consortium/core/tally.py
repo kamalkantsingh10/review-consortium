@@ -239,6 +239,8 @@ Pool version {pool_version}. Session {session_id} ({purpose}).
 
 ## Unit of analysis
 
+{persona}
+
 A Reviewer is one Persona played by one Model. Reviewers that share a Model are NOT independent
 participants: they share that Model's habits. Treat Reviewer, Model and Clip as crossed factors, and
 report results split by Model. This tool computes tallies only; it does no statistics.
@@ -304,7 +306,7 @@ def manifest(session: dict, models: list[dict], reviewers: list[dict], tests: li
         "models": [{k: m[k] for k in ("id", "family", "provider", "model", "upstream", "temperature",
                                       "max_output_tokens", "reasoning_effort")} for m in models],
         "served_by": served, "board": [r["id"] for r in reviewers], "board_size": len(reviewers),
-        "briefing": briefing,
+        "persona_sent": session.get("persona_sent", True), "briefing": briefing,
         "response_format": '{"description": "...", "vote": "...", "comment": "..."}',
         "retry_rule": "up to 3 tries per Trial for any failure",
         "tests": tests,

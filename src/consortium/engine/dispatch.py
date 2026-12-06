@@ -35,7 +35,7 @@ class Run:
     """What the engine needs to run one Test."""
 
     def __init__(self, *, test_id: str, session_seed: int, question: str, answers: list[str],
-                 cards: dict[str, str], models: dict[str, ModelDef], clip_paths: dict[str, Path],
+                 cards: dict[str, str | None], models: dict[str, ModelDef], clip_paths: dict[str, Path],
                  clip_sha: dict[str, str], clip_seconds: dict[str, float], state: TestState, writer: Writer,
                  could_not_tell: bool = False) -> None:
         self.could_not_tell = could_not_tell
