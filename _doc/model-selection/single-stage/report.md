@@ -13,6 +13,8 @@ Status: **results in; the pool has not been changed.** The choice of pool is Kam
 - **The board is right even when many members are not.** With all 22 models, only 68% to 91% of
   members were right on a probe, yet a board of 32 seats reached the right answer in at least 99.9% of
   5,000 simulated boards on every probe.
+- **The persona does not change the vote.** Over all 4,784 valid votes collected, uneasy and at-ease
+  reviewers voted alike to within a few points; the model is what moves a vote.
 - Removing the 10 models below the pass mark, and then the expensive ones, changed no board
   decision from 16 seats up, and cut the cost of a review to a fifth.
 
@@ -119,6 +121,48 @@ more often than wrong. In case 1 most wrong members gave no answer at all, which
 anyone. Members that share a wrong answer would outvote the rest however many seats are added; the
 discarded snow probe showed that pattern (several models answered Yes for the same reason).
 
+## Finding: the persona does not change the vote
+
+In every run so far each reviewer's persona card (age, gender, region, personality, attitude to
+robots) was sent to its model. Over all 4,784 valid votes of all runs in this folder and the two
+earlier stages (`persona-effect.csv`, from `analysis/persona.py`):
+
+| Question | Uneasy with robots | At ease with robots |
+|---|---|---|
+| OLAF blink: voted Yes | 81.5% | 81.2% |
+| Event count: voted Yes | 78.0% | 77.8% |
+| Snow probe (discarded): voted No | 63.5% | 57.9% |
+
+| What is known about a vote | Votes predicted |
+|---|---|
+| The test only | 92.1% |
+| The test and the model | 95.6% |
+| The test and the attitude to robots | 92.1% |
+| The test, attitude, age band and gender | 92.1% |
+
+"Predicted" is the share of votes equal to the most common vote of their group.
+
+- **The model moves the vote; the persona does not.** Knowing the persona adds nothing to knowing
+  the test. Age band and gender shift a vote by a few points at most, in no consistent direction.
+- **In 77.7% of cases all personas played by one model on one test gave the identical vote** (209 of
+  269 model-test cells with 8 or more votes).
+- **The persona does change the words.** Stage 2 found that uneasy reviewers express unease in their
+  reasons, for some models strongly. It changed what was written, not what was voted.
+
+Consequences:
+
+1. **A board is as varied as its models, not as its seats.** Seats played by one model mostly repeat
+   each other. The finding above is better stated as "a board of several different models leans to
+   the correct answer"; 128 seats on 7 models are closer to 7 raters, each asked many times.
+2. **The board cannot be said to represent groups of people** (children, older adults, people wary of
+   robots): those reviewers vote like every other reviewer on the same model.
+3. **Decision (Kamal, 2026-12-06): the persona is no longer sent to the model.** A reviewer keeps its
+   name and portrait for display. A session can still send personas with `send_persona`; the
+   session's records say which was done.
+
+Limit: every question tested has a factual answer, where a persona should not matter. Whether a
+persona shifts a judgement ("does this robot seem alive?") has not been tested.
+
 ## Cost
 
 ![Accuracy against cost](charts/accuracy-cost.png)
@@ -176,9 +220,8 @@ balanced 64.
 - **The battery is easy except for one probe.** Four of five probes are at ceiling. It removes models
   that cannot do the task; it does not rank the ones that can.
 - **Faces and streets, not robots.** Nothing here shows a model reads robot behaviour.
-- **Persona is not tested.** Earlier runs (`../stage1-report.md`, `../stage2-report.md`) found that
-  Gemini 3.8 flash, GLM, Seed and Kimi answer as a neutral observer whatever the persona says. That
-  was left out of this selection on purpose; it matters if the study depends on reviewers differing.
+- **Personas were sent in these runs.** The pool will now run without them, so the fresh board
+  check also confirms the models behave the same without a persona.
 - **Confabulated sound is a keyword count** over three short silent face clips.
 - **Board simulation draws seats with replacement** from 16 answers per model per probe, so it shows
   what the majority does given these answer rates, not new behaviour.

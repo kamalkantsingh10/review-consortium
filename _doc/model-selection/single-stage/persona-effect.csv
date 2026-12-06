@@ -1,0 +1,30 @@
+measure,group,value_pct,n
+votes predicted by,test only,92.1,4784
+votes predicted by,test and model,95.6,4784
+votes predicted by,test and attitude to robots,92.1,4784
+votes predicted by,"test, attitude, age band and gender",92.1,4784
+model-test cells where every persona gave the same vote,cells of 8 or more votes,77.7,269
+OLAF blink: voted Yes,nars = high,81.5,271
+OLAF blink: voted Yes,nars = low,81.2,272
+OLAF blink: voted Yes,age_band = 13-17,81.7,120
+OLAF blink: voted Yes,age_band = 18-35,82.5,120
+OLAF blink: voted Yes,age_band = 36-60,78.1,183
+OLAF blink: voted Yes,age_band = 8-12,85.0,120
+OLAF blink: voted Yes,gender = female,84.6,272
+OLAF blink: voted Yes,gender = male,78.2,271
+Cars at the junction: voted Yes,nars = high,78.0,159
+Cars at the junction: voted Yes,nars = low,77.8,158
+Cars at the junction: voted Yes,age_band = 13-17,73.4,79
+Cars at the junction: voted Yes,age_band = 18-35,77.2,79
+Cars at the junction: voted Yes,age_band = 36-60,76.2,80
+Cars at the junction: voted Yes,age_band = 8-12,84.8,79
+Cars at the junction: voted Yes,gender = female,77.8,158
+Cars at the junction: voted Yes,gender = male,78.0,159
+Snowy square: voted No,nars = high,63.5,159
+Snowy square: voted No,nars = low,57.9,159
+Snowy square: voted No,age_band = 13-17,58.2,79
+Snowy square: voted No,age_band = 18-35,60.0,80
+Snowy square: voted No,age_band = 36-60,63.8,80
+Snowy square: voted No,age_band = 8-12,60.8,79
+Snowy square: voted No,gender = female,61.0,159
+Snowy square: voted No,gender = male,60.4,159
