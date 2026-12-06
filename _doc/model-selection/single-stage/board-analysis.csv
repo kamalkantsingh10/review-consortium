@@ -11,9 +11,9 @@ right >= 90% (12),12,Which looks happier,100.0,100.0,right,100.0,100.0,100.0,100
 right >= 90% (12),12,Cars at the junction,95.3,95.3,right,100.0,100.0,100.0,100.0,0.529
 right >= 90% (12),12,Which is the time-lapse,100.0,100.0,right,100.0,100.0,100.0,100.0,0.529
 right >= 90% (12),12,ALL PROBES,99.1,99.1,,,,,,0.529
-without meta/muse-wonder (11),11,Happy face,100.0,100.0,right,100.0,100.0,100.0,100.0,0.429
-without meta/muse-wonder (11),11,Angry face,100.0,100.0,right,100.0,100.0,100.0,100.0,0.429
-without meta/muse-wonder (11),11,Which looks happier,100.0,100.0,right,100.0,100.0,100.0,100.0,0.429
-without meta/muse-wonder (11),11,Cars at the junction,94.9,94.9,right,99.9,100.0,100.0,100.0,0.429
-without meta/muse-wonder (11),11,Which is the time-lapse,100.0,100.0,right,100.0,100.0,100.0,100.0,0.429
-without meta/muse-wonder (11),11,ALL PROBES,99.0,99.0,,,,,,0.429
+without Muse wonder and Gemini 4 hydrogen (10),10,Happy face,100.0,100.0,right,100.0,100.0,100.0,100.0,0.419
+without Muse wonder and Gemini 4 hydrogen (10),10,Angry face,100.0,100.0,right,100.0,100.0,100.0,100.0,0.419
+without Muse wonder and Gemini 4 hydrogen (10),10,Which looks happier,100.0,100.0,right,100.0,100.0,100.0,100.0,0.419
+without Muse wonder and Gemini 4 hydrogen (10),10,Cars at the junction,94.4,94.4,right,100.0,100.0,100.0,100.0,0.419
+without Muse wonder and Gemini 4 hydrogen (10),10,Which is the time-lapse,100.0,100.0,right,100.0,100.0,100.0,100.0,0.419
+without Muse wonder and Gemini 4 hydrogen (10),10,ALL PROBES,98.9,98.9,,,,,,0.419

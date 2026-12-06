@@ -13,8 +13,8 @@ Status: **results in; the pool has not been changed.** The choice of pool is Kam
 - **The board is right even when many members are not.** With all 22 models, only 68% to 91% of
   members were right on a probe, yet a board of 32 seats reached the right answer in at least 99.9% of
   5,000 simulated boards on every probe.
-- Removing the 10 models below the pass mark, and then the most expensive model, changed no board
-  decision.
+- Removing the 10 models below the pass mark, and then Muse wonder and Gemini 4 hydrogen on cost,
+  changed no board decision.
 
 ## The battery
 
@@ -83,7 +83,7 @@ Three sets of models, the same trials (`board-analysis.csv`):
 |---|---|---|---|---|---|
 | All 22 models | 77.2% | 68.2% | 92.3% | 99.9% | 0.35 |
 | 12 models at 90% or above | 99.1% | 95.3% | 100% | 100% | 0.53 |
-| 11 models, most expensive (Muse wonder) removed | 99.0% | 94.9% | 99.9% | 100% | 0.43 |
+| 10 models, Muse wonder and Gemini 4 hydrogen removed | 98.9% | 94.4% | 100% | 100% | 0.42 |
 
 "Boards right" is the share of 5,000 random boards, seats drawn from that set's trials, whose
 simple majority of valid votes is the correct answer. For boards the weakest probe is event count;
@@ -96,8 +96,12 @@ Reading:
    about 7 members in 10 were right.
 2. **Choosing the models that understood the scene removes the remaining risk.** With the 12 passing
    models even a board of 8 was right every time.
-3. **The most expensive model adds nothing to the board's decision.** Without Muse wonder the board
-   results are the same to within 0.1 point, and the mean cost per trial falls by 19%.
+3. **Muse wonder and Gemini 4 hydrogen add nothing to the board's decision.** Without them every
+   simulated board is still right, and the mean cost per trial falls by 21%.
+
+Which models to remove on cost was Kamal's choice, made after the results. Muse wonder is the most
+expensive passing model (1.63 cents). Gemini 4 hydrogen (0.53) is not the next most expensive: MiMo
+(1.50), Kimi (1.37) and Muse spark (0.65) cost more and are still in the set of 10.
 
 The boundary of this finding: a larger board helps only when most members are individually right
 more often than wrong. In the "all 22" set most wrong members gave no answer at all, which does not
@@ -133,8 +137,7 @@ not recommend following it, because the ranking rests on the faulty rule.
 
 ## What this supports for the pool
 
-Following the three steps (accuracy pass mark, then cost), the candidates are the eight passing
-models that are not among the four dearest:
+Taking the accuracy pass mark and then cost, the eight cheapest passing models are:
 
 | Model | Family | Probe accuracy | Confabulated sound | Cents per trial |
 |---|---|---|---|---|
@@ -147,12 +150,18 @@ models that are not among the four dearest:
 | bytedance-seed/seed-2.0-lite | ByteDance | 100% | 0% | 0.19 |
 | google/gemini-4-hydrogen | Google | 100% | 2% | 0.53 |
 
-A pool takes 1, 2, 4 or 8 models, so these eight can form a pool as they are (five families, mean
-0.15 cents per trial).
+A pool takes 1, 2, 4 or 8 models. Options counted on the same trials (event-count probe, the
+weakest for boards):
+
+| Pool | Members right, all probes | Boards of 8 right | Boards of 16 or more right | Mean cents per trial |
+|---|---|---|---|---|
+| These eight | 98.6% | 99.9% | 100% | 0.151 |
+| Seven, without Gemini 4 hydrogen (not a valid pool size) | 98.4% | 99.8% | 100% | 0.097 |
+| Four cheapest, one per family: Muse ember, Qwen 4 35b, GLM 5.3 flash, Gemini 3.5 flash lite | 98.8% | 100% | 100% | 0.056 |
 
 ## Limits
 
-- **Selection and evaluation use the same answers.** The board results for the 12 and the 11 are
+- **Selection and evaluation use the same answers.** The board results for the 12 and the 10 are
   computed on the trials that selected them. A fresh run of the chosen pool on personas it has not
   seen is still needed.
 - **16 answers per model per probe.** One answer is 6 points on a probe. 88% and 100% on a probe

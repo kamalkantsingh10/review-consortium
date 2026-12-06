@@ -66,7 +66,7 @@ def board() -> None:
     rows = list(csv.DictReader(open("board-analysis.csv")))
     sets = list(dict.fromkeys(r["set"] for r in rows))
     style = {sets[0]: (MUTED, "o", "All 22 models"), sets[1]: (BLUE, "s", "12 models at 90% accuracy or above"),
-             sets[2]: (INK, "^", "11 models, most expensive removed")}
+             sets[2]: (INK, "^", "10 models: Muse wonder and Gemini 4 hydrogen removed")}
     fig, (a, b) = plt.subplots(1, 2, figsize=(10.2, 4.2), gridspec_kw={"width_ratios": [1.25, 1]})
     for k, s in enumerate(sets):
         col, mk, lab = style[s]

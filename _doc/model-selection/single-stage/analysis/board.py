@@ -2,8 +2,8 @@
 
     python3 analysis/board.py runs/* > board-analysis.csv
 
-Three sets of models: all 22; those with at least 90% right answers; those without the most
-expensive one. For each set and probe: the share of members that were right, and how often a random
+Three sets of models: all 22; those with at least 90% right answers; those without Muse wonder and
+Gemini 4 hydrogen (Kamal's choice of what to remove on cost, made after the results). For each set and probe: the share of members that were right, and how often a random
 board of 8, 16, 32 or 64 seats (seats drawn from that set's trials, 5,000 boards per size) reaches
 the right answer by simple majority of its valid votes. A tie or no valid vote counts as not right.
 """
@@ -29,9 +29,9 @@ def main(folders: list[str]) -> None:
     acc = {m: 100 * sum(map(right, v)) / len(v) for m, v in by_model.items()}
     cost = {m: 100 * sum(float(r["cost_usd"] or 0) for r in v) / len(v) for m, v in by_model.items()}
     good = [m for m in acc if acc[m] >= PASS]
-    dearest = max(good, key=cost.get)
+    removed = ("meta/muse-wonder", "google/gemini-4-hydrogen")
     sets = {"all 22": list(acc), f"right >= {PASS:.0f}% ({len(good)})": good,
-            f"without {dearest} ({len(good) - 1})": [m for m in good if m != dearest]}
+            f"without Muse wonder and Gemini 4 hydrogen ({len(good) - 2})": [m for m in good if m not in removed]}
     w = csv.writer(sys.stdout)
     w.writerow(["set", "models", "probe", "members_right_pct", "valid_right_pct", "pooled_majority",
                 *[f"boards_right_pct_{n}" for n in SIZES], "mean_cents_per_trial"])
@@ -57,7 +57,7 @@ def main(folders: list[str]) -> None:
                 line.append(f"{100 * ok / DRAWS:.1f}")
             w.writerow([*line, f"{cents:.3f}"])
     print(f"# models at or above {PASS}%: {sorted(good)}", file=sys.stderr)
-    print(f"# most expensive of them: {dearest} ({cost[dearest]:.3f} cents)", file=sys.stderr)
+    print("# cents:", {m: round(cost[m], 3) for m in sorted(good, key=cost.get)}, file=sys.stderr)
 
 
 if __name__ == "__main__":
