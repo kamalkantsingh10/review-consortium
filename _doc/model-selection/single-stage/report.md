@@ -5,18 +5,22 @@ Status: **results in; the pool has not been changed.** The choice of pool is Kam
 
 ## Summary
 
-- 22 models were put through a battery of five probes with a known answer, 16 answers per model per
-  probe (1,760 trials, 1,437 valid answers, $6.15).
-- **12 models reach the 90% accuracy pass mark.** Nine of them were right on all 80 trials.
-- **Cost does not buy accuracy.** The cheapest passing model costs 0.04 cents per trial and the most
-  expensive 1.63 cents; both were right 80 times out of 80.
-- **The board is right even when many members are not.** With all 22 models, only 68% to 91% of
-  members were right on a probe, yet a board of 32 seats reached the right answer in at least 99.9% of
-  5,000 simulated boards on every probe.
-- **The persona does not change the vote.** Over all 4,784 valid votes collected, uneasy and at-ease
-  reviewers voted alike to within a few points; the model is what moves a vote.
-- Removing the 10 models below the pass mark, and then the expensive ones, changed no board
-  decision from 16 seats up, and cut the cost of a review to a fifth.
+22 models were put through a battery of five probes with a known answer, 16 answers per model per
+probe (1,760 trials, 1,437 valid answers, $6.15). Five findings:
+
+| # | Finding | Key numbers |
+|---|---|---|
+| 1 | Models fail on the task format and on counting over time, not on reading a face | 12 of 22 reach 90% accuracy; 7 fail because they cannot take two clips or do not answer; 3 fail the event count |
+| 2 | A board of mixed models leans to the correct answer as it grows | With all 22 models, only 70% of members were right on the hardest probe, but boards were right 92.3% of the time at 8 seats, 98.5% at 16, 99.9% at 32 and 100% at 64 |
+| 3 | Choosing the accurate models makes even a small board right | With the 12 accurate models a board of 8 was right 100% of the time |
+| 4 | Cost does not buy accuracy | Removing every accurate model above 0.5 cents leaves 7 models, the same board decisions from 16 seats up, and 19% of the cost ($0.31 against $1.67 for a two-clip test on a board of 128) |
+| 5 | The persona does not change the vote | Uneasy and at-ease reviewers voted alike to within a few points over 4,784 votes; the model is what moves a vote |
+
+On board size (finding 2): the board does not "become accurate" at one fixed size. How many seats
+it needs depends on how good the members are. With every model included, good and bad, it takes
+about 32 seats to be right essentially always (99.9%) and 64 to be right in every simulated board.
+With only accurate models, 8 seats are already enough (finding 3). So at 32 seats and above the
+three cases give the same board accuracy; below that they differ.
 
 ## The battery
 
@@ -35,7 +39,7 @@ answer), **confabulation rate** (answers reporting a sound on the three silent p
 A sixth probe ("Is snow falling in this clip?") was run and discarded; see [`plan.md`](plan.md). Its 352 trials
 ($1.78) are kept in [`runs/single-stage-singles-01`](runs/single-stage-singles-01/) and enter no measure.
 
-## Step 1: all 22 models
+## Finding 1: what separates the models (all 22)
 
 ![Battery grid](charts/battery-grid.png)
 
@@ -75,7 +79,7 @@ What separates the models:
   the request: every model that answered was right at least 81% of the time, most 100%.
 - **"Could not tell" was used 3 times** in 1,437 answers.
 
-## The three cases: from members to the board
+## Findings 2 and 3: from members to the board (the three cases)
 
 ![Members to board](charts/members-to-board.png)
 
@@ -108,12 +112,14 @@ here are short (4 to 16 seconds); longer clips cost more in proportion.
 
 Reading:
 
-1. **A large board leans to the correct answer.** With every model included, good or bad, a board of
-   32 or more was right at least 99.9% of the time on every probe, although on three probes only
-   about 7 members in 10 were right.
-2. **Choosing the accurate models removes the remaining risk.** In case 2 even a board of 8 was right
-   every time.
-3. **Removing the expensive models changes no board decision.** Case 3 is right as often as case 2
+1. **Finding 2: a board of mixed models leans to the correct answer as it grows.** With every model
+   included, good or bad, only about 7 members in 10 were right on three probes. On the hardest one
+   the board was right 92.3% of the time at 8 seats, 98.5% at 16, 99.9% at 32 and 100% at 64.
+   A simulated board draws its seats from all the models of the case, so "32 seats" here means 32
+   seats spread over many different models, not 32 seats on one model.
+2. **Finding 3: choosing the accurate models makes even a small board right.** In case 2 a board of 8
+   was right every time.
+3. **Finding 4 (see below): removing the expensive models changes no board decision.** Case 3 is right as often as case 2
    from 16 seats up (99.8% at 8 seats), at 19% of case 2's cost.
 
 The boundary of this finding: a larger board helps only when most members are individually right
@@ -121,7 +127,19 @@ more often than wrong. In case 1 most wrong members gave no answer at all, which
 anyone. Members that share a wrong answer would outvote the rest however many seats are added; the
 discarded snow probe showed that pattern (several models answered Yes for the same reason).
 
-## Finding: the persona does not change the vote
+## Finding 4: cost does not buy accuracy
+
+![Accuracy against cost](charts/accuracy-cost.png)
+
+Among the 12 passing models the price runs from 0.04 to 1.63 cents per trial, a factor of 40, with
+no gain in accuracy. The four dearest passing models (Muse spark, Kimi, MiMo, Muse wonder) cost
+0.65 to 1.63 cents; the other eight cost 0.04 to 0.53.
+
+Cost of a review for the three cases is in the table under findings 2 and 3: a two-clip test on a
+board of 128 costs $1.67 with the 12 accurate models and $0.31 with the 7 at or below 0.5 cents, for
+the same board decisions from 16 seats up.
+
+## Finding 5: the persona does not change the vote
 
 In every run so far each reviewer's persona card (age, gender, region, personality, attitude to
 robots) was sent to its model. Over all 4,784 valid votes of all runs in this folder and the two
@@ -152,7 +170,7 @@ earlier stages ([`persona-effect.csv`](persona-effect.csv), from [`analysis/pers
 Consequences:
 
 1. **A board is as varied as its models, not as its seats.** Seats played by one model mostly repeat
-   each other. The finding above is better stated as "a board of several different models leans to
+   each other. Finding 2 is therefore stated as "a board of several different models leans to
    the correct answer"; 128 seats on 7 models are closer to 7 raters, each asked many times.
 2. **The board cannot be said to represent groups of people** (children, older adults, people wary of
    robots): those reviewers vote like every other reviewer on the same model.
@@ -162,14 +180,6 @@ Consequences:
 
 Limit: every question tested has a factual answer, where a persona should not matter. Whether a
 persona shifts a judgement ("does this robot seem alive?") has not been tested.
-
-## Cost
-
-![Accuracy against cost](charts/accuracy-cost.png)
-
-Among the 12 passing models the price runs from 0.04 to 1.63 cents per trial, a factor of 40, with
-no gain in accuracy. The four dearest passing models (Muse spark, Kimi, MiMo, Muse wonder) cost
-0.65 to 1.63 cents; the other eight cost 0.04 to 0.53.
 
 ## Description fidelity: the keyword rule was partly wrong
 
