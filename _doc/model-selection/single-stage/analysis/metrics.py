@@ -1,6 +1,6 @@
 """Compute the model-selection measures from the vote tables.
 
-    python3 analysis/metrics.py stage1-screening/benchmark-wide-01 [more run folders] > metrics.csv
+    python3 analysis/metrics.py earlier-runs/benchmark-wide-01 [more run folders] > some-table.csv
 
 Each run folder holds a votes.csv written by the Review Consortium. One output row per model.
 """
