@@ -1,7 +1,8 @@
 # Single-stage selection: results
 
 Date: 2026-12-06. Plan, probes and measures were fixed beforehand in [`plan.md`](plan.md).
-Status: **results in; the pool has not been changed.** The choice of pool is Kamal's.
+Status: **the pool of 7 (case 3) was published on 2026-12-06 as version `5102c827cb23` and confirmed
+on a fresh board** (448 of 448 right; see "Confirmation").
 
 ## Summary
 
@@ -308,6 +309,45 @@ Consequences:
 Limit: every question tested has a factual answer, where a persona should not matter. Whether a
 persona shifts a judgement ("does this robot seem alive?") has not been tested.
 
+## Confirmation: the published pool on a fresh board
+
+Run after the selection, to answer the limit that the cases above are judged on the same answers
+that selected them. Session `s_g3bzw5om`, 2026-12-06, pool version `5102c827cb23` (the 7 models of
+case 3), an ordinary study session, not a benchmark.
+
+- **Board:** the pool's balanced 64 (9 or 10 seats per model), none of them used in the selection run.
+- **Persona:** not sent. Every seat of a model received the same request.
+- **Probes:** the same five, one viewing per seat; the paired probes in both clip orders.
+
+| Probe | Trials | Valid answers | Right |
+|---|---|---|---|
+| Expression: present | 64 | 64 | 64 |
+| Expression: absent | 64 | 64 | 64 |
+| Event count | 64 | 64 | 64 |
+| Expression: paired | 128 | 128 | 128 |
+| Temporal: paired | 128 | 128 | 128 |
+| **All** | **448** | **448** | **448** |
+
+Cost $0.37 for the whole battery on a board of 64 (the estimate from the selection run was $0.47).
+No answer reported a sound on the silent probes (0 of 256).
+
+Reading:
+
+- **The pool holds up on a fresh board:** member accuracy 100%, so the board was unanimous and right
+  on every probe.
+- **Without a persona the models did at least as well.** On the event-count probe these 7 models
+  were right 92.0% of the time in the selection run (personas sent) and 64 times out of 64 here
+  (no persona). With 9 or 10 seats per model this is an observation, not a measured effect; it is
+  consistent with finding 5.
+
+Limit: these are the same five probes and clips as the selection run. The check confirms the result
+repeats on new seats and without personas; it does not test new material.
+
+Data: [`runs/single-stage-board-check-01/votes.csv`](runs/single-stage-board-check-01/votes.csv),
+[`tests.csv`](runs/single-stage-board-check-01/tests.csv),
+[`manifest.json`](runs/single-stage-board-check-01/manifest.json) (records `persona_sent: false`
+and the briefing used).
+
 ## Description fidelity: the keyword rule was partly wrong
 
 As the plan requires, I read the answers the rule marked as misses (244 of 1,437).
@@ -372,9 +412,8 @@ The full raw records (every request and reply, clips, logs) are outside the repo
 
 ## Limits
 
-- **Selection and evaluation use the same answers.** The board results for cases 2 and 3 are
-  computed on the trials that selected them. A fresh run of the chosen pool on personas it has not
-  seen is still needed.
+- **Selection and evaluation use the same answers** in findings 2, 3 and 6. The confirmation run
+  repeats the result on fresh seats, but with the same probes and clips.
 - **16 answers per model per probe.** One answer is 6 points on a probe. 88% and 100% on a probe
   differ by two answers.
 - **The battery is easy except for one probe.** Four of five probes are at ceiling. It removes models

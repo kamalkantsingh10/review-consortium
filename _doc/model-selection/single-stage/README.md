@@ -25,8 +25,10 @@ Runs (full records, with every request and reply, are in `Olaf/consortium-runs/<
 | `single-stage-singles-01` | `s_ntozs73i` | Expression: present, Expression: absent, and the discarded snow probe | 1,056 | $3.62 |
 | `single-stage-pairs-01` | `s_rt5okytc` | Expression: paired, Temporal: paired | 704 | $2.77 |
 | `single-stage-cars-01` | `s_2zoq3lsf` | Event count | 352 | $1.54 |
+| `single-stage-board-check-01` | `s_g3bzw5om` | All five, published pool of 7, board of 64, no persona | 448 | $0.37 |
 
-Total $7.93, of which $6.15 on the five probes that count.
+Total $8.30: $7.93 for the selection run (of which $6.15 on the five probes that count) and $0.37 for
+the confirmation.
 
 To recompute, from this folder:
 

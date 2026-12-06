@@ -1,0 +1,310 @@
+{
+  "board": [
+    "r006",
+    "r015",
+    "r030",
+    "r031",
+    "r033",
+    "r044",
+    "r059",
+    "r060",
+    "r068",
+    "r073",
+    "r082",
+    "r093",
+    "r097",
+    "r105",
+    "r124",
+    "r125",
+    "r131",
+    "r143",
+    "r157",
+    "r159",
+    "r162",
+    "r173",
+    "r186",
+    "r192",
+    "r202",
+    "r207",
+    "r221",
+    "r223",
+    "r236",
+    "r240",
+    "r242",
+    "r248",
+    "r259",
+    "r265",
+    "r279",
+    "r281",
+    "r300",
+    "r303",
+    "r311",
+    "r319",
+    "r333",
+    "r335",
+    "r339",
+    "r352",
+    "r354",
+    "r365",
+    "r369",
+    "r373",
+    "r385",
+    "r396",
+    "r403",
+    "r414",
+    "r419",
+    "r421",
+    "r437",
+    "r438",
+    "r452",
+    "r462",
+    "r473",
+    "r474",
+    "r491",
+    "r494",
+    "r498",
+    "r504"
+  ],
+  "board_size": 64,
+  "briefing": "You are taking part in a viewing study. You will be shown {what}. Watch and listen carefully, then answer.\nFirst, describe in one or two sentences what you saw and heard. Then answer the question with exactly one of the allowed answers. Then give your reason in one or two sentences.\nReply with only a JSON object and nothing else: {{\"description\": \"...\", \"vote\": \"...\", \"comment\": \"...\"}}",
+  "cost_usd_total": "0.372853",
+  "created": "2026-12-06T01:26:05.384519Z",
+  "models": [
+    {
+      "family": "muse",
+      "id": "m1",
+      "max_output_tokens": 3000,
+      "model": "meta/muse-ember",
+      "provider": "openrouter",
+      "reasoning_effort": "low",
+      "temperature": 0.7,
+      "upstream": null
+    },
+    {
+      "family": "qwen",
+      "id": "m2",
+      "max_output_tokens": 3000,
+      "model": "qwen/qwen4-35b-a3b",
+      "provider": "openrouter",
+      "reasoning_effort": "low",
+      "temperature": 0.7,
+      "upstream": null
+    },
+    {
+      "family": "glm",
+      "id": "m3",
+      "max_output_tokens": 3000,
+      "model": "z-ai/glm-5.3-flash",
+      "provider": "openrouter",
+      "reasoning_effort": "low",
+      "temperature": 0.7,
+      "upstream": null
+    },
+    {
+      "family": "gemini",
+      "id": "m4",
+      "max_output_tokens": 3000,
+      "model": "google/gemini-3.5-flash-lite",
+      "provider": "openrouter",
+      "reasoning_effort": "low",
+      "temperature": 0.7,
+      "upstream": null
+    },
+    {
+      "family": "qwen",
+      "id": "m5",
+      "max_output_tokens": 3000,
+      "model": "qwen/qwen3.8-omni-flash",
+      "provider": "openrouter",
+      "reasoning_effort": "low",
+      "temperature": 0.7,
+      "upstream": "alibaba"
+    },
+    {
+      "family": "gemini",
+      "id": "m6",
+      "max_output_tokens": 3000,
+      "model": "google/gemini-3.8-flash",
+      "provider": "openrouter",
+      "reasoning_effort": "low",
+      "temperature": 0.7,
+      "upstream": null
+    },
+    {
+      "family": "seed",
+      "id": "m7",
+      "max_output_tokens": 3000,
+      "model": "bytedance-seed/seed-2.0-lite",
+      "provider": "openrouter",
+      "reasoning_effort": "low",
+      "temperature": 0.7,
+      "upstream": null
+    }
+  ],
+  "models_mode": "live",
+  "persona_sent": false,
+  "pool_version": "5102c827cb23",
+  "project": "model selection, single stage: fresh board check",
+  "purpose": "study",
+  "response_format": "{\"description\": \"...\", \"vote\": \"...\", \"comment\": \"...\"}",
+  "retry_rule": "up to 3 tries per Trial for any failure",
+  "served_by": {
+    "m1": {
+      "Meta:meta/muse-ember": 70
+    },
+    "m2": {
+      "AkashML:qwen/qwen4-35b-a3b": 10,
+      "Alibaba:qwen/qwen4-35b-a3b": 1,
+      "Makora:qwen/qwen4-35b-a3b": 23,
+      "Morph:qwen/qwen4-35b-a3b": 12,
+      "PrimeIntellect:qwen/qwen4-35b-a3b": 12,
+      "Venice:qwen/qwen4-35b-a3b": 5
+    },
+    "m3": {
+      "CoreWeave:z-ai/glm-5.3-flash": 6,
+      "Makora:z-ai/glm-5.3-flash": 3,
+      "Reka:z-ai/glm-5.3-flash": 4,
+      "Wafer:z-ai/glm-5.3-flash": 50
+    },
+    "m4": {
+      "Google:google/gemini-3.5-flash-lite": 63
+    },
+    "m5": {
+      "Alibaba:qwen/qwen3.8-omni-flash": 63
+    },
+    "m6": {
+      "Google:google/gemini-3.8-flash": 63
+    },
+    "m7": {
+      "Seed:bytedance-seed/seed-2.0-lite": 63
+    }
+  },
+  "session_id": "s_g3bzw5om",
+  "tests": [
+    {
+      "clip_sha256": [
+        "affaa72ada3a32ef0baa31673e1794d9e670b2f2444a8a40e718d8c70e1b38dc"
+      ],
+      "clips": [
+        "c_7tmzhp24"
+      ],
+      "cost_usd": "0.031977",
+      "finished": "2026-12-06T01:26:35.687332Z",
+      "kind": "single",
+      "name": "Happy face",
+      "question": "Is this person showing happiness?",
+      "repeats": 1,
+      "started": "2026-12-06T01:26:19.447663Z",
+      "state": "finished",
+      "tally": {
+        "Could not tell": 0,
+        "No": 0,
+        "Yes": 64,
+        "no_answer": 0
+      },
+      "test_id": "001-happy-face",
+      "trials": 64
+    },
+    {
+      "clip_sha256": [
+        "3b0cdab55cd8313a60cf19f630d521c14f9521d5fe855fa08ba114105bf28178"
+      ],
+      "clips": [
+        "c_enpp63gh"
+      ],
+      "cost_usd": "0.031229",
+      "finished": "2026-12-06T01:27:00.621705Z",
+      "kind": "single",
+      "name": "Angry face",
+      "question": "Is this person showing happiness?",
+      "repeats": 1,
+      "started": "2026-12-06T01:26:40.582370Z",
+      "state": "finished",
+      "tally": {
+        "Could not tell": 0,
+        "No": 64,
+        "Yes": 0,
+        "no_answer": 0
+      },
+      "test_id": "002-angry-face",
+      "trials": 64
+    },
+    {
+      "clip_sha256": [
+        "4fc94818374327ce0e88ad7cdb62dc66a4bd799e773696a0bcb59bd8a0e096d9"
+      ],
+      "clips": [
+        "c_tihhp3hx"
+      ],
+      "cost_usd": "0.056948",
+      "finished": "2026-12-06T01:27:57.886323Z",
+      "kind": "single",
+      "name": "Cars at the junction",
+      "question": "Did more than 3 cars pass in this clip?",
+      "repeats": 1,
+      "started": "2026-12-06T01:27:25.848289Z",
+      "state": "finished",
+      "tally": {
+        "Could not tell": 0,
+        "No": 0,
+        "Yes": 64,
+        "no_answer": 0
+      },
+      "test_id": "003-cars-at-the-junction",
+      "trials": 64
+    },
+    {
+      "clip_sha256": [
+        "ee6dd16378435e5eaabca10c30ca72d8a2c5a9fd68e4b55631fb2150acd5d393",
+        "ab0ce5bacfc3195b4a44212443171009edaa897565839f2d9b22fea47c2ea8cb"
+      ],
+      "clips": [
+        "c_6qj46vun",
+        "c_6q3pf2ky"
+      ],
+      "cost_usd": "0.094587",
+      "finished": "2026-12-06T01:28:39.301244Z",
+      "kind": "pair",
+      "name": "Which looks happier",
+      "question": "In which clip does the person look happier?",
+      "repeats": 1,
+      "started": "2026-12-06T01:28:07.911798Z",
+      "state": "finished",
+      "tally": {
+        "A": 128,
+        "B": 0,
+        "Could not tell": 0,
+        "no_answer": 0
+      },
+      "test_id": "004-which-looks-happier",
+      "trials": 128
+    },
+    {
+      "clip_sha256": [
+        "12c3659f6adb055e61e3426dbb58e2fa549f1eac238483a8e441d6e4b9afab39",
+        "4fc94818374327ce0e88ad7cdb62dc66a4bd799e773696a0bcb59bd8a0e096d9"
+      ],
+      "clips": [
+        "c_ehqy5z4m",
+        "c_tihhp3hx"
+      ],
+      "cost_usd": "0.158112",
+      "finished": "2026-12-06T01:30:22.754285Z",
+      "kind": "pair",
+      "name": "Which is the time-lapse",
+      "question": "Which clip is a time-lapse?",
+      "repeats": 1,
+      "started": "2026-12-06T01:28:55.300272Z",
+      "state": "finished",
+      "tally": {
+        "A": 128,
+        "B": 0,
+        "Could not tell": 0,
+        "no_answer": 0
+      },
+      "test_id": "005-which-is-the-time-lapse",
+      "trials": 128
+    }
+  ],
+  "unit_of_analysis": "Reviewers that share a Model are not independent; Reviewer, Model and Clip are crossed factors."
+}

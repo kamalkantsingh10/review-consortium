@@ -1,0 +1,6 @@
+session_id,test_id,name,description,kind,question,options,clips,repeats,cues,correct_answer,state,trials,valid,no_answer,retried_trials,cost_usd,duration_seconds,started,finished
+s_g3bzw5om,001-happy-face,Happy face,,single,Is this person showing happiness?,Yes|No|Could not tell,c_7tmzhp24,1,happiness,Yes,finished,64,64,0,0,0.031977,16.24,2026-12-06T01:26:19.447663Z,2026-12-06T01:26:35.687332Z
+s_g3bzw5om,002-angry-face,Angry face,,single,Is this person showing happiness?,Yes|No|Could not tell,c_enpp63gh,1,happiness,No,finished,64,64,0,0,0.031229,20.039,2026-12-06T01:26:40.582370Z,2026-12-06T01:27:00.621705Z
+s_g3bzw5om,003-cars-at-the-junction,Cars at the junction,,single,Did more than 3 cars pass in this clip?,Yes|No|Could not tell,c_tihhp3hx,1,more than 3 cars,Yes,finished,64,64,0,0,0.056948,32.038,2026-12-06T01:27:25.848289Z,2026-12-06T01:27:57.886323Z
+s_g3bzw5om,004-which-looks-happier,Which looks happier,,pair,In which clip does the person look happier?,A|B|Could not tell,c_6qj46vun|c_6q3pf2ky,1,happier,A,finished,128,128,0,0,0.094587,31.389,2026-12-06T01:28:07.911798Z,2026-12-06T01:28:39.301244Z
+s_g3bzw5om,005-which-is-the-time-lapse,Which is the time-lapse,,pair,Which clip is a time-lapse?,A|B|Could not tell,c_ehqy5z4m|c_tihhp3hx,1,time-lapse,A,finished,128,128,0,0,0.158112,87.454,2026-12-06T01:28:55.300272Z,2026-12-06T01:30:22.754285Z
