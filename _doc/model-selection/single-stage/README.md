@@ -9,7 +9,7 @@ board-level reading of the result. Read `report.md`; `plan.md` is what was fixed
 | `report.md` | Results, board analysis, limits |
 | `metrics.csv` | One row per model: every measure |
 | `board-analysis.csv` | Members right and simulated board decisions for three sets of models |
-| `board-cost.csv` | Cost of one test for a board of 128, per set of models |
+| `board-cost.csv` | Cost of one test for a board of 64, per set of models |
 | `persona-effect.csv` | Whether persona attributes change the vote, over every run |
 | `charts/` | `battery-grid`, `members-to-board`, `accuracy-cost` (PNG and SVG) |
 | `dataset/manifest.csv` | Every clip: probe, question, correct answer, source file, checksums, licence |

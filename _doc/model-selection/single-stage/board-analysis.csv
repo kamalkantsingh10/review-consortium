@@ -1,19 +1,19 @@
-set,models,probe,members_right_pct,valid_right_pct,pooled_majority,boards_right_pct_8,boards_right_pct_16,boards_right_pct_32,boards_right_pct_64,mean_cents_per_trial
-Case 1: all 22,22,Happy face,90.9,100.0,right,100.0,100.0,100.0,100.0,0.349
-Case 1: all 22,22,Angry face,88.4,97.2,right,100.0,100.0,100.0,100.0,0.349
-Case 1: all 22,22,Which looks happier,68.2,100.0,right,100.0,100.0,100.0,100.0,0.349
-Case 1: all 22,22,Cars at the junction,70.2,77.9,right,92.3,98.5,99.9,100.0,0.349
-Case 1: all 22,22,Which is the time-lapse,68.2,100.0,right,100.0,100.0,100.0,100.0,0.349
-Case 1: all 22,22,ALL PROBES,77.2,94.5,,,,,,0.349
-"Case 2: accurate, right >= 90% (12)",12,Happy face,100.0,100.0,right,100.0,100.0,100.0,100.0,0.529
-"Case 2: accurate, right >= 90% (12)",12,Angry face,100.0,100.0,right,100.0,100.0,100.0,100.0,0.529
-"Case 2: accurate, right >= 90% (12)",12,Which looks happier,100.0,100.0,right,100.0,100.0,100.0,100.0,0.529
-"Case 2: accurate, right >= 90% (12)",12,Cars at the junction,95.3,95.3,right,100.0,100.0,100.0,100.0,0.529
-"Case 2: accurate, right >= 90% (12)",12,Which is the time-lapse,100.0,100.0,right,100.0,100.0,100.0,100.0,0.529
-"Case 2: accurate, right >= 90% (12)",12,ALL PROBES,99.1,99.1,,,,,,0.529
-"Case 3: accurate, every model above 0.5 cents removed (7)",7,Happy face,100.0,100.0,right,100.0,100.0,100.0,100.0,0.097
-"Case 3: accurate, every model above 0.5 cents removed (7)",7,Angry face,100.0,100.0,right,100.0,100.0,100.0,100.0,0.097
-"Case 3: accurate, every model above 0.5 cents removed (7)",7,Which looks happier,100.0,100.0,right,100.0,100.0,100.0,100.0,0.097
-"Case 3: accurate, every model above 0.5 cents removed (7)",7,Cars at the junction,92.0,92.0,right,99.8,100.0,100.0,100.0,0.097
-"Case 3: accurate, every model above 0.5 cents removed (7)",7,Which is the time-lapse,100.0,100.0,right,100.0,100.0,100.0,100.0,0.097
-"Case 3: accurate, every model above 0.5 cents removed (7)",7,ALL PROBES,98.4,98.4,,,,,,0.097
+set,models,probe,members_right_pct,valid_right_pct,pooled_majority,boards_right_pct_8,boards_right_pct_16,boards_right_pct_32,boards_right_pct_64,boards_right_pct_128,boards_right_pct_256,mean_cents_per_trial
+Case 1: all 22,22,Happy face,90.9,100.0,right,100.0,100.0,100.0,100.0,100.0,100.0,0.349
+Case 1: all 22,22,Angry face,88.4,97.2,right,100.0,100.0,100.0,100.0,100.0,100.0,0.349
+Case 1: all 22,22,Which looks happier,68.2,100.0,right,100.0,100.0,100.0,100.0,100.0,100.0,0.349
+Case 1: all 22,22,Cars at the junction,70.2,77.9,right,92.4,98.7,100.0,100.0,100.0,100.0,0.349
+Case 1: all 22,22,Which is the time-lapse,68.2,100.0,right,100.0,100.0,100.0,100.0,100.0,100.0,0.349
+Case 1: all 22,22,ALL PROBES,77.2,94.5,,,,,,,,0.349
+"Case 2: accurate, right >= 90% (12)",12,Happy face,100.0,100.0,right,100.0,100.0,100.0,100.0,100.0,100.0,0.529
+"Case 2: accurate, right >= 90% (12)",12,Angry face,100.0,100.0,right,100.0,100.0,100.0,100.0,100.0,100.0,0.529
+"Case 2: accurate, right >= 90% (12)",12,Which looks happier,100.0,100.0,right,100.0,100.0,100.0,100.0,100.0,100.0,0.529
+"Case 2: accurate, right >= 90% (12)",12,Cars at the junction,95.3,95.3,right,99.9,100.0,100.0,100.0,100.0,100.0,0.529
+"Case 2: accurate, right >= 90% (12)",12,Which is the time-lapse,100.0,100.0,right,100.0,100.0,100.0,100.0,100.0,100.0,0.529
+"Case 2: accurate, right >= 90% (12)",12,ALL PROBES,99.1,99.1,,,,,,,,0.529
+"Case 3: accurate, every model above 0.5 cents removed (7)",7,Happy face,100.0,100.0,right,100.0,100.0,100.0,100.0,100.0,100.0,0.097
+"Case 3: accurate, every model above 0.5 cents removed (7)",7,Angry face,100.0,100.0,right,100.0,100.0,100.0,100.0,100.0,100.0,0.097
+"Case 3: accurate, every model above 0.5 cents removed (7)",7,Which looks happier,100.0,100.0,right,100.0,100.0,100.0,100.0,100.0,100.0,0.097
+"Case 3: accurate, every model above 0.5 cents removed (7)",7,Cars at the junction,92.0,92.0,right,99.7,100.0,100.0,100.0,100.0,100.0,0.097
+"Case 3: accurate, every model above 0.5 cents removed (7)",7,Which is the time-lapse,100.0,100.0,right,100.0,100.0,100.0,100.0,100.0,100.0,0.097
+"Case 3: accurate, every model above 0.5 cents removed (7)",7,ALL PROBES,98.4,98.4,,,,,,,,0.097

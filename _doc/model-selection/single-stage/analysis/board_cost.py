@@ -1,9 +1,9 @@
-"""Cost of one review by a board of 128 members, for several sets of models.
+"""Cost of one review by a board of 64 members, for several sets of models.
 
     python3 analysis/board_cost.py runs/* > board-cost.csv
 
-Seats are shared equally between the models of a set. A one-clip test is 128 trials (one viewing per
-member); a two-clip test is 256 trials (each member sees both clip orders). Per-trial costs are the
+Seats are shared equally between the models of a set. A one-clip test is 64 trials (one viewing per
+member); a two-clip test is 128 trials (each member sees both clip orders). Per-trial costs are the
 ones measured in this run, failed tries included.
 """
 import collections
@@ -12,7 +12,7 @@ import sys
 
 from single_stage import DISCARDED
 
-SEATS = 128
+SEATS = 64
 SINGLE = ("Happy face", "Angry face", "Cars at the junction")
 PAIR = ("Which looks happier", "Which is the time-lapse")
 rows = [r for f in sys.argv[1:] for r in csv.DictReader(open(f.rstrip("/") + "/votes.csv")) if r["test_name"] not in DISCARDED]

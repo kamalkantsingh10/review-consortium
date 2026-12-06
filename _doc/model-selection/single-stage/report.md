@@ -6,21 +6,22 @@ Status: **results in; the pool has not been changed.** The choice of pool is Kam
 ## Summary
 
 22 models were put through a battery of five probes with a known answer, 16 answers per model per
-probe (1,760 trials, 1,437 valid answers, $6.15). Five findings:
+probe (1,760 trials, 1,437 valid answers, $6.15). Six findings:
 
 | # | Finding | Key numbers |
 |---|---|---|
 | 1 | Models fail on the task format and on counting over time, not on reading a face | 12 of 22 reach 90% accuracy; 7 fail because they cannot take two clips or do not answer; 3 fail the event count |
-| 2 | A board of mixed models leans to the correct answer as it grows | With all 22 models, only 70% of members were right on the hardest probe, but boards were right 92.3% of the time at 8 seats, 98.5% at 16, 99.9% at 32 and 100% at 64 |
-| 3 | Choosing the accurate models makes even a small board right | With the 12 accurate models a board of 8 was right 100% of the time |
-| 4 | Cost does not buy accuracy | Removing every accurate model above 0.5 cents leaves 7 models, the same board decisions from 16 seats up, and 19% of the cost ($0.31 against $1.67 for a two-clip test on a board of 128) |
+| 2 | A board of mixed models leans to the correct answer as it grows | With all 22 models, only 70% of members were right on the hardest probe, but boards were right 92% of the time at 8 seats, 99% at 16 and 100% from 32 seats up |
+| 3 | Choosing the accurate models makes even a small board right | With the 12 accurate models a board of 8 was right 99.9% of the time |
+| 4 | Cost does not buy accuracy | Removing every accurate model above 0.5 cents leaves 7 models, the same board decisions from 16 seats up, and 19% of the cost ($0.16 against $0.84 for a two-clip test on a board of 64) |
 | 5 | The persona does not change the vote | Uneasy and at-ease reviewers voted alike to within a few points over 4,784 votes; the model is what moves a vote |
+| 6 | Above 32 seats, a larger board produces the same outcome | Boards of 32, 64, 128 and 256 seats were right 100% of the time in all three cases; the board size stays at 64 |
 
 On board size (finding 2): the board does not "become accurate" at one fixed size. How many seats
 it needs depends on how good the members are. With every model included, good and bad, it takes
-about 32 seats to be right essentially always (99.9%) and 64 to be right in every simulated board.
-With only accurate models, 8 seats are already enough (finding 3). So at 32 seats and above the
-three cases give the same board accuracy; below that they differ.
+about 32 seats to be right in every simulated board. With only accurate models, 8 seats are already
+enough (finding 3). So at 32 seats and above the three cases give the same board accuracy; below
+that they differ. Sizes up to 256 were simulated; nothing changes above 32 (finding 6).
 
 ## The battery
 
@@ -85,11 +86,15 @@ What separates the models:
 
 Three sets of models, the same trials ([`board-analysis.csv`](board-analysis.csv), [`board-cost.csv`](board-cost.csv)):
 
-| Case | Models | Members right, all probes | Members right, event count | Boards of 8 right | Boards of 16 right | Boards of 32 right | Boards of 64 right |
-|---|---|---|---|---|---|---|---|
-| 1: all | 22 | 77.2% | 70.2% | 92.3% | 98.5% | 99.9% | 100% |
-| 2: the accurate ones (90% or above) | 12 | 99.1% | 95.3% | 100% | 100% | 100% | 100% |
-| 3: accurate, every model above 0.5 cents removed | 7 | 98.4% | 92.0% | 99.8% | 100% | 100% | 100% |
+| Case | Models | Members right, all probes | Members right, event count | Boards of 8 | 16 | 32 | 64 | 128 | 256 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1: all | 22 | 77.2% | 70.2% | 92.4% | 98.7% | 100% | 100% | 100% | 100% |
+| 2: the accurate ones (90% or above) | 12 | 99.1% | 95.3% | 99.9% | 100% | 100% | 100% | 100% | 100% |
+| 3: accurate, every model above 0.5 cents removed | 7 | 98.4% | 92.0% | 99.7% | 100% | 100% | 100% | 100% | 100% |
+
+The last six columns are the share of boards of that size that reach the right answer. They come
+from random draws, so a figure can move by about 0.3 points between runs of the script; 100% means
+at least 99.95% of 5,000 boards.
 
 "Boards right" is the share of 5,000 random boards, seats drawn from that case's trials, whose
 simple majority of valid votes is the correct answer, on the event-count probe (the weakest for
@@ -97,15 +102,15 @@ boards). On the other four probes every simulated board of every size was right 
 In case 1 the probes where fewest members were right are the two paired ones (68.2%), because seven
 models returned no answer there; a missing answer does not vote, so the board was still right.
 
-Cost of one test put to a board of 128 members, seats shared equally between the models, at the
-prices measured in this run (failed tries included). A one-clip test is 128 trials; a two-clip
-test is 256, because each member sees both clip orders.
+Cost of one test put to a board of 64 members, seats shared equally between the models, at the
+prices measured in this run (failed tries included). A one-clip test is 64 trials; a two-clip
+test is 128, because each member sees both clip orders. A board of 128 costs twice these figures.
 
 | Case | One-clip test | Two-clip test | Whole battery of five |
 |---|---|---|---|
-| 1: all 22 | $0.41 | $1.01 | $3.24 |
-| 2: the 12 accurate | $0.57 | $1.67 | $5.06 |
-| 3: the 7 at or below 0.5 cents | $0.10 | $0.31 | $0.94 |
+| 1: all 22 | $0.20 | $0.50 | $1.62 |
+| 2: the 12 accurate | $0.29 | $0.84 | $2.53 |
+| 3: the 7 at or below 0.5 cents | $0.05 | $0.16 | $0.47 |
 
 Case 3 removes Muse spark, Kimi, MiMo, Muse wonder and Gemini 4 hydrogen from case 2. The clips
 here are short (4 to 16 seconds); longer clips cost more in proportion.
@@ -114,18 +119,31 @@ Reading:
 
 1. **Finding 2: a board of mixed models leans to the correct answer as it grows.** With every model
    included, good or bad, only about 7 members in 10 were right on three probes. On the hardest one
-   the board was right 92.3% of the time at 8 seats, 98.5% at 16, 99.9% at 32 and 100% at 64.
+   the board was right 92.4% of the time at 8 seats, 98.7% at 16 and 100% from 32 seats up.
    A simulated board draws its seats from all the models of the case, so "32 seats" here means 32
    seats spread over many different models, not 32 seats on one model.
 2. **Finding 3: choosing the accurate models makes even a small board right.** In case 2 a board of 8
-   was right every time.
+   was right 99.9% of the time, and every larger board always.
 3. **Finding 4 (see below): removing the expensive models changes no board decision.** Case 3 is right as often as case 2
-   from 16 seats up (99.8% at 8 seats), at 19% of case 2's cost.
+   from 16 seats up (99.7% at 8 seats), at 19% of case 2's cost.
 
 The boundary of this finding: a larger board helps only when most members are individually right
 more often than wrong. In case 1 most wrong members gave no answer at all, which does not outvote
 anyone. Members that share a wrong answer would outvote the rest however many seats are added; the
 discarded snow probe showed that pattern (several models answered Yes for the same reason).
+
+## Finding 6: above 32 seats, a larger board produces the same outcome
+
+Board sizes of 8, 16, 32, 64, 128 and 256 seats were simulated (table above). From 32 seats up,
+every board in every case reached the right answer on every probe, so adding seats beyond 32 changed
+nothing. Below 32 the size matters only when weak models are on the board (case 1).
+
+Decision (Kamal, 2026-12-06): the board size stays at 64. That is twice the size at which the
+outcome stopped changing, and a board of 64 costs half as much as one of 128.
+
+What this does and does not show: the probes have a clear right answer, and the board's majority
+was large (on the hardest probe 247 valid votes to 70). A question on which members split nearly
+evenly would need more seats to give a stable outcome; that case has not been tested.
 
 ## Finding 4: cost does not buy accuracy
 
@@ -136,7 +154,7 @@ no gain in accuracy. The four dearest passing models (Muse spark, Kimi, MiMo, Mu
 0.65 to 1.63 cents; the other eight cost 0.04 to 0.53.
 
 Cost of a review for the three cases is in the table under findings 2 and 3: a two-clip test on a
-board of 128 costs $1.67 with the 12 accurate models and $0.31 with the 7 at or below 0.5 cents, for
+board of 64 costs $0.84 with the 12 accurate models and $0.16 with the 7 at or below 0.5 cents, for
 the same board decisions from 16 seats up.
 
 ## Finding 5: the persona does not change the vote
@@ -171,7 +189,7 @@ Consequences:
 
 1. **A board is as varied as its models, not as its seats.** Seats played by one model mostly repeat
    each other. Finding 2 is therefore stated as "a board of several different models leans to
-   the correct answer"; 128 seats on 7 models are closer to 7 raters, each asked many times.
+   the correct answer"; 64 seats on 7 models are closer to 7 raters, each asked many times.
 2. **The board cannot be said to represent groups of people** (children, older adults, people wary of
    robots): those reviewers vote like every other reviewer on the same model.
 3. **Decision (Kamal, 2026-12-06): the persona is no longer sent to the model.** A reviewer keeps its
@@ -235,7 +253,7 @@ Every number in this report can be traced to these files. Paths are relative to 
 | Each clip's probe, question, correct answer, source, checksums and licence | [`dataset/manifest.csv`](dataset/manifest.csv) |
 | Measures per model (step 1 table, battery grid) | [`metrics.csv`](metrics.csv), from [`analysis/single_stage.py`](analysis/single_stage.py) |
 | Members right and simulated boards (the three cases) | [`board-analysis.csv`](board-analysis.csv), from [`analysis/board.py`](analysis/board.py) |
-| Cost of a review by a board of 128 | [`board-cost.csv`](board-cost.csv), from [`analysis/board_cost.py`](analysis/board_cost.py) |
+| Cost of a review by a board of 64 | [`board-cost.csv`](board-cost.csv), from [`analysis/board_cost.py`](analysis/board_cost.py) |
 | Persona effect on the vote | [`persona-effect.csv`](persona-effect.csv), from [`analysis/persona.py`](analysis/persona.py) |
 | Figures | [`battery-grid`](charts/battery-grid.png), [`members-to-board`](charts/members-to-board.png), [`accuracy-cost`](charts/accuracy-cost.png) (SVG versions beside them), from [`analysis/charts.py`](analysis/charts.py) |
 | Earlier stages | [`../stage1-report.md`](../stage1-report.md), [`../stage1-findings.md`](../stage1-findings.md), [`../stage2-report.md`](../stage2-report.md) |

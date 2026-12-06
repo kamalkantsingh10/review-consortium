@@ -12,6 +12,7 @@ from matplotlib.patches import Rectangle
 INK, MUTED, GRID, BLUE, FLAG = "#191919", "#666666", "#e4e4e4", "#257de0", "#fbe3d6"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "text.color": INK, "axes.edgecolor": GRID,
                      "svg.fonttype": "none"})
+SEATS = (8, 16, 32, 64, 128, 256)
 PROBES = [("Expression:\npresent", "Happy face"), ("Expression:\nabsent", "Angry face"), ("Expression:\npaired", "Which looks happier"),
           ("Event\ncount", "Cars at the junction"), ("Temporal:\npaired", "Which is the time-lapse")]
 
@@ -74,7 +75,7 @@ def board() -> None:
         a.scatter([i + (k - 1) * 0.2 for i in range(5)], ys, s=46, color=col, marker=mk, zorder=3, label=lab,
                   edgecolor="white", linewidth=1)
         r = next(r for r in rows if r["set"] == s and r["probe"] == "Cars at the junction")
-        b.plot([8, 16, 32, 64], [float(r[f"boards_right_pct_{n}"]) for n in (8, 16, 32, 64)], color=col, marker=mk, lw=2, ms=7,
+        b.plot(SEATS, [float(r[f"boards_right_pct_{n}"]) for n in SEATS], color=col, marker=mk, lw=2, ms=7,
                markeredgecolor="white")
     a.axhline(50, color=MUTED, lw=0.8, ls=(0, (3, 3)))
     a.text(4.45, 51.5, "majority line", ha="right", fontsize=7.5, color=MUTED)
@@ -82,15 +83,16 @@ def board() -> None:
     a.set_ylim(26, 104); a.set_yticks([50, 60, 70, 80, 90, 100]); a.set_yticklabels([f"{v}%" for v in (50, 60, 70, 80, 90, 100)])
     a.set_title("Members that gave the right answer", loc="left", fontsize=9.5, color=INK)
     a.legend(loc="lower left", frameon=False, fontsize=8)
-    b.set_xscale("log", base=2); b.set_xticks([8, 16, 32, 64]); b.set_xticklabels(["8", "16", "32", "64"]); b.minorticks_off()
+    b.set_xscale("log", base=2); b.set_xticks(SEATS); b.set_xticklabels([str(n) for n in SEATS]); b.minorticks_off()
     b.set_ylim(90, 100.6); b.set_yticks([90, 92, 94, 96, 98, 100]); b.set_yticklabels([f"{v}%" for v in (90, 92, 94, 96, 98, 100)])
     b.set_xlabel("Seats on the board", color=MUTED)
     b.set_title("Boards that reach the right answer, event-count probe", loc="left", fontsize=9.5, color=INK)
-    b.annotate("all 22: 92.3% at 8 seats", (8, 92.3), xytext=(10, -2), textcoords="offset points", fontsize=8, color=MUTED, va="center")
+    low = float(next(r for r in rows if r["set"] == sets[0] and r["probe"] == "Cars at the junction")["boards_right_pct_8"])
+    b.annotate(f"all 22: {low}% at 8 seats", (8, low), xytext=(10, -2), textcoords="offset points", fontsize=8, color=MUTED, va="center")
     for ax in (a, b):
         ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True); ax.tick_params(length=0, colors=MUTED)
         for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
-    fig.suptitle("From members to the board: the majority is right even when many members are not", x=0.02, ha="left",
+    fig.suptitle("From members to the board: above 32 seats every board reaches the same answer", x=0.02, ha="left",
                  fontsize=11, fontweight="bold")
     fig.text(0.02, 0.01, "Left: share of all trials answered correctly (no answer counts as not right). Right: 5,000 random boards per size, seats drawn "
              "from the same trials, simple majority of valid votes.\nOn the other four probes every simulated board of every size was right. "

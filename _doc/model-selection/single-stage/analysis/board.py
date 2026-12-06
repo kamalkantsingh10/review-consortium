@@ -4,7 +4,7 @@
 
 Three cases: all 22; the accurate ones (at least 90% right answers); and the accurate ones with
 every model above 0.5 cents per trial removed. For each set and probe: the share of members that were right, and how often a random
-board of 8, 16, 32 or 64 seats (seats drawn from that set's trials, 5,000 boards per size) reaches
+board of 8 to 256 seats (seats drawn from that set's trials, 5,000 boards per size) reaches
 the right answer by simple majority of its valid votes. A tie or no valid vote counts as not right.
 """
 import collections
@@ -15,7 +15,7 @@ import sys
 from single_stage import DISCARDED, SCENE
 
 PASS = 90.0
-SIZES = (8, 16, 32, 64)
+SIZES = (8, 16, 32, 64, 128, 256)
 DRAWS = 5000
 
 
