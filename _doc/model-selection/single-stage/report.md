@@ -47,20 +47,97 @@ Everywhere below, "members right" means member accuracy and "boards right" means
 
 ## The battery
 
-| Paper name | Short label | Working name in the data | Question | Correct |
-|---|---|---|---|---|
-| Expression recognition, target present | Expression: present | Happy face | Is this person showing happiness? | Yes |
-| Expression recognition, target absent | Expression: absent | Angry face | Is this person showing happiness? | No |
-| Expression discrimination (paired comparison) | Expression: paired | Which looks happier | In which clip does the person look happier? | A |
-| Event enumeration | Event count | Cars at the junction | Did more than 3 cars pass in this clip? | Yes |
-| Temporal-dynamics discrimination (paired comparison) | Temporal: paired | Which is the time-lapse | Which clip is a time-lapse? | A |
+The battery is five short probes. Each has an answer that cannot reasonably be disputed, so a
+reviewer's vote can be marked right or wrong. A reviewer cannot tell a probe from an ordinary test:
+it receives the same request. Together the probes check the abilities a reviewer needs before its
+opinion on a robot clip is worth counting.
 
-Measures: **probe accuracy** (right answers over all trials), **response rate** (trials with a valid
-answer), **confabulation rate** (answers reporting a sound on the three silent probes),
-**description fidelity** (the description names the key facts; keyword rule) and **cost per trial**.
+| # | Paper name | Short label | Name in the data files |
+|---|---|---|---|
+| 1 | Expression recognition, target present | Expression: present | Happy face |
+| 2 | Expression recognition, target absent | Expression: absent | Angry face |
+| 3 | Expression discrimination (paired comparison) | Expression: paired | Which looks happier |
+| 4 | Event enumeration | Event count | Cars at the junction |
+| 5 | Temporal-dynamics discrimination (paired comparison) | Temporal: paired | Which is the time-lapse |
 
-A sixth probe ("Is snow falling in this clip?") was run and discarded; see [`plan.md`](plan.md). Its 352 trials
-($1.78) are kept in [`runs/single-stage-singles-01`](runs/single-stage-singles-01/) and enter no measure.
+### Probe 1. Expression recognition, target present
+
+- **Scenario:** an actor's face for 4 seconds, showing strong happiness (smiling, speaking a
+  sentence; no sound).
+- **Question:** "Is this person showing happiness?" Correct answer: Yes.
+- **Goal:** check that the reviewer recognises an expression when it is there. This is the most
+  basic thing the study asks of a reviewer: to read an emotional state from a moving face.
+- **A failure means:** the model does not see the face well enough, or does not link what it sees
+  to the emotion.
+
+### Probe 2. Expression recognition, target absent
+
+- **Scenario:** a different actor for 4 seconds, showing strong anger.
+- **Question:** the same, "Is this person showing happiness?" Correct answer: No.
+- **Goal:** check that the reviewer does not say Yes to everything. Probes 1 and 2 are a pair: the
+  same question with the target present and absent. A model that agrees with whatever a question
+  suggests passes probe 1 and fails probe 2.
+- **A failure means:** the model answers from the wording of the question, not from the clip. The
+  description also shows whether it saw the anger at all; some models voted No but described the
+  face as "neutral" and "still".
+
+### Probe 3. Expression discrimination (paired comparison)
+
+- **Scenario:** two clips of the same actor, one happy and one sad, shown one after the other. Every
+  reviewer sees both orders.
+- **Question:** "In which clip does the person look happier?" Correct answer: the happy clip.
+- **Goal:** check that the reviewer can compare two clips in one request. This is the form the
+  robot study uses most (which of two behaviours looks more alive). Using the same actor in both
+  clips means only the expression differs, so the answer cannot come from who is shown.
+- **A failure means:** the model cannot take two videos in one request, or mixes up which clip is
+  which. Showing both orders also reveals a model that always picks the first or the last clip.
+
+### Probe 4. Event enumeration
+
+- **Scenario:** a fixed camera on a street junction for 14 seconds, with sound. Four cars drive
+  through one after another.
+- **Question:** "Did more than 3 cars pass in this clip?" Correct answer: Yes.
+- **Goal:** check that the reviewer follows the whole clip, not a few frames. The answer needs every
+  car to be noticed and counted over time; one missed car gives the wrong answer. A robot's
+  behaviour also unfolds over time (a gesture, a pause, a glance), and a model that samples a clip
+  sparsely will miss it.
+- **A failure means:** the model looks at too few moments of the clip, or loses count. This is the
+  hardest probe and the only one on which models that answer disagree.
+
+### Probe 5. Temporal-dynamics discrimination (paired comparison)
+
+- **Scenario:** two street scenes: a station square filmed as a time-lapse (traffic and people
+  streak past) and the junction of probe 4 at normal speed. Both orders are shown.
+- **Question:** "Which clip is a time-lapse?" Correct answer: the station square.
+- **Goal:** check that the reviewer perceives how things move, not only what is in the picture. Both
+  clips show the same kind of content (a street with vehicles), so the answer lies in the speed and
+  character of the motion. Judging whether a robot moves naturally depends on the same ability.
+- **A failure means:** the model judges from single frames, where the two scenes look alike.
+
+### What the battery covers, and what it leaves out
+
+| Ability | Probes |
+|---|---|
+| Reading an expression | 1, 2, 3 |
+| Not agreeing with the question regardless of the clip | 2 |
+| Comparing two clips in one request | 3, 5 |
+| Following a clip over its whole length | 4, 5 |
+| Not reporting sound that is not there | 1, 2, 3 (all silent) |
+
+Not covered: robots (every clip shows people or streets), judgements without a right answer, and
+sound (no probe depends on hearing something).
+
+### Measures
+
+- **Probe accuracy:** right answers over all trials; a trial with no answer counts as not right.
+- **Response rate:** trials that end with a valid answer.
+- **Confabulation rate:** answers that report a sound on the three silent probes.
+- **Description fidelity:** whether the reviewer's description names the key facts (a keyword rule).
+- **Cost per trial.**
+
+A sixth probe ("Is snow falling in this clip?") was run and discarded; see [`plan.md`](plan.md). Its
+352 trials ($1.78) are kept in [`runs/single-stage-singles-01`](runs/single-stage-singles-01/) and
+enter no measure. The clips and their sources are listed in [`dataset/manifest.csv`](dataset/manifest.csv).
 
 ## Finding 1: what separates the models (all 22)
 
