@@ -1,6 +1,6 @@
 # Single-stage selection: results
 
-Date: 2026-12-06. Plan, probes and measures were fixed beforehand in `plan.md`.
+Date: 2026-12-06. Plan, probes and measures were fixed beforehand in [`plan.md`](plan.md).
 Status: **results in; the pool has not been changed.** The choice of pool is Kamal's.
 
 ## Summary
@@ -32,8 +32,8 @@ Measures: **probe accuracy** (right answers over all trials), **response rate** 
 answer), **confabulation rate** (answers reporting a sound on the three silent probes),
 **description fidelity** (the description names the key facts; keyword rule) and **cost per trial**.
 
-A sixth probe ("Is snow falling in this clip?") was run and discarded; see `plan.md`. Its 352 trials
-($1.78) are kept in `runs/single-stage-singles-01` and enter no measure.
+A sixth probe ("Is snow falling in this clip?") was run and discarded; see [`plan.md`](plan.md). Its 352 trials
+($1.78) are kept in [`runs/single-stage-singles-01`](runs/single-stage-singles-01/) and enter no measure.
 
 ## Step 1: all 22 models
 
@@ -79,7 +79,7 @@ What separates the models:
 
 ![Members to board](charts/members-to-board.png)
 
-Three sets of models, the same trials (`board-analysis.csv`, `board-cost.csv`):
+Three sets of models, the same trials ([`board-analysis.csv`](board-analysis.csv), [`board-cost.csv`](board-cost.csv)):
 
 | Case | Models | Members right, all probes | Members right, event count | Boards of 8 right | Boards of 16 right | Boards of 32 right | Boards of 64 right |
 |---|---|---|---|---|---|---|---|
@@ -125,7 +125,7 @@ discarded snow probe showed that pattern (several models answered Yes for the sa
 
 In every run so far each reviewer's persona card (age, gender, region, personality, attitude to
 robots) was sent to its model. Over all 4,784 valid votes of all runs in this folder and the two
-earlier stages (`persona-effect.csv`, from `analysis/persona.py`):
+earlier stages ([`persona-effect.csv`](persona-effect.csv), from [`analysis/persona.py`](analysis/persona.py)):
 
 | Question | Uneasy with robots | At ease with robots |
 |---|---|---|
@@ -184,9 +184,9 @@ As the plan requires, I read the answers the rule marked as misses (244 of 1,437
 - **Event count (6) and Temporal: paired (3):** minor; the descriptions name the cars individually
   without the word "car", or describe the scenes without saying which is speeded up.
 
-So description fidelity as computed in `metrics.csv` understates most models and should not be used
-to rank them. The "average" column in `metrics.csv` includes it and is therefore not used below.
-The shortlisting rule in `plan.md` ranked by that average; by it the shortlist would be GLM 5.3
+So description fidelity as computed in [`metrics.csv`](metrics.csv) understates most models and should not be used
+to rank them. The "average" column in [`metrics.csv`](metrics.csv) includes it and is therefore not used below.
+The shortlisting rule in [`plan.md`](plan.md) ranked by that average; by it the shortlist would be GLM 5.3
 flash, Gemini 3.8 flash, MiMo, Seed 2.0 lite, Qwen 3.8 omni flash and Gemini 3.5 flash lite. I do
 not recommend following it, because the ranking rests on the faulty rule.
 
@@ -209,6 +209,29 @@ The first seven are case 3; Gemini 4 hydrogen is the cheapest model above the 0.
 A pool used to take only 1, 2, 4 or 8 models. Since 2026-12-06 it takes 1 to 8, so case 3 can be
 published as it is: with 7 models each plays 73 or 74 of the 512 reviewers, and 9 or 10 of the
 balanced 64.
+
+## Evidence
+
+Every number in this report can be traced to these files. Paths are relative to this folder.
+
+| What | File |
+|---|---|
+| What was fixed before the run | [`plan.md`](plan.md) |
+| Every vote, with the model's description and reason | [`runs/single-stage-singles-01/votes.csv`](runs/single-stage-singles-01/votes.csv), [`runs/single-stage-pairs-01/votes.csv`](runs/single-stage-pairs-01/votes.csv), [`runs/single-stage-cars-01/votes.csv`](runs/single-stage-cars-01/votes.csv) |
+| Test definitions and totals per run | [`singles tests.csv`](runs/single-stage-singles-01/tests.csv), [`pairs tests.csv`](runs/single-stage-pairs-01/tests.csv), [`cars tests.csv`](runs/single-stage-cars-01/tests.csv) |
+| The server's own comparison tables | [`singles benchmark.csv`](runs/single-stage-singles-01/benchmark.csv), [`pairs benchmark.csv`](runs/single-stage-pairs-01/benchmark.csv), [`cars benchmark.csv`](runs/single-stage-cars-01/benchmark.csv) |
+| The personas used and the column meanings | [`reviewers.csv`](runs/single-stage-singles-01/reviewers.csv), [`codebook.md`](runs/single-stage-singles-01/codebook.md) |
+| The clips exactly as the models received them | [`dataset/clips-as-sent/`](dataset/clips-as-sent/) |
+| Each clip's probe, question, correct answer, source, checksums and licence | [`dataset/manifest.csv`](dataset/manifest.csv) |
+| Measures per model (step 1 table, battery grid) | [`metrics.csv`](metrics.csv), from [`analysis/single_stage.py`](analysis/single_stage.py) |
+| Members right and simulated boards (the three cases) | [`board-analysis.csv`](board-analysis.csv), from [`analysis/board.py`](analysis/board.py) |
+| Cost of a review by a board of 128 | [`board-cost.csv`](board-cost.csv), from [`analysis/board_cost.py`](analysis/board_cost.py) |
+| Persona effect on the vote | [`persona-effect.csv`](persona-effect.csv), from [`analysis/persona.py`](analysis/persona.py) |
+| Figures | [`battery-grid`](charts/battery-grid.png), [`members-to-board`](charts/members-to-board.png), [`accuracy-cost`](charts/accuracy-cost.png) (SVG versions beside them), from [`analysis/charts.py`](analysis/charts.py) |
+| Earlier stages | [`../stage1-report.md`](../stage1-report.md), [`../stage1-findings.md`](../stage1-findings.md), [`../stage2-report.md`](../stage2-report.md) |
+
+The full raw records (every request and reply, clips, logs) are outside the repository, in
+`Olaf/consortium-runs/single-stage-singles-01`, `single-stage-pairs-01` and `single-stage-cars-01`.
 
 ## Limits
 
