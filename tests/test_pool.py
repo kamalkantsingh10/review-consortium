@@ -67,6 +67,24 @@ def test_balanced_set_is_64_two_per_profile_16_per_model():
     assert len({r.profile for r in b}) == 32
 
 
+def test_seven_models_share_the_pool_to_within_one_seat():
+    models = [ModelDef(id=f"m{i}", family=f"f{i}", provider="fake", model=f"fake/{i}") for i in range(1, 8)]
+    p = pool.build(models=models)
+    assert p.version == pool.build(models=models).version
+    per = Counter(r.model_id for r in p.reviewers)
+    assert len(per) == 7 and sum(per.values()) == 512 and set(per.values()) == {73, 74}
+    for nars in ("low", "high"):
+        halves = Counter(r.model_id for r in p.reviewers if r.nars == nars)
+        assert max(halves.values()) - min(halves.values()) <= 1
+    groups = Counter((r.profile, r.nars, r.model_id) for r in p.reviewers)
+    assert len(groups) == 32 * 2 * 7 and set(groups.values()) == {1, 2}  # every group of 8 holds every Model
+    b = [r for r in p.reviewers if r.balanced_set]
+    assert len(b) == 64 and set(Counter(r.profile for r in b).values()) == {2}
+    assert set(Counter(r.model_id for r in b).values()) == {9, 10}
+    assert set(Counter((r.model_id, r.nars) for r in b).values()) <= {4, 5}
+    assert set(Counter(r.nars for r in b).values()) == {32}
+
+
 def test_version_changes_with_models_and_aliases_are_refused():
     base = pool.build()
     other = pool.build(models=[ModelDef(id="m1", family="f", provider="fake", model="fake/one")])
@@ -76,8 +94,8 @@ def test_version_changes_with_models_and_aliases_are_refused():
             pool.build(models=[ModelDef(id="m1", family="f", provider="openrouter", model=bad)])
         assert e.value.code == "model_alias"
     with pytest.raises(ConsortiumError) as e:
-        pool.build(models=[ModelDef(id=f"m{i}", family="f", provider="fake", model=f"fake/{i}") for i in range(3)])
-    assert e.value.code == "models_unbalanced"
+        pool.build(models=[ModelDef(id=f"m{i}", family="f", provider="fake", model=f"fake/{i}") for i in range(9)])
+    assert e.value.code == "models_too_many"
     with pytest.raises(ConsortiumError) as e:
         pool.build(models=[ModelDef(id="m1", family="f", provider="fake", model="a/b")] * 2)
     assert e.value.code == "model_id_duplicate"

@@ -83,10 +83,10 @@ DEFAULT_MODELS = [
 
 def check_models(models: list[ModelDef]) -> None:
     if not models:
-        raise ConsortiumError("models_missing", "a Pool needs at least one Model", "give 1, 2, 4 or 8 Models")
-    if (P.PER_PROFILE // 2) % len(models):
-        raise ConsortiumError("models_unbalanced", f"{len(models)} Models cannot share the Pool evenly",
-                              "give 1, 2, 4 or 8 Models")
+        raise ConsortiumError("models_missing", "a Pool needs at least one Model", "give 1 to 8 Models")
+    if len(models) > P.PER_PROFILE // 2:
+        raise ConsortiumError("models_too_many", f"{len(models)} Models are more than a Pool can seat in every Persona group",
+                              "give 1 to 8 Models")
     if len({m.id for m in models}) != len(models):
         raise ConsortiumError("model_id_duplicate", "two Models share an id", "give each Model its own id")
     for m in models:
@@ -101,8 +101,9 @@ def build(seed: int = P.DEFAULT_SEED, models: list[ModelDef] | None = None) -> P
     check_models(models)
     people = P.generate(seed)
     half = P.PER_PROFILE // 2
-    per = half // len(models)
     n = len(models)
+    even = half % n == 0  # 1, 2, 4 or 8 Models share every group exactly; other counts differ by one seat at most
+    seats: dict[tuple[str, str], int] = {}
     reviewers: list[Reviewer] = []
     used: dict[str, int] = dict.fromkeys((*wording.AGE_BANDS, *wording.GENDERS, *wording.REGIONS), 0)
     for pi, profile in enumerate(P.PROFILES):
@@ -110,14 +111,23 @@ def build(seed: int = P.DEFAULT_SEED, models: list[ModelDef] | None = None) -> P
         model_of: dict[int, str] = {}
         balanced: set[int] = set()
         for ni, nars in enumerate(P.NARS):
-            group = [p for p in mine if p.nars == nars]  # 8 people: each Model plays `per` of them
-            slots = [m.id for m in models for _ in range(per)]
+            group = [p for p in mine if p.nars == nars]  # 8 people
+            g = pi * len(P.NARS) + ni
+            # Even: each Model plays the same number of the 8. Uneven: deal the Models round and round across
+            # the groups, so every group holds every Model and the Pool totals differ by one at most.
+            slots = ([m.id for m in models for _ in range(half // n)] if even
+                     else [models[(g * half + j) % n].id for j in range(half)])
             rng(seed, "assignment", f"{profile}:{nars}").shuffle(slots)
             for p, mid in zip(group, slots, strict=True):
                 model_of[p.index] = mid
             # Balanced 64: per profile one person at ease and one uneasy; Models rotate so each plays
-            # 8 of each. Greedy: take the candidate whose age band, gender and region are least used.
-            want = models[(pi + ni * (n // 2)) % n].id
+            # an equal share of each (8 of each with four Models). Greedy: take the candidate whose age band, gender and region are least used.
+            if even:
+                want = models[(pi + ni * (n // 2)) % n].id
+            else:  # the Model with the fewest balanced seats so far, for this attitude and then overall
+                want = min(models, key=lambda m: (seats.get((m.id, nars), 0), sum(v for k, v in seats.items() if k[0] == m.id),
+                                                  (models.index(m) - g) % n)).id
+                seats[(want, nars)] = seats.get((want, nars), 0) + 1
             cands = [p for p in group if model_of[p.index] == want]
             rng(seed, "balanced", f"{profile}:{nars}").shuffle(cands)
             best = min(cands, key=lambda p: (used[p.age_band], used[p.gender], used[p.cultural_region]))

@@ -79,7 +79,8 @@ def build(app: App) -> MCPServer:
     @_safe
     def build_pool(seed: int | None = None, models: list[dict] | None = None) -> dict:
         """Build and publish a pool version, and make it current. With the same inputs as an existing version
-        nothing changes. `models` replaces the model list: 1, 2, 4 or 8 objects with id, family, provider
+        nothing changes. `models` replaces the model list: 1 to 8 objects (1, 2, 4 or 8 share the pool exactly;
+        other counts differ by one reviewer at most) with id, family, provider
         ('openrouter' or 'fake'), model (exact ID, not an alias) and optionally upstream, temperature,
         max_output_tokens, reasoning_effort, usd_per_mtok_in, usd_per_mtok_out. Open sessions keep the version they started on."""
         return app.build_pool(seed, models)
