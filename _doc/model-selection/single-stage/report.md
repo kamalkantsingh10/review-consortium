@@ -23,6 +23,28 @@ about 32 seats to be right in every simulated board. With only accurate models, 
 enough (finding 3). So at 32 seats and above the three cases give the same board accuracy; below
 that they differ. Sizes up to 256 were simulated; nothing changes above 32 (finding 6).
 
+## Two measures that must not be confused
+
+| Measure | What it counts | Case 1: all 22 | Case 2: 12 accurate | Case 3: 7 cheap accurate |
+|---|---|---|---|---|
+| **Member accuracy**, all five probes | Individual votes that were correct | 77.2% | 99.1% | 98.4% |
+| **Member accuracy**, hardest probe (event count) | Individual votes that were correct | 70.2% | 95.3% | 92.0% |
+| **Board accuracy**, 32 seats or more | Boards whose majority vote was correct | 100% | 100% | 100% |
+
+- **Member accuracy** is how often a single reviewer votes correctly. It is measured directly from
+  the trials.
+- **Board accuracy** is how often the board as a whole reaches the right answer by majority. It is
+  simulated: boards are drawn 5,000 times from the same trials.
+
+A board needs most of its members to be right, not all of them. In case 3, 92% of members answer
+the event-count probe correctly; on a board of 64 that is about 59 votes against 5, so the board is
+right although 5 members were wrong. In case 1 only 70% of members are right, about 45 votes
+against 19, and the board is still right. That gap is the point of findings 2 and 6: member
+accuracy runs from 77% to 99% across the cases, while board accuracy from 32 seats up is 100% in
+all three.
+
+Everywhere below, "members right" means member accuracy and "boards right" means board accuracy.
+
 ## The battery
 
 | Paper name | Short label | Working name in the data | Question | Correct |
@@ -86,14 +108,24 @@ What separates the models:
 
 Three sets of models, the same trials ([`board-analysis.csv`](board-analysis.csv), [`board-cost.csv`](board-cost.csv)):
 
-| Case | Models | Members right, all probes | Members right, event count | Boards of 8 | 16 | 32 | 64 | 128 | 256 |
-|---|---|---|---|---|---|---|---|---|---|
-| 1: all | 22 | 77.2% | 70.2% | 92.4% | 98.7% | 100% | 100% | 100% | 100% |
-| 2: the accurate ones (90% or above) | 12 | 99.1% | 95.3% | 99.9% | 100% | 100% | 100% | 100% | 100% |
-| 3: accurate, every model above 0.5 cents removed | 7 | 98.4% | 92.0% | 99.7% | 100% | 100% | 100% | 100% | 100% |
+**Member accuracy** (individual votes that were correct, measured):
 
-The last six columns are the share of boards of that size that reach the right answer. They come
-from random draws, so a figure can move by about 0.3 points between runs of the script; 100% means
+| Case | Models | All five probes | Event count (hardest) |
+|---|---|---|---|
+| 1: all | 22 | 77.2% | 70.2% |
+| 2: the accurate ones (90% or above) | 12 | 99.1% | 95.3% |
+| 3: accurate, every model above 0.5 cents removed | 7 | 98.4% | 92.0% |
+
+**Board accuracy** (boards whose majority vote was correct, simulated, event-count probe), by
+number of seats:
+
+| Case | 8 | 16 | 32 | 64 | 128 | 256 |
+|---|---|---|---|---|---|---|
+| 1: all 22 | 92.4% | 98.7% | 100% | 100% | 100% | 100% |
+| 2: the 12 accurate | 99.9% | 100% | 100% | 100% | 100% | 100% |
+| 3: the 7 at or below 0.5 cents | 99.7% | 100% | 100% | 100% | 100% | 100% |
+
+Board accuracy comes from random draws, so a figure can move by about 0.3 points between runs of the script; 100% means
 at least 99.95% of 5,000 boards.
 
 "Boards right" is the share of 5,000 random boards, seats drawn from that case's trials, whose
