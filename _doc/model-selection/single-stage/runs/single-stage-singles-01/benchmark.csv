@@ -1,0 +1,45 @@
+candidate,model,upstream,cue,right_with_cue,of_with_cue,right_without_cue,of_without_cue,passes,consistency,failed_tries_share,cost_per_trial_usd,seconds_per_trial,trials,cost_usd
+c1,amazon/nova-2-lite-v1,,falling snow,0,0,0,0,incomplete,,1.0,0.006483,54.92,48,0.311171
+c1,amazon/nova-2-lite-v1,,happiness,0,0,0,0,incomplete,,1.0,0.006483,54.92,48,0.311171
+c2,bytedance-seed/seed-2.0-lite,,falling snow,0,0,13,16,incomplete,,0.0,0.001782,32.9,48,0.085553
+c2,bytedance-seed/seed-2.0-lite,,happiness,16,16,16,16,pass,,0.0,0.001782,32.9,48,0.085553
+c3,elorian/glimpse,,falling snow,0,0,8,16,fail,,0.0,0.004513,31.18,48,0.216614
+c3,elorian/glimpse,,happiness,16,16,16,16,pass,,0.0,0.004513,31.18,48,0.216614
+c4,google/gemini-3.5-flash-lite,,falling snow,0,0,10,16,fail,,0.0,0.000765,17.93,48,0.036700
+c4,google/gemini-3.5-flash-lite,,happiness,16,16,16,16,pass,,0.0,0.000765,17.93,48,0.036700
+c5,google/gemini-3.8-flash,,falling snow,0,0,0,16,fail,,0.0,0.001680,19.06,48,0.080626
+c5,google/gemini-3.8-flash,,happiness,16,16,16,16,pass,,0.0,0.001680,19.06,48,0.080626
+c6,google/gemini-4-hydrogen,,falling snow,0,0,15,16,incomplete,,0.0,0.005247,18.52,48,0.251864
+c6,google/gemini-4-hydrogen,,happiness,16,16,16,16,pass,,0.0,0.005247,18.52,48,0.251864
+c7,inclusionai/ling-3.0-flash-vl,,falling snow,0,0,2,16,fail,,0.04,0.000367,38.37,48,0.017622
+c7,inclusionai/ling-3.0-flash-vl,,happiness,16,16,13,16,pass,,0.04,0.000367,38.37,48,0.017622
+c8,meta/muse-ember,,falling snow,0,0,16,16,incomplete,,0.0,0.000430,17.94,48,0.020629
+c8,meta/muse-ember,,happiness,16,16,16,16,pass,,0.0,0.000430,17.94,48,0.020629
+c9,meta/muse-spark-1.3,,falling snow,0,0,16,16,incomplete,,0.0,0.006861,18.97,48,0.329325
+c9,meta/muse-spark-1.3,,happiness,16,16,16,16,pass,,0.0,0.006861,18.97,48,0.329325
+c10,meta/muse-wonder,,falling snow,0,0,16,16,incomplete,,0.0,0.017553,21.91,48,0.842554
+c10,meta/muse-wonder,,happiness,16,16,16,16,pass,,0.0,0.017553,21.91,48,0.842554
+c11,minimax/minimax-m3,,falling snow,0,0,8,16,fail,,0.02,0.002727,31.25,48,0.130892
+c11,minimax/minimax-m3,,happiness,16,16,16,16,pass,,0.02,0.002727,31.25,48,0.130892
+c12,moonshotai/kimi-k3.1-pro,,falling snow,0,0,14,16,incomplete,,0.0,0.010124,29.81,48,0.485958
+c12,moonshotai/kimi-k3.1-pro,,happiness,16,16,16,16,pass,,0.0,0.010124,29.81,48,0.485958
+c13,nvidia/nemotron-3.5-super-vl,,falling snow,0,0,7,16,fail,,0.02,0.000947,18.67,48,0.045472
+c13,nvidia/nemotron-3.5-super-vl,,happiness,16,16,14,16,pass,,0.02,0.000947,18.67,48,0.045472
+c14,nvidia/nemotron-3.5-super-vl:free,,falling snow,0,0,0,16,fail,,0.02,0.000000,21.84,48,0.000000
+c14,nvidia/nemotron-3.5-super-vl:free,,happiness,16,16,14,16,pass,,0.02,0.000000,21.84,48,0.000000
+c15,nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free,,falling snow,0,0,13,16,incomplete,,0.02,0.000000,25.22,48,0.000000
+c15,nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free,,happiness,16,16,16,16,pass,,0.02,0.000000,25.22,48,0.000000
+c16,perceptron/perceptron-mk1.5,,falling snow,0,0,11,16,fail,,0.0,0.001180,33.82,48,0.056648
+c16,perceptron/perceptron-mk1.5,,happiness,16,16,14,16,pass,,0.0,0.001180,33.82,48,0.056648
+c17,qwen/qwen3.8-omni-flash,,falling snow,0,0,0,16,fail,,0.0,0.000976,26.53,48,0.046829
+c17,qwen/qwen3.8-omni-flash,,happiness,16,16,16,16,pass,,0.0,0.000976,26.53,48,0.046829
+c18,qwen/qwen4-35b-a3b,,falling snow,0,0,15,16,incomplete,,0.0,0.000477,24.69,48,0.022916
+c18,qwen/qwen4-35b-a3b,,happiness,16,16,16,16,pass,,0.0,0.000477,24.69,48,0.022916
+c19,rekaai/reka-edge,,falling snow,0,0,0,0,incomplete,,1.0,0.000000,52.23,48,0.000000
+c19,rekaai/reka-edge,,happiness,0,0,0,0,incomplete,,1.0,0.000000,52.23,48,0.000000
+c20,stepfun/step-3.7-flash,,falling snow,0,0,11,14,fail,,0.207,0.001720,67.08,48,0.082560
+c20,stepfun/step-3.7-flash,,happiness,16,16,16,16,pass,,0.207,0.001720,67.08,48,0.082560
+c21,xiaomi/mimo-v2.6-pro,,falling snow,0,0,16,16,incomplete,,0.02,0.010764,37.24,48,0.516688
+c21,xiaomi/mimo-v2.6-pro,,happiness,16,16,16,16,pass,,0.02,0.010764,37.24,48,0.516688
+c22,z-ai/glm-5.3-flash,,falling snow,0,0,2,16,fail,,0.0,0.000734,29.19,48,0.035212
+c22,z-ai/glm-5.3-flash,,happiness,16,16,16,16,pass,,0.0,0.000734,29.19,48,0.035212

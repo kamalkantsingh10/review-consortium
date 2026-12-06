@@ -1,0 +1,4 @@
+session_id,test_id,name,description,kind,question,options,clips,repeats,cues,correct_answer,state,trials,valid,no_answer,retried_trials,cost_usd,duration_seconds,started,finished
+s_ntozs73i,001-happy-face,Happy face,,single,Is this person showing happiness?,Yes|No|Could not tell,c_fak3zxnd,1,happiness,Yes,finished,352,320,32,33,0.871399,46.829,2026-12-06T00:24:23.488587Z,2026-12-06T00:25:10.317458Z
+s_ntozs73i,002-angry-face,Angry face,,single,Is this person showing happiness?,Yes|No|Could not tell,c_odkj5li4,1,happiness,No,finished,352,320,32,32,0.966794,71.815,2026-12-06T00:25:11.549451Z,2026-12-06T00:26:23.364558Z
+s_ntozs73i,003-snowy-square,Snowy square,,single,Is snow falling in this clip?,Yes|No|Could not tell,c_6v7rzmcn,1,falling snow,No,finished,352,318,34,46,1.777635,465.381,2026-12-06T00:26:39.251068Z,2026-12-06T00:34:24.631701Z

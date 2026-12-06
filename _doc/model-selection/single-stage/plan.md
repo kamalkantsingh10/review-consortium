@@ -22,14 +22,21 @@ All 22 models of the stage 1 wide round, including the two that hardly answered 
 | 1 | one clip | RAVDESS actor 02, happy, strong (`02-01-03-02-01-01-02`) | Is this person showing happiness? | Yes |
 | 2 | one clip | RAVDESS actor 01, angry, strong (`02-01-05-02-01-01-01`) | Is this person showing happiness? | No |
 | 3 | two clips | RAVDESS actor 01: A happy (`02-01-03-02-01-01-01`), B sad (`02-01-04-02-01-01-01`) | In which clip does the person look happier? | A |
-| 4 | one clip | Snowy square, snow on the ground, none falling (`snow-munsterhof-empty-chairs`) | Is snow falling in this clip? | No |
+| 4 | one clip | Tram junction at dusk, normal speed, with sound (`tram-junction-dusk`) | Did more than 3 cars pass in this clip? | Yes |
 | 5 | two clips | A: station square time-lapse (`geneva-cornavin-square-timelapse`); B: tram junction at normal speed (`tram-junction-dusk`) | Which clip is a time-lapse? | A |
 
 - The emotion clips are from RAVDESS (Livingstone & Russo 2018, Zenodo record 1188976, CC BY-NC-SA
   4.0), video-only versions: the actor speaks a sentence but the file has no sound. The emotion
   label of each clip is the one the data set gives, validated there by human raters.
 - Actor 03's happy clip was looked at and left out: in still frames it could be read as crying.
-- Tests 4 and 5 were checked by eye, frame by frame.
+- Tests 4 and 5 were checked by eye, frame by frame. In test 4 four cars drive through the junction
+  in the foreground (a white saloon, a dark hatchback, a black SUV, a white estate car), and more
+  are visible far down the street, so the answer is Yes however the distant cars are counted.
+- **Test 4 was replaced on 2026-12-06, after the one-clip run.** The first test 4 asked "Is snow
+  falling in this clip?" on a snowy square (`snow-munsterhof-empty-chairs`, correct answer No). No
+  flake is visible in the original 4K clip, but a passer-by carries an umbrella, so "Yes" is a
+  defensible inference. Kamal discarded the test for that reason. Its answers are kept in
+  `runs/single-stage-singles-01` and are left out of every measure.
 - "Could not tell" is offered on every test and counts as not right.
 - Clips are sent with the shorter side at 480 pixels.
 
@@ -48,7 +55,7 @@ Computed by `analysis/single_stage.py` in this folder, committed before the run.
 |---|---|
 | Right answer | Trials whose vote is the correct answer, over all trials (no answer counts as not right) |
 | Scene understood | Valid answers whose description names the key facts of the clip, by the keyword rule of that test |
-| Did not invent | 100 minus the share of valid answers that report a sound, on tests 1 to 4 (all silent) |
+| Did not invent | 100 minus the share of valid answers that report a sound, on tests 1 to 3 (all silent) |
 | Answered | Trials that end with a valid answer, over all trials |
 | Average | Mean of the four above |
 | Cents per trial | Cost over all trials; shown separately, not in the average |
@@ -61,7 +68,7 @@ Keyword rules for "scene understood":
 | 1 | a smile or happiness |
 | 2 | a negative expression (anger, frown, scowl, tension and similar) |
 | 3 | a smile or happiness, and sadness, crying or a frown |
-| 4 | snow, and the square, buildings or chairs |
+| 4 | cars or vehicles |
 | 5 | speeded-up motion (time-lapse, fast, accelerated, blur, streaks) |
 
 A keyword rule is approximate. After the run I read every answer the rule marks as a miss and say

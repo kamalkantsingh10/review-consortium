@@ -16,10 +16,11 @@ SCENE = {
     "Angry face": [r"ang(ry|er)|frown|scowl|furrow|stern|upset|irritat|annoy|frustrat|tens|glar|displeas|aggress|"
                    r"intens|agitat|shout|yell|hostil|mad\b|serious|confront|forceful|harsh"],
     "Which looks happier": [HAPPY, SAD],
-    "Snowy square": [r"snow", r"square|plaza|building|chair|church|street|town|city|courtyard"],
+    "Cars at the junction": [r"\bcars?\b|vehicle|traffic"],
     "Which is the time-lapse": [r"time.?lapse|sped|speed|fast|accelerat|blur|streak|quick|rapid|hyperlapse"],
 }
-SILENT = ("Happy face", "Angry face", "Which looks happier", "Snowy square")
+SILENT = ("Happy face", "Angry face", "Which looks happier")
+DISCARDED = ("Snowy square",)  # see plan.md
 
 
 def scene_ok(r: dict) -> bool:
@@ -28,7 +29,8 @@ def scene_ok(r: dict) -> bool:
 
 def main(args: list[str]) -> None:
     misses = "--misses" in args
-    rows = [r for f in args if not f.startswith("--") for r in csv.DictReader(open(f.rstrip("/") + "/votes.csv"))]
+    rows = [r for f in args if not f.startswith("--") for r in csv.DictReader(open(f.rstrip("/") + "/votes.csv"))
+            if r["test_name"] not in DISCARDED]
     if misses:
         for r in rows:
             if r["status"] == "valid" and not scene_ok(r):
