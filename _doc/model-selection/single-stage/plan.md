@@ -42,7 +42,7 @@ All 22 models of the stage 1 wide round, including the two that hardly answered 
 
 ## Measures
 
-Computed by `analysis/single_stage.py`, which was committed with this file.
+Computed by `analysis/single_stage.py` in this folder, committed before the run.
 
 | Measure | Definition |
 |---|---|
