@@ -162,8 +162,9 @@ The first seven are case 3; Gemini 4 hydrogen is the cheapest model above the 0.
 | bytedance-seed/seed-2.0-lite | ByteDance | 100% | 0% | 0.19 |
 | google/gemini-4-hydrogen | Google | 100% | 2% | 0.53 |
 
-A pool takes 1, 2, 4 or 8 models, so case 3 (7 models) cannot be published as a pool as it is: it needs
-one model added or a cut to four.
+A pool used to take only 1, 2, 4 or 8 models. Since 2026-12-06 it takes 1 to 8, so case 3 can be
+published as it is: with 7 models each plays 73 or 74 of the 512 reviewers, and 9 or 10 of the
+balanced 64.
 
 ## Limits
 
