@@ -1,0 +1,7 @@
+set,models,usd_one_clip_test,usd_two_clip_test,usd_battery_of_five,dearest_model,dearest_share_pct
+All 22,22,0.41,1.01,3.24,meta/muse-wonder,21
+12 at 90% or above,12,0.57,1.67,5.06,meta/muse-wonder,26
+10: Muse wonder and Gemini 4 hydrogen removed,10,0.45,1.33,4.01,xiaomi/mimo-v2.6-pro,36
+8 cheapest passing,8,0.16,0.48,1.45,google/gemini-4-hydrogen,44
+7: every model above 0.5 cents removed,7,0.10,0.31,0.94,bytedance-seed/seed-2.0-lite,28
+"4 cheapest, one per family",4,0.06,0.17,0.53,google/gemini-3.5-flash-lite,32

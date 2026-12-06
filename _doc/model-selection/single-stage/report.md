@@ -116,6 +116,26 @@ Among the 12 passing models the price runs from 0.04 to 1.63 cents per trial, a 
 no gain in accuracy. The four dearest passing models (Muse spark, Kimi, MiMo, Muse wonder) cost
 0.65 to 1.63 cents; the other eight cost 0.04 to 0.53.
 
+## Cost of a review by a board of 128
+
+A mean cost per trial hides what a review costs. `board-cost.csv` gives the cost of one test put to
+a board of 128 members, seats shared equally between the models of the set, at the prices measured
+in this run (failed tries included). A one-clip test is 128 trials; a two-clip test is 256, because
+each member sees both clip orders.
+
+| Set of models | One-clip test | Two-clip test | Whole battery of five |
+|---|---|---|---|
+| All 22 | $0.41 | $1.01 | $3.24 |
+| 12 at 90% or above | $0.57 | $1.67 | $5.06 |
+| 10: Muse wonder and Gemini 4 hydrogen removed | $0.45 | $1.33 | $4.01 |
+| 8 cheapest passing | $0.16 | $0.48 | $1.45 |
+| 7: every model above 0.5 cents removed | $0.10 | $0.31 | $0.94 |
+| 4 cheapest, one per family | $0.06 | $0.17 | $0.53 |
+
+The seven are Muse ember, Qwen 4 35b, GLM 5.3 flash, Gemini 3.5 flash lite, Qwen 3.8 omni flash,
+Gemini 3.8 flash and Seed 2.0 lite. In the set of 10, MiMo alone is 36% of the cost. The clips here
+are short (4 to 16 seconds); longer clips cost more in proportion.
+
 ## Description fidelity: the keyword rule was partly wrong
 
 As the plan requires, I read the answers the rule marked as misses (244 of 1,437).

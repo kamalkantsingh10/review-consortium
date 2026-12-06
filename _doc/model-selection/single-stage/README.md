@@ -9,12 +9,13 @@ board-level reading of the result. Read `report.md`; `plan.md` is what was fixed
 | `report.md` | Results, board analysis, limits |
 | `metrics.csv` | One row per model: every measure |
 | `board-analysis.csv` | Members right and simulated board decisions for three sets of models |
+| `board-cost.csv` | Cost of one test for a board of 128, per set of models |
 | `charts/` | `battery-grid`, `members-to-board`, `accuracy-cost` (PNG and SVG) |
 | `dataset/manifest.csv` | Every clip: probe, question, correct answer, source file, checksums, licence |
 | `dataset/clips-as-sent/` | The 8 clips exactly as the models received them (854×480) |
 | `runs/*/votes.csv` | Every trial: model, persona, vote, description, reason, cost |
 | `runs/*/tests.csv`, `benchmark.csv`, `reviewers.csv`, `codebook.md` | Test definitions, the server's own table, the personas, column meanings |
-| `analysis/` | `single_stage.py` (measures), `board.py` (board analysis), `charts.py` (figures) |
+| `analysis/` | `single_stage.py` (measures), `board.py` (board analysis), `board_cost.py` (cost of a review), `charts.py` (figures) |
 
 Runs (full records, with every request and reply, are in `Olaf/consortium-runs/<name>`):
 
