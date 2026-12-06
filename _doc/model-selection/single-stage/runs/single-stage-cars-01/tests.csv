@@ -1,0 +1,2 @@
+session_id,test_id,name,description,kind,question,options,clips,repeats,cues,correct_answer,state,trials,valid,no_answer,retried_trials,cost_usd,duration_seconds,started,finished
+s_2zoq3lsf,001-cars-at-the-junction,Cars at the junction,,single,Did more than 3 cars pass in this clip?,Yes|No|Could not tell,c_f3hosdoc,1,more than 3 cars,Yes,finished,352,317,35,48,1.536175,233.783,2026-12-06T00:47:20.676819Z,2026-12-06T00:51:14.460292Z

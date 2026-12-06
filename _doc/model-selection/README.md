@@ -49,3 +49,9 @@ outside this repository, under `Olaf/consortium-runs/<run name>/`. The vote tabl
 
 Stage 2 did not produce a pool that satisfies the pre-set rule; see `stage2-report.md` for the options.
 The pool currently published on the server (version `6bdd48c21b23`) is the stage 1 selection.
+
+## Single-stage selection (2026-12-06)
+
+A later, self-contained test that replaces the two-stage reading as the basis for choosing the pool:
+22 models, five probes with an undisputed answer, and a board-level analysis. Everything is in
+[`single-stage/`](single-stage/README.md).
