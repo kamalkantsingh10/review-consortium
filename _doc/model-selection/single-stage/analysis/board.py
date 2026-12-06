@@ -2,8 +2,8 @@
 
     python3 analysis/board.py runs/* > board-analysis.csv
 
-Three sets of models: all 22; those with at least 90% right answers; those without Muse wonder and
-Gemini 4 hydrogen (Kamal's choice of what to remove on cost, made after the results). For each set and probe: the share of members that were right, and how often a random
+Four cases: all 22; the accurate ones (at least 90% right answers); the cheapest 8 of those; and the
+accurate ones with every model above 0.5 cents per trial removed. For each set and probe: the share of members that were right, and how often a random
 board of 8, 16, 32 or 64 seats (seats drawn from that set's trials, 5,000 boards per size) reaches
 the right answer by simple majority of its valid votes. A tie or no valid vote counts as not right.
 """
@@ -29,9 +29,10 @@ def main(folders: list[str]) -> None:
     acc = {m: 100 * sum(map(right, v)) / len(v) for m, v in by_model.items()}
     cost = {m: 100 * sum(float(r["cost_usd"] or 0) for r in v) / len(v) for m, v in by_model.items()}
     good = [m for m in acc if acc[m] >= PASS]
-    removed = ("meta/muse-wonder", "google/gemini-4-hydrogen")
-    sets = {"all 22": list(acc), f"right >= {PASS:.0f}% ({len(good)})": good,
-            f"without Muse wonder and Gemini 4 hydrogen ({len(good) - 2})": [m for m in good if m not in removed]}
+    good.sort(key=cost.get)
+    sets = {"Case 1: all 22": list(acc), f"Case 2: accurate, right >= {PASS:.0f}% ({len(good)})": good,
+            "Case 3: cheapest 8 of the accurate": good[:8],
+            "Case 3a: accurate, every model above 0.5 cents removed (7)": [m for m in good if cost[m] <= 0.5]}
     w = csv.writer(sys.stdout)
     w.writerow(["set", "models", "probe", "members_right_pct", "valid_right_pct", "pooled_majority",
                 *[f"boards_right_pct_{n}" for n in SIZES], "mean_cents_per_trial"])

@@ -24,10 +24,8 @@ for r in rows:
 acc = {m: 100 * sum(v) / len(v) for m, v in right.items()}
 per = {m: sum(sum(v) for v in c.values()) / sum(len(v) for v in c.values()) for m, c in cost.items()}
 good = sorted((m for m in acc if acc[m] >= 90), key=per.get)
-sets = {"All 22": list(acc), "12 at 90% or above": good,
-        "10: Muse wonder and Gemini 4 hydrogen removed": [m for m in good if m not in ("meta/muse-wonder", "google/gemini-4-hydrogen")],
-        "8 cheapest passing": good[:8], "7: every model above 0.5 cents removed": [m for m in good if per[m] <= 0.005],
-        "4 cheapest, one per family": ["meta/muse-ember", "qwen/qwen4-35b-a3b", "z-ai/glm-5.3-flash", "google/gemini-3.5-flash-lite"]}
+sets = {"Case 1: all 22": list(acc), "Case 2: accurate (12)": good, "Case 3: cheapest 8 of the accurate": good[:8],
+        "Case 3a: every model above 0.5 cents removed (7)": [m for m in good if per[m] <= 0.005]}
 mean = lambda xs: sum(xs) / len(xs)  # noqa: E731
 w = csv.writer(sys.stdout)
 w.writerow(["set", "models", "usd_one_clip_test", "usd_two_clip_test", "usd_battery_of_five", "dearest_model", "dearest_share_pct"])

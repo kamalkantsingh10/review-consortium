@@ -65,13 +65,13 @@ def grid() -> None:
 def board() -> None:
     rows = list(csv.DictReader(open("board-analysis.csv")))
     sets = list(dict.fromkeys(r["set"] for r in rows))
-    style = {sets[0]: (MUTED, "o", "All 22 models"), sets[1]: (BLUE, "s", "12 models at 90% accuracy or above"),
-             sets[2]: (INK, "^", "10 models: Muse wonder and Gemini 4 hydrogen removed")}
+    style = {sets[0]: (MUTED, "o", "Case 1: all 22 models"), sets[1]: (BLUE, "s", "Case 2: the 12 accurate models"),
+             sets[2]: (INK, "^", "Case 3: cheapest 8 of them"), sets[3]: ("#c2410c", "D", "Case 3a: the 7 at or below 0.5 cents")}
     fig, (a, b) = plt.subplots(1, 2, figsize=(10.2, 4.2), gridspec_kw={"width_ratios": [1.25, 1]})
     for k, s in enumerate(sets):
         col, mk, lab = style[s]
         ys = [float(next(r for r in rows if r["set"] == s and r["probe"] == p)["members_right_pct"]) for _, p in PROBES]
-        a.scatter([i + (k - 1) * 0.2 for i in range(5)], ys, s=46, color=col, marker=mk, zorder=3, label=lab,
+        a.scatter([i + (k - 1.5) * 0.17 for i in range(5)], ys, s=46, color=col, marker=mk, zorder=3, label=lab,
                   edgecolor="white", linewidth=1)
         r = next(r for r in rows if r["set"] == s and r["probe"] == "Cars at the junction")
         b.plot([8, 16, 32, 64], [float(r[f"boards_right_pct_{n}"]) for n in (8, 16, 32, 64)], color=col, marker=mk, lw=2, ms=7,
