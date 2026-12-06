@@ -5,6 +5,12 @@ clip and a question ("Did the robot blink?") or two clips and a choice ("Which o
 Each reviewer on the board watches the video, describes what it saw, votes and says why. The agent gets
 the tally, every individual answer and the cost.
 
+**Why a board and not one model.** A single model is sometimes wrong. A board takes the majority of
+many answers, so individual mistakes are outvoted, and the larger the board, the more accurate its
+answer. On the hardest question in our selection test, one reviewer was right 92% of the time, a board
+of 8 was right 99.7% of the time, and a board of 16 or more was right every time. See
+[Why a larger board is more accurate](#why-a-larger-board-is-more-accurate).
+
 It runs on your own machine as an MCP server. There is no command line to learn and no web form to fill
 in: an agent does everything through MCP tools, and a web page lets you watch.
 
@@ -187,6 +193,27 @@ expressions, one counting cars, and one telling a time-lapse from normal video.
   more. Above 32 seats, a larger board changed nothing; the default stays at 64.
 - Paying more did not buy accuracy: the three most expensive accurate models added nothing to the
   board's answer.
+
+### Why a larger board is more accurate
+
+The board's answer is the majority vote. When each reviewer is right more often than wrong, the wrong
+answers are scattered and the right ones add up, so adding seats raises the chance that the majority is
+right. The figures below are for the car-counting question, the hardest of the five. Member accuracy was
+measured; board accuracy was simulated by drawing 5,000 random boards of each size from the measured
+answers.
+
+| Pool | One reviewer | Board of 8 | Board of 16 | Board of 32 or more |
+|---|---|---|---|---|
+| All 22 candidate models | 70.2% | 92.4% | 98.7% | 100% |
+| The 7 models in the pool | 92.0% | 99.7% | 100% | 100% |
+
+Two things follow. A board is far more accurate than any one of its members, even when the members are
+mediocre. And the gain levels off: above 32 seats the outcome did not change, which is why the default
+board is 64 and not larger.
+
+This holds for questions with a right answer that the models can see. Votes from seats played by the
+same model tend to agree, so a board cannot outvote a mistake that a whole model makes every time; that
+is why the pool mixes seven models.
 
 ![Member accuracy and board accuracy for the three pools tested](_doc/model-selection/single-stage/charts/members-to-board.png)
 
