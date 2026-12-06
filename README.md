@@ -200,15 +200,13 @@ The board's answer is the majority vote. When each reviewer is right more often 
 answers are scattered and the right ones add up, so adding seats raises the chance that the majority is
 right. The figures below are for the car-counting question, the hardest of the five. Member accuracy was
 measured; board accuracy was simulated by drawing 5,000 random boards of each size from the measured
-answers.
+answers of the seven models in the pool.
 
-| Pool | One reviewer | Board of 8 | Board of 16 | Board of 32 or more |
-|---|---|---|---|---|
-| All 22 candidate models | 70.2% | 92.4% | 98.7% | 100% |
-| The 7 models in the pool | 92.0% | 99.7% | 100% | 100% |
+| One reviewer | Board of 8 | Board of 16 | Board of 32 or more |
+|---|---|---|---|
+| 92.0% | 99.7% | 100% | 100% |
 
-Two things follow. A board is far more accurate than any one of its members, even when the members are
-mediocre. And the gain levels off: above 32 seats the outcome did not change, which is why the default
+Two things follow. A board is more accurate than any one of its members. And the gain levels off: above 32 seats the outcome did not change, which is why the default
 board is 64 and not larger.
 
 This holds for questions with a right answer that the models can see. Votes from seats played by the
